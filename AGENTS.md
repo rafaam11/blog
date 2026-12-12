@@ -31,7 +31,7 @@
 | `docs/DESIGN.md` | 디자인 토큰과 컴포넌트 규칙 |
 | `POSTING.md` | 글 파일 위치와 front matter |
 
-Personal AI Infrastructure 전체의 공통 정책은 Google Drive의 `S_세컨드브레인`에서 관리한다.
+Personal AI Infrastructure 전체의 공통 정책은 Google Drive의 `A_세컨드브레인`에서 관리한다.
 그 문서가 있으면 먼저 따르고, 이 레포에는 블로그에 한정된 규칙만 둔다. 공통 정책을 여기에 복제하지 않는다.
 
 ## 승인 없이 하지 않는 일
@@ -85,4 +85,4 @@ Personal AI Infrastructure 전체의 공통 정책은 Google Drive의 `S_세컨�
 - 에이전트용 비공개 프롬프트와 자격 증명
 - 승인 전 단계의 민감한 초안
 
-이런 자료는 `S_세컨드브레인`의 비공개 작업 공간에 둔다. 이 레포는 공개 레포다.
+이런 자료는 `A_세컨드브레인`의 비공개 작업 공간에 둔다. 이 레포는 공개 레포다.
