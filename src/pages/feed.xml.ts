@@ -16,7 +16,7 @@ export async function GET(context: APIContext) {
       description: note.data.description,
       pubDate: note.data.date,
       link: abs(`/posts/${note.id}/`),
-      categories: note.data.tags,
+      categories: [note.data.category, ...note.data.tags],
     })),
   });
 }

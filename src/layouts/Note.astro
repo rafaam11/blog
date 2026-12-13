@@ -5,6 +5,7 @@ import Base from './Base.astro';
 import PrevNext from '../components/PrevNext.astro';
 import SeriesBox from '../components/SeriesBox.astro';
 import Toc from '../components/Toc.astro';
+import { categorySlug } from '../data/categories';
 import { isoDate, seriesPosition, tagSlug, type Note, type SeriesPart } from '../lib/notes';
 import { url } from '../site';
 
@@ -34,7 +35,7 @@ const next = pos ? pos.next : asPart(all[at - 1]);
   <main id="main" class="wrap note">
     <article>
       <header class="nhead">
-        <p class="kind"><a href={url('/notes/')}>Notes</a> / {data.type}</p>
+        <p class="kind"><a href={url('/notes/')}>Notes</a> / <a href={url(`/category/${categorySlug(data.category)}/`)}>{data.category}</a> / {data.type}</p>
         <h1>{data.title}</h1>
         <div class="meta">
           <time datetime={date}>{date}</time>

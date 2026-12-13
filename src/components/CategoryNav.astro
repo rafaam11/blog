@@ -1,0 +1,24 @@
+---
+// Theme filter shown above note lists. Each link is a static page, so it works without scripts.
+import { CATEGORIES, type CategoryName } from '../data/categories';
+import type { Note } from '../lib/notes';
+import { url } from '../site';
+
+interface Props {
+  notes: Note[];
+  /** Current theme, or "all" on the full list. Leave out where no link is the current page. */
+  current?: CategoryName | 'all';
+}
+
+const { notes, current } = Astro.props;
+const count = (name: CategoryName) => notes.filter((n) => n.data.category === name).length;
+---
+
+<nav class="cats" aria-label="테마">
+  <a href={url('/notes/')} aria-current={current === 'all' ? 'page' : undefined}>전체<span class="c">{notes.length}</span></a>
+  {CATEGORIES.map((c) => (
+    <a href={url(`/category/${c.slug}/`)} aria-current={current === c.name ? 'page' : undefined}>
+      {c.name}<span class="c">{count(c.name)}</span>
+    </a>
+  ))}
+</nav>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import FramesDiagram from '../components/FramesDiagram.astro';
+import CategoryNav from '../components/CategoryNav.astro';
 import NoteRow from '../components/NoteRow.astro';
 import { getNotes } from '../lib/notes';
 import { SITE, url } from '../site';
@@ -8,7 +9,7 @@ import { SITE, url } from '../site';
 const notes = await getNotes();
 const recent = notes.slice(0, 5);
 
-// Content axes from docs/CONTENT-GUIDE.md, in the order the site introduces them.
+// Research fields for the home page. These describe the research, not the blog themes (src/data/categories.ts).
 const fields = [
   { name: 'Surgical Navigation & XR', text: '수술 전 영상을 지도로 두고 추적 장치와 센서를 그 위에 올리는 일' },
   { name: 'Geometry & Medical Imaging', text: '정합의 근거와 오차를 어떻게 정의하고 측정하는가' },
@@ -39,6 +40,7 @@ const fields = [
 
     <section class="block" aria-labelledby="h-notes">
       <h2 id="h-notes">최근 노트</h2>
+      <CategoryNav notes={notes} />
       <ul class="rows notes">
         {recent.map((note) => <NoteRow note={note} all={notes} />)}
       </ul>

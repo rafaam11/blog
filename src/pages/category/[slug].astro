@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import CategoryNav from '../../components/CategoryNav.astro';
+import NoteRow from '../../components/NoteRow.astro';
+import { CATEGORIES, type Category } from '../../data/categories';
+import { getNotes, type Note } from '../../lib/notes';
+import { url } from '../../site';
+
+// Every theme gets a page, even before its first note, so the addresses stay stable.
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  return CATEGORIES.map((category) => ({
+    params: { slug: category.slug },
+    props: { category, all: notes },
+  }));
+}
+
+interface Props {
+  category: Category;
+  all: Note[];
+}
+
+const { category, all } = Astro.props;
+const notes = all.filter((n) => n.data.category === category.name);
+---
+
+<Base
+  title={category.name}
+  description={`${category.name} 테마의 글 목록. ${category.intro}`}
+  section="/notes/"
+  noindex={notes.length === 0}
+>
+  <main id="main" class="wrap page">
+    <p class="small muted"><a href={url('/category/')}>테마</a></p>
+    <h1>{category.name}</h1>
+    <p class="intro">{category.intro} 이 테마의 글 {notes.length}편.</p>
+    <CategoryNav notes={all} current={category.name} />
+    {notes.length > 0 ? (
+      <ul class="rows notes">
+        {notes.map((note) => <NoteRow note={note} all={all} showTags />)}
+      </ul>
+    ) : (
+      <p class="muted">아직 발행한 글이 없다.</p>
+    )}
+  </main>
+</Base>

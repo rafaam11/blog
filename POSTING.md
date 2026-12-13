@@ -25,6 +25,7 @@ src/content/notes/<slug>/그림.svg
 title: 글 제목
 date: YYYY-MM-DD HH:MM:SS +0900
 type: Research Note
+category: 3D 비전
 tags: [태그1, 태그2]
 series: 시리즈 이름
 seriesOrder: 1
@@ -37,6 +38,7 @@ math: false
 | `title` | 예 | 글 제목 |
 | `date` | 예 | 발행 시각. `+0900`을 붙인다 |
 | `type` | 예 | 글 유형. 아래 일곱 가지 가운데 하나 |
+| `category` | 예 | 테마. 아래 다섯 가지 가운데 하나를 한국어 이름으로 적는다 |
 | `tags` | 아니오 | 태그 목록. 태그 주소는 소문자로 바뀐다(`3D-Vision`은 `/tags/3d-vision/`) |
 | `series` | 아니오 | 시리즈 이름. 시리즈에 속한 글에만 적는다 |
 | `seriesOrder` | 아니오 | 시리즈 안의 순서. 1부터 시작한다 |
@@ -46,7 +48,21 @@ math: false
 
 `type`에 쓸 수 있는 값: `Research Note`, `Paper Review`, `Technical Deep Dive`, `Implementation Note`, `Development Log`, `Research Journey`, `Project Case Study`. 뜻은 `docs/CONTENT-GUIDE.md`에 있다.
 
-표에 없는 값을 `type`에 쓰거나 필수 필드를 빠뜨리면 빌드가 실패한다.
+## 테마 (`category`)
+
+| 한국어 이름 (front matter 값) | 주소 |
+|---|---|
+| `3D 비전` | `/category/3d-vision/` |
+| `로보틱스` | `/category/robotics/` |
+| `AI 비서` | `/category/ai-assistant/` |
+| `대학원` | `/category/grad-school/` |
+| `영어` | `/category/english/` |
+
+- 한국어 이름이 정본이다. bolt Press가 내보내는 md의 `category`도 이 이름을 쓴다.
+- 띄어쓰기와 대소문자가 달라도(`AI비서`, `3d 비전`), 영어 slug를 적어도(`grad-school`), 한 칸짜리 목록(`[영어]`)이어도 빌드가 한국어 이름으로 바꿔 받는다.
+- 이름과 slug의 대응은 `src/data/categories.ts`에 있다. 테마 설명은 `docs/CONTENT-GUIDE.md`에 있다.
+
+표에 없는 값을 `type`이나 `category`에 쓰거나, 테마를 두 개 이상 적거나, 필수 필드를 빠뜨리면 빌드가 실패한다.
 
 ## 시리즈
 

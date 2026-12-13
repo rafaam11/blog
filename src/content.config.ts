@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { CATEGORY_NAMES, normalizeCategory } from './data/categories';
 
 // Note types follow docs/CONTENT-GUIDE.md ("글 유형").
 export const NOTE_TYPES = [
@@ -24,6 +25,8 @@ const notes = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     type: z.enum(NOTE_TYPES),
+    // One of the five themes in src/data/categories.ts. The Korean name is the canonical value.
+    category: z.preprocess(normalizeCategory, z.enum(CATEGORY_NAMES)),
     tags: z.array(z.string()).default([]),
     series: z.string().optional(),
     seriesOrder: z.number().int().positive().optional(),

@@ -1,4 +1,5 @@
 import type { APIContext } from 'astro';
+import { CATEGORIES } from '../data/categories';
 import { getNotes, isoDate, tagSlug } from '../lib/notes';
 import { url } from '../site';
 
@@ -7,14 +8,18 @@ export async function GET(context: APIContext) {
   const notes = await getNotes();
   const abs = (path: string) => new URL(url(path), context.site).href;
   const tags = new Set(notes.flatMap((n) => n.data.tags.map(tagSlug)));
+  // Theme pages with no notes yet are marked noindex, so they stay out of the sitemap.
+  const themes = CATEGORIES.filter((c) => notes.some((n) => n.data.category === c.name));
 
   const entries: { loc: string; lastmod?: string }[] = [
     { loc: abs('/') },
     { loc: abs('/notes/') },
     { loc: abs('/series/') },
+    { loc: abs('/category/') },
     { loc: abs('/tags/') },
     { loc: abs('/about/') },
     ...notes.map((n) => ({ loc: abs(`/posts/${n.id}/`), lastmod: isoDate(n.data.date) })),
+    ...themes.map((c) => ({ loc: abs(`/category/${c.slug}/`) })),
     ...[...tags].map((t) => ({ loc: abs(`/tags/${t}/`) })),
   ];
 

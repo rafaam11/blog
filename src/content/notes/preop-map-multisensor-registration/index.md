@@ -2,6 +2,7 @@
 title: 수술 전 영상 지도와 다중 센서 정합
 date: 2026-11-24 09:00:00 +0900
 type: Research Note
+category: 3D 비전
 tags: [정합, 수술내비게이션, 3D-Vision, Spatial-AI, Physical-AI]
 series: 수술 내비게이션
 seriesOrder: 1
