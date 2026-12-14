@@ -14,6 +14,7 @@ const SCENES: Record<string, () => Promise<{ default: Mount }>> = {
   'calibration-poses': () => import('./scenes/calibration-poses'),
   'epipolar-plane': () => import('./scenes/epipolar-plane'),
   'c-arm-phantom': () => import('./scenes/c-arm-phantom'),
+  'hand-eye-loop': () => import('./scenes/hand-eye-loop'),
 };
 
 function hasWebGL(): boolean {
