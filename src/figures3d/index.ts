@@ -12,6 +12,7 @@ const SCENES: Record<string, () => Promise<{ default: Mount }>> = {
   'iterative-closest-point': () => import('./scenes/iterative-closest-point'),
   'pinhole-camera': () => import('./scenes/pinhole-camera'),
   'calibration-poses': () => import('./scenes/calibration-poses'),
+  'epipolar-plane': () => import('./scenes/epipolar-plane'),
 };
 
 function hasWebGL(): boolean {
