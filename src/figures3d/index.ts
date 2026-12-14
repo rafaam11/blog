@@ -9,6 +9,7 @@ const SCENES: Record<string, () => Promise<{ default: Mount }>> = {
   'frame-chain': () => import('./scenes/frame-chain'),
   'point-registration': () => import('./scenes/point-registration'),
   'registration-error': () => import('./scenes/registration-error'),
+  'iterative-closest-point': () => import('./scenes/iterative-closest-point'),
 };
 
 function hasWebGL(): boolean {
