@@ -32,7 +32,7 @@ npm run check:links # 빌드 결과의 내부 링크 검사
 | 문서 | 내용 |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | 작업 범위, 승인 규칙, 공개 전 점검 |
-| [`docs/CONTENT-GUIDE.md`](docs/CONTENT-GUIDE.md) | 콘텐츠 축, 글 유형, 템플릿, 문체 |
+| [`docs/CONTENT-GUIDE.md`](docs/CONTENT-GUIDE.md) | 테마, 글 유형, 템플릿, 문체 |
 | [`docs/PUBLISHING.md`](docs/PUBLISHING.md) | 초안에서 발행까지의 절차, LinkedIn 운영 |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | 디자인 토큰과 컴포넌트 규칙 |
 | [`POSTING.md`](POSTING.md) | 글 파일 위치와 front matter |

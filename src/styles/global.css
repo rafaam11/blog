@@ -70,6 +70,15 @@ p { margin: 0 0 1.1em; }
 .rows.notes > li { grid-template-columns: 7.5rem minmax(0, 1fr) auto; }
 .rows.notes time, .rows.notes .when { color: var(--ink-2); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 .rows.tags > li { grid-template-columns: minmax(0, 1fr) auto; }
+.rows.cat-list > li { grid-template-columns: 7.5rem minmax(0, 1fr) auto; }
+.rows .n a { color: var(--ink-2); }
+
+/* 테마 필터: 목록 위 한 줄. 현재 테마는 머리 메뉴와 같은 밑줄로 표시한다 */
+.cats { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0 0 14px; font-size: 0.85rem; line-height: 1.6; }
+.cats a { color: var(--ink-2); text-decoration: none; padding: 2px 0; }
+.cats a:hover { color: var(--ink); }
+.cats a[aria-current="page"] { color: var(--ink); box-shadow: 0 2px 0 var(--accent); }
+.cats .c { margin-left: 4px; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
 
 .about { display: grid; grid-template-columns: minmax(0, var(--measure)) auto; gap: 40px; justify-content: space-between; }
 .links { list-style: none; margin: 0; padding: 0; font-size: 0.95rem; }
@@ -151,7 +160,8 @@ p { margin: 0 0 1.1em; }
   .lede { padding: 40px 0 44px; }
   .block { padding: 40px 0; }
   .page { padding-top: 36px; padding-bottom: 48px; }
-  .rows > li, .rows.notes > li { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 14px 0; }
+  .rows > li, .rows.notes > li, .rows.cat-list > li { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 14px 0; }
+  .cats { gap: 2px 12px; }
   .note { padding-top: 36px; padding-bottom: 48px; }
   .pager { grid-template-columns: 1fr; }
   .pager .r { text-align: left; }

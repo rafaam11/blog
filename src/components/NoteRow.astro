@@ -1,4 +1,5 @@
 ---
+import { categorySlug } from '../data/categories';
 import { isoDate, seriesPosition, tagSlug, type Note } from '../lib/notes';
 import { url } from '../site';
 
@@ -25,5 +26,5 @@ const pos = seriesPosition(note, all);
       </span>
     )}
   </span>
-  <span class="n">{note.data.type}{pos && `, 시리즈 ${pos.total}편 중 ${pos.index + 1}편`}</span>
+  <span class="n"><a href={url(`/category/${categorySlug(note.data.category)}/`)}>{note.data.category}</a>, {note.data.type}{pos && `, 시리즈 ${pos.total}편 중 ${pos.index + 1}편`}</span>
 </li>

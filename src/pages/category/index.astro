@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CATEGORIES } from '../../data/categories';
+import { getNotes } from '../../lib/notes';
+import { url } from '../../site';
+
+const notes = await getNotes();
+const count = (name: string) => notes.filter((n) => n.data.category === name).length;
+---
+
+<Base title="테마" description="테마별 글 목록." section="/notes/">
+  <main id="main" class="wrap page">
+    <h1>테마</h1>
+    <p class="intro">글은 모두 다섯 테마 가운데 하나에 속한다.</p>
+    <ul class="rows cat-list">
+      {CATEGORIES.map((c) => (
+        <li>
+          <span class="k"><a href={url(`/category/${c.slug}/`)}>{c.name}</a></span>
+          <span class="v">{c.intro}</span>
+          <span class="n">{count(c.name)}편</span>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Base>

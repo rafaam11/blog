@@ -17,19 +17,23 @@
 | 산업계 개발자 | 구현 과정과 시행착오 |
 | 진학·협업을 검토하는 사람 | 무엇을 직접 했고, 기여가 어디까지인가 |
 
-## 콘텐츠 축
+## 테마
 
-| 번호 | 축 | 비중 |
-|---|---|---|
-| 1 | 3D Vision & Spatial AI | 핵심 |
-| 2 | Geometric Intelligence & Medical Imaging | 핵심 |
-| 3 | Surgical Navigation & XR | 핵심 |
-| 4 | Robotics & Physical AI | 핵심 |
-| 5 | Research Journey | 보조 |
-| 6 | Personal AI Infrastructure & Engineering | 보조 |
+글감 테마는 다섯 개다. 같은 이름을 Deck 라벨, bolt Press 테마, Threads 토픽, 블로그 카테고리가 함께 쓴다.
+이름을 바꾸거나 테마를 더할 때는 네 곳을 함께 고친다. 블로그 쪽 정본은 `src/data/categories.ts`다.
 
-- 글마다 축 하나를 고른다. 어느 축에도 들지 않는 글은 쓰지 않는다.
-- 6번 축의 글이 최근 다섯 편 가운데 두 편을 넘지 않게 한다.
+| 테마 | URL slug | 다루는 것 | 비중 | 이전 콘텐츠 축 |
+|---|---|---|---|---|
+| 3D 비전 | `3d-vision` | 3D 재구성, 공간 AI, 의료영상, 수술 내비게이션 | 핵심 | 1, 2, 3 |
+| 로보틱스 | `robotics` | 수술 로봇, 피지컬 AI | 핵심 | 4 |
+| AI 비서 | `ai-assistant` | AI 비서 팀 운영, 에이전트, 개인 인프라, 도구, 개발 팁 | 보조 | 6 |
+| 대학원 | `grad-school` | 대학원 진학, 연구자 커리어 | 보조 | 5 |
+| 영어 | `english` | 영어 공부, 해외 커뮤니케이션 | 보조 | 5에서 분리 |
+
+- 글마다 테마 하나를 고른다. 어느 테마에도 들지 않는 글은 쓰지 않는다.
+- front matter의 `category`에 한국어 테마명을 적는다. 화면에는 한국어 이름이, 주소에는 slug가 쓰인다(`/category/3d-vision/`). 형식은 `POSTING.md`에 있다.
+- AI 비서 테마의 글이 최근 다섯 편 가운데 두 편을 넘지 않게 한다.
+- 대학원 테마의 글은 `AGENTS.md` 공개 전 점검 9번을 따른다. 정해지지 않은 진학과 소속은 쓰지 않는다.
 
 ## 글 유형
 
