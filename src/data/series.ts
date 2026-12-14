@@ -19,8 +19,6 @@ export const SERIES: SeriesMeta[] = [
   {
     name: '수술 내비게이션을 위한 컴퓨터 비전',
     intro: '수술 내비게이션에 쓰이는 컴퓨터 비전의 개념을 하나씩 정리한다. 첫 글에서 정한 좌표계와 기호를 끝까지 쓴다.',
-    planned: [
-      { order: 12, title: 'CT의 점을 화면에 올리기' },
-    ],
+    planned: [],
   },
 ];
