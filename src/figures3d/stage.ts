@@ -194,14 +194,20 @@ export class Stage {
     this.labels.push({ el, leader, at, align: { left: 0, center: 0.5, right: 1 }[align], dx, dy });
   }
 
-  slider(text: string, range: { min: number; max: number; step: number; unit: string }, onInput: (value: number) => void) {
+  /** `start` is the value before the reader moves the slider. It is `min` unless given. */
+  slider(
+    text: string,
+    { start, ...range }: { min: number; max: number; step: number; unit: string; start?: number },
+    onInput: (value: number) => void,
+  ) {
+    const first = `${start ?? range.min}`;
     const row = document.createElement('label');
     row.className = 'fig3d-slider';
     const name = document.createElement('span');
     name.textContent = text;
     const input = document.createElement('input');
     Object.assign(input, { type: 'range', min: `${range.min}`, max: `${range.max}`, step: `${range.step}` });
-    input.value = `${range.min}`;
+    input.value = first;
     const out = document.createElement('output');
     const show = () => {
       out.textContent = `${input.value} ${range.unit}`;
@@ -216,7 +222,7 @@ export class Stage {
     this.panel.append(row);
     return {
       reset() {
-        input.value = `${range.min}`;
+        input.value = first;
         show();
       },
     };
