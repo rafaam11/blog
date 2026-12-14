@@ -111,8 +111,32 @@ p { margin: 0 0 1.1em; }
 .prose img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
 /* 그림: 본문에서는 `![대체 텍스트](파일)` 한 줄, 바로 아래 줄에 `*그림 설명*`을 쓴다. */
 .prose p:has(> img:only-child) { margin: 2em 0 0; padding: 20px; background: var(--surface); border: 1px solid var(--line); }
-.prose p:has(> img:only-child) + p:has(> em:only-child) { margin: 10px 0 2em; font-size: 0.87rem; line-height: 1.6; color: var(--ink-2); }
-.prose p:has(> img:only-child) + p:has(> em:only-child) em { font-style: normal; }
+.prose p:has(> img:only-child) + p:has(> em:only-child), .fig3d + p:has(> em:only-child) { margin: 10px 0 2em; font-size: 0.87rem; line-height: 1.6; color: var(--ink-2); }
+.prose p:has(> img:only-child) + p:has(> em:only-child) em, .fig3d + p:has(> em:only-child) em { font-style: normal; }
+/* 3D 그림: 정지 그림을 감싼 상자. 스크립트가 켜지면 정지 그림 대신 .fig3d-live를 보여 준다(src/figures3d/). */
+.prose .fig3d { margin: 2em 0 0; background: var(--surface); border: 1px solid var(--line); }
+.prose .fig3d > p:has(> img:only-child) { margin: 0; padding: 0; border: 0; background: none; }
+.fig3d.is-live > p { display: none; }
+.fig3d-view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; cursor: grab; }
+.fig3d-view:active { cursor: grabbing; }
+.fig3d-view:focus-visible, .fig3d input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.fig3d-view canvas { display: block; position: absolute; inset: 0; }
+.fig3d-label { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font-size: 0.82rem; line-height: 1.3; font-weight: 600; color: var(--ink); }
+.fig3d-label.T { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 400; color: var(--accent); }
+.fig3d-panel { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; padding: 14px 18px 16px; border-top: 1px solid var(--line); font-size: 0.87rem; line-height: 1.5; }
+.fig3d-slider { flex: 1 1 100%; display: grid; grid-template-columns: 7rem minmax(0, 1fr) 4.2rem; gap: 12px; align-items: center; }
+.fig3d-slider input { width: 100%; margin: 0; accent-color: var(--accent); }
+.fig3d-slider output { text-align: right; font-family: var(--font-mono); font-size: 0.92em; }
+.fig3d-button { font: inherit; color: var(--ink-2); background: transparent; border: 1px solid var(--line); border-radius: 3px; padding: 2px 10px; cursor: pointer; }
+.fig3d-button:hover { color: var(--ink); border-color: var(--ink-2); }
+.prose .fig3d-readout { display: table; margin: 4px 0 0; font-size: 1em; }
+.fig3d-readout caption { text-align: left; color: var(--ink-2); padding-bottom: 4px; }
+.prose .fig3d-readout th, .prose .fig3d-readout td { padding: 5px 0 5px 10px; }
+.prose .fig3d-readout th:first-child { padding-left: 0; }
+.prose .fig3d-readout tbody th { font-weight: 400; border-bottom-color: var(--line); }
+.prose .fig3d-readout td, .prose .fig3d-readout thead th:not(:first-child) { text-align: right; }
+.prose .fig3d-readout td { font-family: var(--font-mono); font-size: 0.92em; white-space: nowrap; }
+.prose .fig3d-readout .changed td:last-child { color: var(--accent); font-weight: 600; }
 .prose blockquote { margin: 1.4em 0; padding: 2px 0 2px 18px; border-left: 3px solid var(--line); color: var(--ink-2); }
 .prose table { border-collapse: collapse; width: 100%; margin: 1.6em 0; font-size: 0.93rem; display: block; overflow-x: auto; }
 .prose th, .prose td { text-align: left; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -166,6 +190,12 @@ p { margin: 0 0 1.1em; }
   .pager { grid-template-columns: 1fr; }
   .pager .r { text-align: left; }
   .prose p:has(> img:only-child) { padding: 12px; margin-left: -8px; margin-right: -8px; }
+  .prose .fig3d { margin-left: -8px; margin-right: -8px; }
+  .fig3d-view { aspect-ratio: 5 / 4; }
+  .fig3d-label { font-size: 0.75rem; }
+  .fig3d-label.T { font-size: 0.66rem; }
+  .fig3d-panel { padding: 12px 12px 14px; }
+  .fig3d-slider { grid-template-columns: 5.8rem minmax(0, 1fr) 3.6rem; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
-@media print { .top nav, .theme-toggle, .toc, .toc-m, .pager { display: none; } body { background: #fff; } }
+@media print { .fig3d.is-live > p { display: block; } .fig3d-live { display: none; } .top nav, .theme-toggle, .toc, .toc-m, .pager { display: none; } body { background: #fff; } }

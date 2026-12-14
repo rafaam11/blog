@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" role="img" aria-labelledby="t">
+  <title id="t">추적기 축과 90도 돌아간 환자 축에서 같은 점을 읽는 그림</title>
+  <defs>
+    <style>
+      text { font-family: "IBM Plex Sans KR", "Noto Sans KR", system-ui, sans-serif; font-size: 15px; fill: #14201f; }
+      .s { font-size: 13px; fill: #5d6b69; }
+      .m { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 13px; }
+      .x { stroke: #b8382b; fill: #b8382b; } .y { stroke: #2c8050; fill: #2c8050; }
+      .ax { stroke-width: 2.6; stroke-linecap: round; }
+      .d { stroke: #5d6b69; stroke-width: 1.4; stroke-dasharray: 5 5; fill: none; }
+      .tx { stroke: none; }
+    </style>
+  </defs>
+  <rect width="640" height="350" fill="#ffffff"/>
+
+  <!-- 추적기 -->
+  <line class="ax x" x1="80" y1="290" x2="168" y2="290"/><path class="x" d="M182 290l-15-6v12z"/>
+  <line class="ax y" x1="80" y1="290" x2="80" y2="202"/><path class="y" d="M80 188l-6 15h12z"/>
+  <circle cx="80" cy="290" r="4.5" fill="#14201f"/>
+  <text class="x tx" x="190" y="295">x</text><text class="y tx" x="76" y="180">y</text>
+  <text x="54" y="318">추적기</text><text class="s" x="104" y="318">원점 (0, 0)</text>
+
+  <!-- 환자: 원점 (100, 40), z축 둘레로 90도 -->
+  <line class="ax x" x1="280" y1="210" x2="280" y2="102"/><path class="x" d="M280 88l-6 15h12z"/>
+  <line class="ax y" x1="280" y1="210" x2="202" y2="210"/><path class="y" d="M188 210l15-6v12z"/>
+  <circle cx="280" cy="210" r="4.5" fill="#14201f"/>
+  <text class="x tx" x="276" y="78">x</text><text class="y tx" x="172" y="215">y</text>
+  <text x="236" y="236">환자</text><text class="s" x="272" y="236">원점 (100, 40)</text>
+
+  <!-- 점: 추적기 기준 (150, 60) -->
+  <path class="d" d="M380 170H280M380 170V210M280 210H380"/>
+  <circle cx="380" cy="170" r="6" fill="#0e6b5c"/>
+  <text class="s" x="246" y="194">20</text><text class="s" x="318" y="204">−50</text>
+  <text x="398" y="152">도구 끝</text>
+  <text class="m" x="398" y="176">추적기 기준 (150, 60)</text>
+  <text class="m" x="398" y="198">환자 기준   (20, −50)</text>
+</svg>

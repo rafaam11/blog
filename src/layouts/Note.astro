@@ -1,7 +1,9 @@
 ---
 // Emitted as a separate file and linked only from notes with `math: true`.
+// katex는 rehype-katex가 쓰는 버전(0.16)에 맞춘다. 버전이 다르면 첨자 크기가 깨진다.
 import katexCss from 'katex/dist/katex.min.css?url';
 import Base from './Base.astro';
+import Figures3d from '../components/Figures3d.astro';
 import PrevNext from '../components/PrevNext.astro';
 import SeriesBox from '../components/SeriesBox.astro';
 import Toc from '../components/Toc.astro';
@@ -67,6 +69,8 @@ const next = pos ? pos.next : asPart(all[at - 1]);
     <Toc headings={headings} variant="side" />
   </main>
 </Base>
+
+{note.body?.includes('data-scene=') && <Figures3d />}
 
 <script is:inline>
   // Mark the section being read in the side table of contents.
