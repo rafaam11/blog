@@ -305,3 +305,27 @@ export class Arrow {
     return this.curve.getPointAt(u);
   }
 }
+
+/** Table of values under the picture. Returns a function that fills in the rows. */
+export function readout(stage: Stage, caption: string, columns: string[], rows: string[]) {
+  const table = document.createElement('table');
+  table.className = 'fig3d-readout';
+  table.createCaption().textContent = caption;
+  const heading = (row: HTMLTableRowElement, text: string, scope: 'col' | 'row') => {
+    const cell = document.createElement('th');
+    cell.scope = scope;
+    cell.textContent = text;
+    row.append(cell);
+  };
+  const top = table.createTHead().insertRow();
+  columns.forEach((text) => heading(top, text, 'col'));
+  const body = table.createTBody();
+  const cells = rows.map((name) => {
+    const row = body.insertRow();
+    heading(row, name, 'row');
+    return columns.slice(1).map(() => row.insertCell());
+  });
+  stage.panel.append(table);
+  return (values: string[][]) =>
+    values.forEach((row, i) => row.forEach((text, j) => (cells[i][j].textContent = text.replace('-', '−'))));
+}
