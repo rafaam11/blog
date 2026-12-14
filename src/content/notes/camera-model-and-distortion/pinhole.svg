@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 238" role="img" aria-labelledby="t">
+  <title id="t">바늘구멍 양쪽의 닮은 삼각형</title>
+  <defs>
+    <style>
+      text { font-family: "IBM Plex Sans KR", "Noto Sans KR", system-ui, sans-serif; font-size: 15px; fill: #14201f; text-anchor: middle; }
+      .s { font-size: 13px; fill: #5d6b69; }
+      .l { text-anchor: start; }
+      .r { text-anchor: end; }
+      .a { fill: #0e6b5c; }
+      .m { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; }
+      .o { fill: none; stroke: #cfd7d4; stroke-width: 1; }
+      .g { fill: none; stroke: #9aa6a3; stroke-width: 1.4; }
+      .w { fill: none; stroke: #0e6b5c; stroke-width: 1.6; }
+      .k { fill: none; stroke: #14201f; stroke-width: 1.6; }
+      .d { stroke-dasharray: 5 4; }
+    </style>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14201f"/></marker>
+    <marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0e6b5c"/></marker>
+  </defs>
+  <rect width="660" height="238" fill="#ffffff"/>
+  <path class="g" d="M60 112H610"/>
+  <path class="w" d="M570 28L110 141.6"/>
+  <path class="k" d="M570 112V30" marker-end="url(#h)"/><path class="k" d="M110 112V140" marker-end="url(#h)"/>
+  <path class="k" d="M350 112V84" marker-end="url(#h)"/>
+  <path class="o" d="M110 60V164M350 60V164" style="stroke:#9aa6a3"/>
+  <circle cx="230" cy="112" r="5" fill="#14201f"/>
+  <text x="230" y="96">바늘구멍</text><text x="110" y="50">필름</text><text x="350" y="50">영상 평면</text><text x="584" y="74" class="l">X</text>
+  <path class="g" d="M110 186H230" marker-start="url(#h)" marker-end="url(#h)"/><path class="g" d="M230 186H350" marker-start="url(#h)" marker-end="url(#h)"/><path class="g" d="M230 218H570" marker-start="url(#h)" marker-end="url(#h)"/>
+  <text x="170" y="180" class="s">f</text><text x="290" y="180" class="s">f</text><text x="400" y="212" class="s">Z</text>
+  <text x="96" y="132" class="r s">x</text><text x="362" y="102" class="l s">x</text>
+</svg>

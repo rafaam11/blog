@@ -10,6 +10,7 @@ const SCENES: Record<string, () => Promise<{ default: Mount }>> = {
   'point-registration': () => import('./scenes/point-registration'),
   'registration-error': () => import('./scenes/registration-error'),
   'iterative-closest-point': () => import('./scenes/iterative-closest-point'),
+  'pinhole-camera': () => import('./scenes/pinhole-camera'),
 };
 
 function hasWebGL(): boolean {
