@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" role="img" aria-labelledby="t">
+  <title id="t">도구 끝을 홈에 대고 기울일 때와 제자리에서 돌릴 때의 차이</title>
+  <defs>
+    <style>
+      text { font-family: "IBM Plex Sans KR", "Noto Sans KR", system-ui, sans-serif; font-size: 15px; fill: #14201f; text-anchor: middle; }
+      .s { font-size: 13px; fill: #5d6b69; }
+      .l { text-anchor: start; }
+      .t { stroke: #5d6b69; stroke-width: 4; stroke-linecap: round; }
+      .f { opacity: 0.4; }
+      .m { fill: #0e6b5c; }
+      .a { fill: none; stroke: #0e6b5c; stroke-width: 1.8; stroke-dasharray: 5 5; }
+      .r { fill: none; stroke: #0e6b5c; stroke-width: 2.4; }
+      .q { fill: #ffffff; stroke: #b8382b; stroke-width: 2; }
+      .base { fill: #e3e8e6; stroke: #5d6b69; stroke-width: 1.4; }
+    </style>
+  </defs>
+  <rect width="660" height="330" fill="#ffffff"/>
+
+  <!-- 여러 방향으로 기울임: 끝 (170, 236), 길이 160 -->
+  <path class="base" d="M90 236H162L170 246L178 236H250V258H90Z"/>
+  <path class="a" d="M67.2 113.4A160 160 0 0 1 272.8 113.4"/>
+  <g class="f"><path class="t" d="M170 242L80 109.5"/></g>
+  <g class="f"><path class="t" d="M170 242L260 109.5"/></g>
+  <path class="t" d="M170 242V82"/>
+  <g class="m"><circle cx="170" cy="78" r="8"/><circle cx="80" cy="109.5" r="8"/><circle cx="260" cy="109.5" r="8"/></g>
+  <text class="s l" x="186" y="66">마커</text>
+  <circle cx="170" cy="243" r="4" fill="#14201f"/>
+  <text x="170" y="288">여러 방향으로 기울인다</text><text class="s" x="170" y="310">제자리에 있는 점은 끝 하나뿐이다</text>
+
+  <!-- 제자리에서 돌림 -->
+  <path class="base" d="M410 236H482L490 246L498 236H570V258H410Z"/>
+  <path class="t" d="M490 242V82"/>
+  <circle class="m" cx="490" cy="78" r="8"/>
+  <path class="r" d="M458 52A32 10 0 1 0 522 52"/><path class="m" d="M522 41l7 14h-14z"/>
+  <circle class="q" cx="490" cy="122" r="5"/><circle class="q" cx="490" cy="162" r="5"/><circle class="q" cx="490" cy="202" r="5"/>
+  <circle cx="490" cy="243" r="4" fill="#14201f"/>
+  <text class="s l" x="506" y="167">모두 제자리에 있다</text>
+  <text x="490" y="288">제자리에서 돌린다</text><text class="s" x="490" y="310">어느 점이 끝인지 구별되지 않는다</text>
+</svg>

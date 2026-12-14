@@ -20,7 +20,6 @@ export const SERIES: SeriesMeta[] = [
     name: '수술 내비게이션을 위한 컴퓨터 비전',
     intro: '수술 내비게이션에 쓰이는 컴퓨터 비전의 개념을 하나씩 정리한다. 첫 글에서 정한 좌표계와 기호를 끝까지 쓴다.',
     planned: [
-      { order: 2, title: '점 기반 강체 정합' },
       { order: 3, title: '정합 오차: FLE, FRE, TRE' },
       { order: 4, title: '표면 정합: ICP' },
       { order: 5, title: '비강체 정합' },
