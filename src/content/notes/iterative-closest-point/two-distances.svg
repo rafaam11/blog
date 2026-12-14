@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 270" role="img" aria-labelledby="t">
+  <title id="t">점-점 거리와 점-평면 거리</title>
+  <defs>
+    <style>
+      text { font-family: "IBM Plex Sans KR", "Noto Sans KR", system-ui, sans-serif; font-size: 15px; fill: #14201f; text-anchor: middle; }
+      .s { font-size: 13px; fill: #5d6b69; }
+      .b { fill: #eef1f0; stroke: #5d6b69; stroke-width: 1.8; }
+      .i { fill: #ffffff; stroke: #14201f; stroke-width: 1.8; }
+      .p { fill: #0e6b5c; }
+      .a { fill: none; stroke: #0e6b5c; stroke-width: 2.6; }
+      .g { fill: none; stroke: #9aa6a3; stroke-width: 1.4; stroke-dasharray: 5 5; }
+      .m { fill: none; stroke: #5d6b69; stroke-width: 1.6; }
+      .h { fill: #5d6b69; }
+    </style>
+  </defs>
+  <rect width="660" height="270" fill="#ffffff"/>
+
+  <!-- 점-점 -->
+  <path class="b" d="M30 190Q165 70 300 190Z"/>
+  <path class="a" d="M222 74L165 130"/>
+  <circle class="i" cx="165" cy="130" r="5.5"/><circle class="p" cx="222" cy="74" r="6"/>
+  <text class="s" x="165" y="160">짝이 된 표면의 점</text>
+  <text class="s" x="244" y="60">훑은 점</text>
+  <text x="165" y="226">점-점</text><text class="s" x="165" y="248">짝이 된 점까지 끌어당긴다</text>
+
+  <!-- 점-평면 -->
+  <path class="b" d="M360 190Q495 70 630 190Z"/>
+  <path class="g" d="M372 130H618"/>
+  <path class="a" d="M552 74V130"/>
+  <circle class="i" cx="495" cy="130" r="5.5"/><circle class="p" cx="552" cy="74" r="6"/>
+  <path class="m" d="M474 74H530"/><path class="h" d="M466 74l12-5v10zM538 74l-12-5v10z"/>
+  <text class="s" x="502" y="60">옆으로는 자유롭다</text>
+  <text class="s" x="412" y="121">접평면</text>
+  <text x="495" y="226">점-평면</text><text class="s" x="495" y="248">접평면에 닿게만 한다</text>
+</svg>
