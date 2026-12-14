@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 320" role="img" aria-labelledby="t">
+  <title id="t">초점거리와 거리를 함께 두 배로 한 카메라 둘의 사진</title>
+  <defs>
+    <style>
+      text { font-family: "IBM Plex Sans KR", "Noto Sans KR", system-ui, sans-serif; font-size: 15px; fill: #14201f; text-anchor: middle; }
+      .s { font-size: 13px; fill: #5d6b69; }
+      .l { text-anchor: start; }
+      .r { text-anchor: end; }
+      .a { fill: #0e6b5c; }
+      .m { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; }
+      .o { fill: none; stroke: #cfd7d4; stroke-width: 1; }
+      .g { fill: none; stroke: #9aa6a3; stroke-width: 1.4; }
+      .w { fill: none; stroke: #0e6b5c; stroke-width: 1.6; }
+      .k { fill: none; stroke: #14201f; stroke-width: 1.6; }
+      .d { stroke-dasharray: 5 4; }
+    </style>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14201f"/></marker>
+    <marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0e6b5c"/></marker>
+  </defs>
+  <rect width="660" height="320" fill="#ffffff"/>
+  <rect x="30" y="18" width="280" height="200" fill="#ffffff" stroke="#cfd7d4"/>
+  <path class="k" style="stroke-width:5;stroke:#9aa6a3" d="M74 46L266 46L266 190L74 190Z"/>
+  <path class="w" d="M74 46L266 46L266 190L74 190Z"/>
+  <text x="170" y="246">정면으로 본 판</text><text class="s" x="170" y="267">두 카메라의 사진이 똑같다</text>
+  <rect x="350" y="18" width="280" height="200" fill="#ffffff" stroke="#cfd7d4"/>
+  <path class="k" style="stroke:#9aa6a3;stroke-width:3" d="M435.1 59.7L578.8 23.8L578.8 212.2L435.1 176.3Z"/>
+  <path class="w" d="M429.3 53.6L567 36.4L567 199.6L429.3 182.4Z"/>
+  <text x="490" y="246">45° 기울인 판</text><text class="s" x="490" y="267">가까운 변과 먼 변의 비가 다르다</text>
+  <path d="M122 296h26" style="stroke:#9aa6a3;stroke-width:3"/><text class="s l" x="156" y="301">초점거리 800, 거리 120 mm</text><path d="M360 296h26" style="stroke:#0e6b5c;stroke-width:2"/><text class="s l" x="394" y="301">초점거리 1600, 거리 240 mm</text>
+</svg>
