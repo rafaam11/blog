@@ -8,6 +8,7 @@ type Mount = (host: HTMLElement) => void;
 const SCENES: Record<string, () => Promise<{ default: Mount }>> = {
   'frame-chain': () => import('./scenes/frame-chain'),
   'point-registration': () => import('./scenes/point-registration'),
+  'registration-error': () => import('./scenes/registration-error'),
 };
 
 function hasWebGL(): boolean {
