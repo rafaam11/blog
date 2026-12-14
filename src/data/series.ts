@@ -20,7 +20,6 @@ export const SERIES: SeriesMeta[] = [
     name: '수술 내비게이션을 위한 컴퓨터 비전',
     intro: '수술 내비게이션에 쓰이는 컴퓨터 비전의 개념을 하나씩 정리한다. 첫 글에서 정한 좌표계와 기호를 끝까지 쓴다.',
     planned: [
-      { order: 9, title: 'C-arm 보정' },
       { order: 10, title: 'Hand-eye 보정: AX=XB와 AX=YB' },
       { order: 11, title: '내시경 증강현실의 hand-eye 보정' },
       { order: 12, title: 'CT의 점을 화면에 올리기' },

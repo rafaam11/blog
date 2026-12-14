@@ -13,6 +13,7 @@ const SCENES: Record<string, () => Promise<{ default: Mount }>> = {
   'pinhole-camera': () => import('./scenes/pinhole-camera'),
   'calibration-poses': () => import('./scenes/calibration-poses'),
   'epipolar-plane': () => import('./scenes/epipolar-plane'),
+  'c-arm-phantom': () => import('./scenes/c-arm-phantom'),
 };
 
 function hasWebGL(): boolean {

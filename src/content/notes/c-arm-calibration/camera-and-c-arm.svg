@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 334" role="img" aria-labelledby="t">
+  <title id="t">카메라는 구멍, 영상 평면, 물체의 순서로 놓이고 C-arm은 선원, 물체, 검출기의 순서로 놓인다</title>
+  <defs>
+    <style>
+      text { font-family: "IBM Plex Sans KR", "Noto Sans KR", system-ui, sans-serif; font-size: 15px; fill: #14201f; text-anchor: middle; }
+      .s { font-size: 13px; fill: #5d6b69; }
+      .l { text-anchor: start; }
+      .r { text-anchor: end; }
+      .a { fill: #0e6b5c; }
+      .m { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; }
+      .o { fill: none; stroke: #cfd7d4; stroke-width: 1; }
+      .g { fill: none; stroke: #9aa6a3; stroke-width: 1.4; }
+      .w { fill: none; stroke: #0e6b5c; stroke-width: 1.6; }
+      .k { fill: none; stroke: #14201f; stroke-width: 1.6; }
+      .d { stroke-dasharray: 5 4; }
+    </style>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14201f"/></marker>
+    <marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0e6b5c"/></marker>
+  </defs>
+  <rect width="660" height="334" fill="#ffffff"/>
+  <text x="24" y="22" class="l">카메라</text>
+  <path class="g" d="M90 96H620"/>
+  <path class="w" d="M90 96L540 42"/>
+  <path d="M220 34V136" stroke="#9aa6a3" stroke-width="2.4"/>
+  <path class="k" d="M540 96V42" marker-end="url(#h)"/>
+  <path d="M220 96V80.4" fill="none" stroke="#0e6b5c" stroke-width="1.7" marker-end="url(#hg)"/>
+  <circle cx="90" cy="96" r="5" fill="#14201f"/>
+  <text x="90" y="122" class="s">바늘구멍</text>
+  <text x="540" y="122" class="s">물체</text>
+  <text x="220" y="154" class="s">영상 평면 (상상한 것)</text>
+  <text x="24" y="188" class="l">C-arm</text>
+  <path class="g" d="M90 262H620"/>
+  <path class="w" d="M90 262L560 204.2"/>
+  <path d="M560 200V302" stroke="#9aa6a3" stroke-width="2.4"/>
+  <path class="k" d="M350 262V230" marker-end="url(#h)"/>
+  <path d="M560 262V204.2" fill="none" stroke="#0e6b5c" stroke-width="1.7" marker-end="url(#hg)"/>
+  <circle cx="90" cy="262" r="5" fill="#14201f"/>
+  <text x="90" y="288" class="s">X선 선원</text>
+  <text x="350" y="288" class="s">몸속의 물체</text>
+  <text x="560" y="320" class="s">검출기 (실제로 있는 것)</text>
+</svg>
