@@ -100,7 +100,7 @@ export default function mount(host: HTMLElement) {
     vertices.setXYZ(i, p.x, p.y, p.z);
   }
   sphere.computeVertexNormals();
-  room.add(new THREE.Mesh(sphere, stage.solid('ink-2', 0.5)));
+  room.add(new THREE.Mesh(sphere, stage.solid('ink-2', 0.44)));
 
   const around = directions(SURFACE);
   const surface = around.map(face);
@@ -153,7 +153,7 @@ export default function mount(host: HTMLElement) {
   const accent = stage.flat('accent');
   const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(2.2, 12, 8), accent, truth.length);
   dots.frustumCulled = false;
-  const lines = new THREE.LineSegments(new THREE.BufferGeometry(), stage.line('accent'));
+  const lines = new THREE.LineSegments(new THREE.BufferGeometry(), stage.line('accent', 0.95));
   lines.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(truth.length * 6), 3));
   lines.frustumCulled = false;
   room.add(dots, lines);
