@@ -15,7 +15,7 @@ export default function mount(host: HTMLElement) {
     target: [-30, 188, 0],
     hfov: 45,
   });
-  const grey = stage.line('ink-2');
+  const grey = stage.line('ink-2', 0.95);
   const accent = stage.flat('accent');
 
   const marker = (material: THREE.Material, size: number) => {
@@ -57,7 +57,7 @@ export default function mount(host: HTMLElement) {
     still.position.x = x;
     stage.scene.add(still);
     const poses = WAYS.map((way) => {
-      const group = moving(way === null ? 1 : 0.4);
+      const group = moving(way === null ? 1 : 0.3);
       group.matrixAutoUpdate = false;
       stage.scene.add(group);
       return { way, group };
