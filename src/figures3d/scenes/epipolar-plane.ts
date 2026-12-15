@@ -22,7 +22,7 @@ export default function mount(host: HTMLElement) {
   space.rotation.x = Math.PI;
   stage.scene.add(space);
 
-  const grey = stage.line('ink-2');
+  const grey = stage.line('ink-2', 1.1);
   const thin = stage.line('line');
   const accent = stage.flat('accent');
   const accentLine = stage.line('accent');
@@ -39,6 +39,7 @@ export default function mount(host: HTMLElement) {
   const place = (mesh: THREE.Mesh | THREE.LineSegments, points: THREE.Vector3[]) => {
     mesh.geometry.setFromPoints(points);
     mesh.geometry.getAttribute('position').needsUpdate = true;
+    if (mesh instanceof THREE.Mesh) mesh.geometry.computeBoundingSphere();
   };
 
   const half = new THREE.Vector2(CENTRE.x, CENTRE.y).divideScalar(FOCAL);
@@ -97,7 +98,7 @@ export default function mount(host: HTMLElement) {
   const show = readout(stage, '점이 찍힌 자리 (픽셀)', ['영상', '가로 u', '세로 v'], ['왼쪽', '오른쪽']);
 
   const world = (v: THREE.Vector3) => v.applyMatrix4(space.matrixWorld);
-  stage.label('왼쪽 카메라', () => world(centres[0].clone()), { align: 'center', dy: -26 });
+  stage.label('왼쪽 카메라', () => world(centres[0].clone()), { align: 'center', dy: -48 });
   stage.label('오른쪽 카메라', () => world(centres[1].clone()), { align: 'center', dy: 34 });
   stage.label('점', () => world(point.position.clone()), { align: 'center', dy: -20 });
 
