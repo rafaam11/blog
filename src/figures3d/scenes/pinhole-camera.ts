@@ -26,7 +26,7 @@ export default function mount(host: HTMLElement) {
   stage.scene.add(camera);
   camera.add(triad(stage, 34));
 
-  const grey = stage.line('ink-2');
+  const grey = stage.line('ink-2', 1.1);
   const thin = stage.line('line');
   const accent = stage.flat('accent');
   const zero = new THREE.Vector3();
@@ -79,8 +79,8 @@ export default function mount(host: HTMLElement) {
   camera.add(hit, point, ray);
 
   const world = (v: THREE.Vector3) => v.applyMatrix4(camera.matrixWorld);
-  stage.label('카메라 중심', () => world(new THREE.Vector3()), { align: 'center', dy: -22 });
-  stage.label('정규 평면', () => world(new THREE.Vector3(0, UNIT * 0.6, UNIT)), { align: 'center', dy: 34 });
+  stage.label('카메라 중심', () => world(new THREE.Vector3()), { align: 'center', dy: -57 });
+  stage.label('정규 평면', () => world(new THREE.Vector3(0, UNIT * 0.6, UNIT)), { align: 'center', dy: 42 });
   stage.label('영상 평면', () => world(new THREE.Vector3(0, -height / 2, state.f * ENLARGE)), { align: 'left', dx: 10, dy: -16 });
   stage.label('점', () => world(point.position.clone()), { align: 'center', dy: 24 });
 
