@@ -1,6 +1,9 @@
 // Shared stage for the 3D figures: renderer, camera, orbit control, theme colours, labels, inputs.
 // Rules are in docs/DESIGN.md ("3D 그림"): nothing moves by itself, and a frame is drawn only
 // after the reader does something, the size changes or the theme changes.
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
@@ -47,8 +50,12 @@ export class Stage {
   private readonly renderer: THREE.WebGLRenderer;
   private readonly camera = new THREE.PerspectiveCamera(40, 1.6, 10, 10000);
   private readonly controls: OrbitControls;
-  private readonly materials: { token: Token; material: THREE.MeshBasicMaterial | THREE.MeshLambertMaterial | THREE.LineBasicMaterial }[] = [];
-  private readonly labels: { el: HTMLElement; at: () => THREE.Vector3; align: number; dx: number; dy: number }[] = [];
+  private readonly materials: { token: Token; material: THREE.MeshBasicMaterial | THREE.MeshLambertMaterial | THREE.LineBasicMaterial | LineMaterial }[] = [];
+  private readonly labels: { el: HTMLElement; leader: HTMLElement; at: () => THREE.Vector3; align: number; dx: number; dy: number }[] = [];
+  private readonly strokes = new Map<THREE.LineBasicMaterial, LineMaterial>();
+  private readonly syncLines: (() => void)[] = [];
+  private readonly sky = new THREE.HemisphereLight();
+  private readonly labelObserver = new ResizeObserver(() => this.placeLabels());
   private queued = false;
 
   constructor(host: HTMLElement, private readonly options: StageOptions) {
@@ -65,10 +72,21 @@ export class Stage {
     const canvas = this.renderer.domElement;
     this.view.append(canvas);
 
-    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9593, 2.6));
-    const sun = new THREE.DirectionalLight(0xffffff, 1.2);
-    sun.position.set(-300, 600, 500);
-    this.scene.add(sun);
+    this.sky.intensity = 1.55;
+    const sun = new THREE.DirectionalLight();
+    sun.intensity = 2.1;
+    sun.position.set(-300, 500, 340);
+    const rim = new THREE.DirectionalLight();
+    rim.intensity = 0.85;
+    rim.position.set(420, 180, -500);
+    this.scene.add(this.sky, sun, rim);
+    this.light();
+
+    // Draw unlit annotations after translucent shells, still testing against opaque depth.
+    this.renderer.setTransparentSort((a, b) =>
+      Number(a.material.depthWrite) - Number(b.material.depthWrite) ||
+      a.renderOrder - b.renderOrder || b.z - a.z || a.id - b.id,
+    );
 
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableZoom = false; // the wheel belongs to the page
@@ -83,6 +101,7 @@ export class Stage {
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => this.recolour());
 
     host.append(live);
+    queueMicrotask(() => this.prepareLines());
   }
 
   /** Request one frame. Several calls before the next frame are drawn together. */
@@ -91,6 +110,7 @@ export class Stage {
     this.queued = true;
     requestAnimationFrame(() => {
       this.queued = false;
+      for (const sync of this.syncLines) sync();
       this.renderer.render(this.scene, this.camera);
       this.placeLabels();
     });
@@ -106,7 +126,7 @@ export class Stage {
 
   /** Unlit: shows exactly the token colour. For axes, arrows and points. */
   flat(token: Token) {
-    return this.track(token, new THREE.MeshBasicMaterial());
+    return this.track(token, new THREE.MeshBasicMaterial({ toneMapped: false, transparent: true, depthWrite: true }));
   }
 
   /** Lit: for bodies. An opacity below 1 makes a see-through body. */
@@ -117,8 +137,47 @@ export class Stage {
     );
   }
 
-  line(token: Token) {
-    return this.track(token, new THREE.LineBasicMaterial());
+  line(token: Token, width = token === 'line' ? 1 : token === 'accent' ? 1.8 : 1.4) {
+    const source = this.track(token, new THREE.LineBasicMaterial());
+    const faint = token === 'line';
+    const stroke = new LineMaterial({
+      linewidth: width, toneMapped: false, transparent: faint, opacity: faint ? 0.42 : 1,
+      depthWrite: !faint, alphaToCoverage: !faint,
+    });
+    this.strokes.set(source, this.track(faint ? 'ink-2' : token, stroke));
+    return source;
+  }
+
+  // Keep the scene's line as the source of coordinates and local transforms.
+  // All figures construct their line objects synchronously before the first draw.
+  private prepareLines() {
+    const lines: THREE.Line[] = [];
+    this.scene.traverse((o) => { if (o instanceof THREE.Line) lines.push(o); });
+    for (const line of lines) {
+      const material = this.strokes.get(line.material as THREE.LineBasicMaterial);
+      if (!material) continue;
+      const pos = line.geometry.getAttribute('position') as THREE.BufferAttribute;
+      const pairs = line instanceof THREE.LineSegments;
+      const count = pairs ? pos.count / 2 : pos.count - (line instanceof THREE.LineLoop ? 0 : 1);
+      const coords = new Float32Array(count * 6);
+      const geometry = new LineSegmentsGeometry().setPositions(coords);
+      const stroke = new LineSegments2(geometry, material);
+      stroke.frustumCulled = false;
+      line.layers.disable(0);
+      line.add(stroke);
+      let version = -1;
+      this.syncLines.push(() => {
+        if (version === pos.version) return;
+        version = pos.version;
+        if (pairs) coords.set(pos.array);
+        else for (let i = 0; i < count; i++) {
+          const j = (i + 1) % pos.count;
+          coords.set([pos.getX(i), pos.getY(i), pos.getZ(i), pos.getX(j), pos.getY(j), pos.getZ(j)], i * 6);
+        }
+        geometry.attributes.instanceStart.needsUpdate = true;
+        geometry.computeBoundingSphere();
+      });
+    }
   }
 
   /** Text pinned to a point in the scene. */
@@ -127,8 +186,12 @@ export class Stage {
     el.className = kind === 'T' ? 'fig3d-label T' : 'fig3d-label';
     el.textContent = text;
     el.setAttribute('aria-hidden', 'true');
-    this.view.append(el);
-    this.labels.push({ el, at, align: { left: 0, center: 0.5, right: 1 }[align], dx, dy });
+    const leader = document.createElement('span');
+    leader.className = 'fig3d-leader';
+    leader.setAttribute('aria-hidden', 'true');
+    this.view.append(leader, el);
+    this.labelObserver.observe(el);
+    this.labels.push({ el, leader, at, align: { left: 0, center: 0.5, right: 1 }[align], dx, dy });
   }
 
   /** `start` is the value before the reader moves the slider. It is `min` unless given. */
@@ -174,7 +237,7 @@ export class Stage {
     this.panel.append(el);
   }
 
-  private track<M extends THREE.MeshBasicMaterial | THREE.MeshLambertMaterial | THREE.LineBasicMaterial>(token: Token, material: M): M {
+  private track<M extends THREE.MeshBasicMaterial | THREE.MeshLambertMaterial | THREE.LineBasicMaterial | LineMaterial>(token: Token, material: M): M {
     material.color.set(this.colour(token));
     this.materials.push({ token, material });
     return material;
@@ -184,7 +247,20 @@ export class Stage {
     return getComputedStyle(document.documentElement).getPropertyValue(`--${token}`).trim();
   }
 
+  private light() {
+    // Normalize the lighter neutral so both themes have comparable illumination.
+    const neutral = new THREE.Color(this.colour('surface'));
+    if (neutral.g < 0.5) neutral.set(this.colour('ink'));
+    neutral.multiplyScalar(1 / Math.max(neutral.r, neutral.g, neutral.b));
+    this.sky.color.copy(neutral);
+    this.sky.groundColor.copy(neutral).multiplyScalar(0.25);
+    for (const child of this.scene.children) {
+      if (child instanceof THREE.DirectionalLight) child.color.copy(neutral);
+    }
+  }
+
   private recolour() {
+    this.light();
     for (const { token, material } of this.materials) material.color.set(this.colour(token));
     this.draw();
   }
@@ -203,14 +279,45 @@ export class Stage {
 
   private placeLabels() {
     const { clientWidth: w, clientHeight: h } = this.view;
-    const widths = this.labels.map(({ el }) => el.offsetWidth);
-    this.labels.forEach(({ el, at, align, dx, dy }, i) => {
+    const placed: { x: number; y: number; right: number; bottom: number }[] = [];
+    const items = this.labels.map(({ el, leader, at, align, dx, dy }) => {
       const p = at().clone().project(this.camera);
-      // Keep the whole text inside the picture: on a phone the outer labels would be cut off.
-      const x = THREE.MathUtils.clamp(((p.x + 1) / 2) * w + dx - align * widths[i], 4, w - widths[i] - 4);
-      const y = ((1 - p.y) / 2) * h + dy;
-      el.style.transform = `translate(${x}px, ${y}px) translateY(-50%)`;
+      const { width, height } = el.getBoundingClientRect();
+      const ax = (p.x + 1) * w / 2;
+      const ay = (1 - p.y) * h / 2;
+      return { el, leader, ax, ay, width, height, x: ax + dx - align * width, y: ay + dy - height / 2 };
     });
+    for (const item of items) {
+      const { width, height, el } = item;
+      const maxX = w - width - 4, maxY = h - height - 4;
+      const left = THREE.MathUtils.clamp(item.x, 4, maxX);
+      const top = THREE.MathUtils.clamp(item.y, 4, maxY);
+      // A nearest free rectangle touches a boundary or one of the previous labels.
+      const xs = [left, 4, maxX], ys = [top, 4, maxY];
+      for (const box of placed) {
+        xs.push(box.x - width - 3, box.right + 3);
+        ys.push(box.y - height - 3, box.bottom + 3);
+      }
+      let best = Infinity, x = left, y = top;
+      for (const a of xs) for (const b of ys) {
+        if (a < 4 || b < 4 || a > maxX || b > maxY) continue;
+        if (placed.some(r => a < r.right + 3 && a + width + 3 > r.x && b < r.bottom + 3 && b + height + 3 > r.y)) continue;
+        const covers = items.some(({ ax, ay }) => ax > a - 3 && ax < a + width + 3 && ay > b - 3 && ay < b + height + 3);
+        const cost = (a - left) ** 2 + (b - top) ** 2 + (covers ? 400 : 0);
+        if (cost < best) { best = cost; x = a; y = b; }
+      }
+      const { ax, ay, leader } = item;
+      const dx = THREE.MathUtils.clamp(ax, x, x + width) - ax;
+      const dy = THREE.MathUtils.clamp(ay, y, y + height) - ay;
+      const distance = Math.hypot(dx, dy);
+      leader.hidden = distance < 16 || Math.hypot(x - left, y - top) < 10;
+      if (!leader.hidden) {
+        leader.style.width = `${distance - 4}px`;
+        leader.style.transform = `translate(${ax}px, ${ay}px) rotate(${Math.atan2(dy, dx)}rad) translateX(4px)`;
+      }
+      placed.push({ x, y, right: x + width, bottom: y + height });
+      el.style.transform = `translate(${x}px, ${y}px)`;
+    }
   }
 
   private onKey(e: KeyboardEvent) {

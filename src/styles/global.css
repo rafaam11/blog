@@ -121,7 +121,8 @@ p { margin: 0 0 1.1em; }
 .fig3d-view:active { cursor: grabbing; }
 .fig3d-view:focus-visible, .fig3d input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 .fig3d-view canvas { display: block; position: absolute; inset: 0; }
-.fig3d-label { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font-size: 0.82rem; line-height: 1.3; font-weight: 600; color: var(--ink); }
+.fig3d-leader { position: absolute; top: 0; left: 0; height: 1px; transform-origin: left center; background: var(--ink-2); opacity: 0.6; pointer-events: none; }
+.fig3d-label { z-index: 1; padding: 1px 3px; background: color-mix(in srgb, var(--surface) 92%, transparent); border-radius: 2px; position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font-size: 0.82rem; line-height: 1.3; font-weight: 600; color: var(--ink); }
 .fig3d-label.T { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 400; color: var(--accent); }
 .fig3d-panel { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; padding: 14px 18px 16px; border-top: 1px solid var(--line); font-size: 0.87rem; line-height: 1.5; }
 .fig3d-slider { flex: 1 1 100%; display: grid; grid-template-columns: 7rem minmax(0, 1fr) 4.2rem; gap: 12px; align-items: center; }
