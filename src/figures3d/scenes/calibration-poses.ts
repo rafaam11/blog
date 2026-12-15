@@ -16,7 +16,7 @@ const ERRORS: [number, number][] = [
 export default function mount(host: HTMLElement) {
   const stage = new Stage(host, {
     label: '바둑판무늬 판 하나를 네 방향에서 찍는 카메라들의 자세와 각 카메라에 찍힌 판의 모양을 보여 주는 3D 그림.',
-    eye: [250, 210, 330],
+    eye: [210, 285, 370],
     target: [0, 56, 0],
     hfov: 38,
   });
@@ -42,7 +42,7 @@ export default function mount(host: HTMLElement) {
   const edge = [[-50, -40], [50, -40], [50, 40], [-50, 40]].map(([x, y]) => new THREE.Vector3(x, y, 0));
   board.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(edge), stage.line('ink-2')));
 
-  const grey = stage.line('ink-2');
+  const grey = stage.line('ink-2', 1.05);
   const seen = stage.flat('accent');
   seen.side = THREE.DoubleSide;
   const corners = [[-40, -30], [40, -30], [40, 30], [-40, 30]].map(([x, y]) => new THREE.Vector3(x, y, 0));
