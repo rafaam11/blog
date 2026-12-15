@@ -103,8 +103,8 @@ export default function mount(host: HTMLElement) {
     FIDUCIALS.map(() => vec(normal(), normal(), normal()).multiplyScalar(FLE / Math.sqrt(3))),
   );
 
-  stage.label('표지점', () => toRoom(fiducials[1].position), { align: 'right', dx: -16, dy: -8 });
-  stage.label('표지점의 중심', () => toRoom(centre.position), { align: 'right', dx: -9, dy: 27 });
+  stage.label('표지점', () => toRoom(fiducials[1].position), { align: 'right', dx: -24, dy: -18 });
+  stage.label('표지점의 중심', () => toRoom(centre.position), { align: 'right', dx: -14, dy: 26 });
   let spread = 0; // keeps the name of the target clear of the cloud
   stage.label('목표', () => toRoom(target.position.clone().sub(vec(0, 0, spread))), { align: 'left', dy: 15 });
 
