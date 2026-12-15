@@ -54,7 +54,7 @@ export default function mount(host: HTMLElement) {
     triad(stage, 26),
     new THREE.LineSegments(
       new THREE.BufferGeometry().setFromPoints(rim.flatMap((p, i) => [zero, p, p, rim[(i + 1) % 4]])),
-      stage.line('ink-2'),
+      stage.line('ink-2', 1),
     ),
   );
   world.add(camera);
@@ -114,17 +114,17 @@ export default function mount(host: HTMLElement) {
 
   const markerAt = () => new THREE.Vector3(0, 0, -state.length).applyMatrix4(IMAGE_CAMERA);
   stage.label('목표', () => inRoom(TARGET), { align: 'left', dx: 12, dy: 20 });
-  stage.label('기준 마커', () => inRoom(origin(IMAGE_PATIENT)), { align: 'right', dx: -14 });
+  stage.label('기준 마커', () => inRoom(origin(IMAGE_PATIENT)), { align: 'right', dx: -14, dy: -18 });
   stage.label('카메라', () => inRoom(origin(IMAGE_CAMERA)), { align: 'left', dx: 12, dy: 16 });
   stage.label('내시경 마커', () => inRoom(markerAt()), { align: 'right', dx: -12, dy: -12 });
   stage.label('표지점의 중심', () => inRoom(centroid), { align: 'right', dx: 2, dy: -50 });
 
-  stage.label('내시경 화면의 가운데', () => new THREE.Vector3(0, HALF, 0).applyMatrix4(screen.matrixWorld), { dy: -12 });
+  stage.label('내시경 화면의 가운데', () => new THREE.Vector3(0, -HALF, 0).applyMatrix4(screen.matrixWorld), { dy: 37 });
   const onScreen = (x: number, y: number) => () => new THREE.Vector3(x * HALF, y * HALF, 0).applyMatrix4(screen.matrixWorld);
-  stage.label('내시경 마커', onScreen(-1, 0), { align: 'left', dx: 4, dy: 16 });
-  stage.label('hand-eye', onScreen(1, 0), { align: 'right', dx: -4, dy: -10 });
-  stage.label('기준 마커', onScreen(0, 1), { dy: 14 });
-  stage.label('정합', onScreen(0, -1), { dy: -12 });
+  stage.label('내시경 마커', onScreen(-1, 0), { align: 'left', dx: 4, dy: 21 });
+  stage.label('hand-eye', onScreen(1, 0), { align: 'right', dx: 15, dy: -26 });
+  stage.label('기준 마커', onScreen(0, 1), { dy: -11 });
+  stage.label('정합', onScreen(0, -1), { dy: 12 });
 
   const column = (i: number) => new THREE.Vector3().setFromMatrixColumn(IMAGE_CAMERA, i);
   const [right, view] = [0, 2].map(column);
