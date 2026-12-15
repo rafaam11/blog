@@ -51,11 +51,11 @@ export default function mount(host: HTMLElement) {
     );
     const rays = new THREE.LineSegments(
       new THREE.BufferGeometry().setFromPoints(beads.flatMap(() => [new THREE.Vector3(), new THREE.Vector3()])),
-      stage.line('line'),
+      stage.line('line', 0.8),
     );
     const middle = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
-      stage.line(token),
+      stage.line(token, 1.6),
     );
     for (const line of [frame, rays, middle]) line.frustumCulled = false;
     space.add(frame, rays, middle);
