@@ -88,9 +88,9 @@ export default function mount(host: HTMLElement) {
   stage.label('도구', () => origin(tool.matrix), { align: 'left', dx: 12, dy: -12 });
   stage.label('도구 끝', () => TIP.clone().applyMatrix4(tool.matrix), { align: 'left', dx: 8 });
   stage.label('영상 (CT)', () => new THREE.Vector3(SIZE / 2, SIZE / 2, SIZE).applyMatrix4(roomImage), { dy: -26 });
-  stage.label('도구 끝', () => virtualTip.position.clone().applyMatrix4(roomImage), { align: 'left', dx: 8 });
+  stage.label('도구 끝', () => virtualTip.position.clone().applyMatrix4(roomImage), { align: 'left', dx: 8, dy: 17 });
   stage.label('T tracker←tool', () => toolToTracker.at(0.5), { kind: 'T', dy: -18 });
-  stage.label('T tracker←patient', () => patientToTracker.at(0.4), { kind: 'T', align: 'right', dx: -6, dy: 14 });
+  stage.label('T tracker←patient', () => patientToTracker.at(0.4), { kind: 'T', align: 'right', dx: -24, dy: 12 });
   stage.label('T image←patient', () => patientToImage.at(0.55), { kind: 'T', dy: 18 });
 
   const state = { push: 0, moved: 0 };
