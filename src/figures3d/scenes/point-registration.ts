@@ -73,8 +73,8 @@ export default function mount(host: HTMLElement) {
   });
 
   const at = (p: THREE.Vector3) => () => toRoom(p.clone().applyMatrix4(patient.matrix));
-  IMAGE.forEach((p, i) => stage.label(`${i + 1}`, () => toRoom(p), { dy: -15 }));
-  stage.label('영상 (CT)', () => toRoom(vec(SIZE, SIZE / 2, SIZE)), { align: 'left', dx: 10, dy: -4 });
+  IMAGE.forEach((p, i) => stage.label(`${i + 1}`, () => toRoom(p), { dx: i === 1 || i === 3 ? -14 : 14, dy: -6 }));
+  stage.label('영상 (CT)', () => toRoom(vec(SIZE, SIZE / 2, SIZE)), { align: 'left', dx: 10, dy: -14 });
   stage.label('영상 원점', () => toRoom(vec(0, 0, 0)), { align: 'right', dx: -12, dy: 12 });
   stage.label('환자 원점', at(vec(0, 0, 0)), { align: 'right', dx: -24, dy: -12 });
   const patientCentre = at(CENTRE.clone().applyMatrix4(inv(TRUE_IMAGE_PATIENT)));
