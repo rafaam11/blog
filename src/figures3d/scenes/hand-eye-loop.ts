@@ -35,7 +35,7 @@ export default function mount(host: HTMLElement) {
   }
   stage.scene.add(board);
 
-  const grey = stage.line('ink-2');
+  const grey = stage.line('ink-2', 1);
   const scope = (opacity: number) => {
     const body = stage.solid('ink-2', opacity);
     const marker = new THREE.Group();
@@ -86,7 +86,7 @@ export default function mount(host: HTMLElement) {
     origin(places[0][key].matrix).add(origin(places[1][key].matrix)).multiplyScalar(0.5);
   const along = (i: number) => () => origin(places[i].marker.matrix).lerp(origin(places[i].camera.matrix), 0.55);
   stage.label('A', middle('marker'), { kind: 'T', dy: -16 });
-  stage.label('B', middle('camera'), { kind: 'T', dy: 20 });
+  stage.label('B', middle('camera'), { kind: 'T', dx: 18, dy: 29 });
   stage.label('X', along(0), { kind: 'T', align: 'right', dx: -12 });
   stage.label('X', along(1), { kind: 'T', align: 'left', dx: 12 });
   stage.label('위치 1', () => new THREE.Vector3(0, 48, 0).applyMatrix4(places[0].marker.matrix), { align: 'right', dx: 4, dy: -14 });
