@@ -41,6 +41,8 @@ p { margin: 0 0 1.1em; }
 .page > h1 { margin-bottom: 14px; }
 .page > .intro { max-width: var(--measure); color: var(--ink-2); margin-bottom: 36px; }
 .page h2 { margin-top: 48px; }
+.page h2 a { color: var(--ink); text-decoration: none; }
+.page h2 a:hover { color: var(--accent); }
 
 /* 홈 첫 화면 */
 .lede { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 72px 0 64px; }
@@ -73,8 +75,12 @@ p { margin: 0 0 1.1em; }
 .rows.cat-list > li { grid-template-columns: 7.5rem minmax(0, 1fr) auto; }
 .rows .n a { color: var(--ink-2); }
 
-/* 테마 필터: 목록 위 한 줄. 현재 테마는 머리 메뉴와 같은 밑줄로 표시한다 */
-.cats { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0 0 14px; font-size: 0.85rem; line-height: 1.6; }
+/* 분류 메뉴: 큰 분류마다 한 줄. 현재 분류는 머리 메뉴와 같은 밑줄로 표시한다 */
+.cats { display: grid; gap: 4px; margin: 0 0 14px; font-size: 0.85rem; line-height: 1.6; }
+.cats .row { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); align-items: baseline; }
+.cats .row > * { justify-self: start; }
+.cats .in { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+.cats .g { font-weight: 600; }
 .cats a { color: var(--ink-2); text-decoration: none; padding: 2px 0; }
 .cats a:hover { color: var(--ink); }
 .cats a[aria-current="page"] { color: var(--ink); box-shadow: 0 2px 0 var(--accent); }
@@ -185,7 +191,7 @@ p { margin: 0 0 1.1em; }
   .block { padding: 40px 0; }
   .page { padding-top: 36px; padding-bottom: 48px; }
   .rows > li, .rows.notes > li, .rows.cat-list > li { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 14px 0; }
-  .cats { gap: 2px 12px; }
+  .cats .in { gap: 2px 12px; }
   .note { padding-top: 36px; padding-bottom: 48px; }
   .pager { grid-template-columns: 1fr; }
   .pager .r { text-align: left; }

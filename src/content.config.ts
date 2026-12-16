@@ -12,6 +12,7 @@ export const NOTE_TYPES = [
   'Development Log',
   'Research Journey',
   'Project Case Study',
+  'Essay',
 ] as const;
 
 const notes = defineCollection({
@@ -25,7 +26,7 @@ const notes = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     type: z.enum(NOTE_TYPES),
-    // One of the five themes in src/data/categories.ts. The Korean name is the canonical value.
+    // One of the themes in src/data/categories.ts. The Korean name is the canonical value.
     category: z.preprocess(normalizeCategory, z.enum(CATEGORY_NAMES)),
     tags: z.array(z.string()).default([]),
     series: z.string().optional(),

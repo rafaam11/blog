@@ -1,10 +1,10 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getNotes } from '../lib/notes';
+import { getNotes, isLife } from '../lib/notes';
 import { SITE, url } from '../site';
 
 export async function GET(context: APIContext) {
-  const notes = await getNotes();
+  const notes = (await getNotes()).filter((n) => !isLife(n));
   const abs = (path: string) => new URL(url(path), context.site).href;
   return rss({
     title: SITE.title,

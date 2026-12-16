@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { groupOf } from '../data/categories';
 import { SERIES } from '../data/series';
 import { SITE } from '../site';
 
@@ -8,6 +9,14 @@ export type Note = CollectionEntry<'notes'>;
 export async function getNotes(): Promise<Note[]> {
   const all = await getCollection('notes', ({ data }) => (import.meta.env.PROD ? !data.draft : true));
   return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+}
+
+/**
+ * 일상 notes live only in their own section: the home page, the feed and the prev/next links of
+ * other notes leave them out.
+ */
+export function isLife(note: Note): boolean {
+  return groupOf(note.data.category).name === '일상';
 }
 
 /** Same rule the previous site used for tag URLs: lower case, non-letters to hyphens, Korean kept. */

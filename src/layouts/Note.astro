@@ -7,8 +7,8 @@ import Figures3d from '../components/Figures3d.astro';
 import PrevNext from '../components/PrevNext.astro';
 import SeriesBox from '../components/SeriesBox.astro';
 import Toc from '../components/Toc.astro';
-import { categorySlug } from '../data/categories';
-import { isoDate, seriesPosition, tagSlug, type Note, type SeriesPart } from '../lib/notes';
+import { categorySlug, groupOf } from '../data/categories';
+import { isLife, isoDate, seriesPosition, tagSlug, type Note, type SeriesPart } from '../lib/notes';
 import { url } from '../site';
 
 interface Props {
@@ -22,11 +22,15 @@ const { data } = note;
 const date = isoDate(data.date);
 const pos = seriesPosition(note, all);
 
+const group = groupOf(data.category);
+
 // Notes outside a series link to their neighbours by date. `all` is sorted newest first.
-const at = all.findIndex((n) => n.id === note.id);
+// 일상 notes and the rest are two separate chains.
+const chain = all.filter((n) => isLife(n) === isLife(note));
+const at = chain.findIndex((n) => n.id === note.id);
 const asPart = (n?: Note): SeriesPart | undefined => (n ? { order: 0, title: n.data.title, note: n } : undefined);
-const prev = pos ? pos.prev : asPart(all[at + 1]);
-const next = pos ? pos.next : asPart(all[at - 1]);
+const prev = pos ? pos.prev : asPart(chain[at + 1]);
+const next = pos ? pos.next : asPart(chain[at - 1]);
 ---
 
 <Base title={data.title} description={data.description} section="/notes/" ogType="article">
@@ -37,7 +41,7 @@ const next = pos ? pos.next : asPart(all[at - 1]);
   <main id="main" class="wrap note">
     <article>
       <header class="nhead">
-        <p class="kind"><a href={url('/notes/')}>Notes</a> / <a href={url(`/category/${categorySlug(data.category)}/`)}>{data.category}</a> / {data.type}</p>
+        <p class="kind"><a href={url('/notes/')}>Notes</a> / <a href={url(`/category/${group.slug}/`)}>{group.name}</a> / <a href={url(`/category/${categorySlug(data.category)}/`)}>{data.category}</a> / {data.type}</p>
         <h1>{data.title}</h1>
         <div class="meta">
           <time datetime={date}>{date}</time>

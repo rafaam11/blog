@@ -3,11 +3,11 @@ import Base from '../layouts/Base.astro';
 import FramesDiagram from '../components/FramesDiagram.astro';
 import CategoryNav from '../components/CategoryNav.astro';
 import NoteRow from '../components/NoteRow.astro';
-import { getNotes } from '../lib/notes';
+import { getNotes, isLife } from '../lib/notes';
 import { SITE, url } from '../site';
 
 const notes = await getNotes();
-const recent = notes.slice(0, 5);
+const recent = notes.filter((n) => !isLife(n)).slice(0, 5);
 
 // Research fields for the home page. These describe the research, not the blog themes (src/data/categories.ts).
 const fields = [

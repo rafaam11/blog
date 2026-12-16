@@ -37,8 +37,8 @@ math: false
 |---|---|---|
 | `title` | 예 | 글 제목 |
 | `date` | 예 | 발행 시각. `+0900`을 붙인다 |
-| `type` | 예 | 글 유형. 아래 일곱 가지 가운데 하나 |
-| `category` | 예 | 테마. 아래 다섯 가지 가운데 하나를 한국어 이름으로 적는다 |
+| `type` | 예 | 글 유형. 아래 여덟 가지 가운데 하나 |
+| `category` | 예 | 테마. 아래 여덟 가지 가운데 하나를 한국어 이름으로 적는다 |
 | `tags` | 아니오 | 태그 목록. 태그 주소는 소문자로 바뀐다(`3D-Vision`은 `/tags/3d-vision/`) |
 | `series` | 아니오 | 시리즈 이름. 시리즈에 속한 글에만 적는다 |
 | `seriesOrder` | 아니오 | 시리즈 안의 순서. 1부터 시작한다 |
@@ -46,18 +46,23 @@ math: false
 | `description` | 아니오 | 검색 결과와 공유 미리보기에 쓰는 한두 문장. 없으면 사이트 설명을 쓴다 |
 | `draft` | 아니오 | `true`이면 배포본에서 빠진다. 로컬 미리보기에는 보인다 |
 
-`type`에 쓸 수 있는 값: `Research Note`, `Paper Review`, `Technical Deep Dive`, `Implementation Note`, `Development Log`, `Research Journey`, `Project Case Study`. 뜻은 `docs/CONTENT-GUIDE.md`에 있다.
+`type`에 쓸 수 있는 값: `Research Note`, `Paper Review`, `Technical Deep Dive`, `Implementation Note`, `Development Log`, `Research Journey`, `Project Case Study`, `Essay`. 뜻은 `docs/CONTENT-GUIDE.md`에 있다.
 
 ## 테마 (`category`)
 
-| 한국어 이름 (front matter 값) | 주소 |
-|---|---|
-| `3D 비전` | `/category/3d-vision/` |
-| `로보틱스` | `/category/robotics/` |
-| `AI 비서` | `/category/ai-assistant/` |
-| `대학원` | `/category/grad-school/` |
-| `영어` | `/category/english/` |
+| 한국어 이름 (front matter 값) | 주소 | 큰 분류 |
+|---|---|---|
+| `3D 비전` | `/category/3d-vision/` | 연구 (`/category/research/`) |
+| `로보틱스` | `/category/robotics/` | 연구 |
+| `AI 비서` | `/category/ai-assistant/` | 기록 (`/category/log/`) |
+| `대학원` | `/category/grad-school/` | 기록 |
+| `영어` | `/category/english/` | 기록 |
+| `책` | `/category/books/` | 일상 (`/category/life/`) |
+| `여행` | `/category/travel/` | 일상 |
+| `리뷰` | `/category/reviews/` | 일상 |
 
+- 큰 분류는 적지 않는다. 테마를 따라 자동으로 정해진다.
+- 일상 글은 홈의 최근 노트와 RSS에 나오지 않는다. `/notes/`와 분류 페이지에는 나온다.
 - 한국어 이름이 정본이다. bolt Press가 내보내는 md의 `category`도 이 이름을 쓴다.
 - 띄어쓰기와 대소문자가 달라도(`AI비서`, `3d 비전`), 영어 slug를 적어도(`grad-school`), 한 칸짜리 목록(`[영어]`)이어도 빌드가 한국어 이름으로 바꿔 받는다.
 - 이름과 slug의 대응은 `src/data/categories.ts`에 있다. 테마 설명은 `docs/CONTENT-GUIDE.md`에 있다.
