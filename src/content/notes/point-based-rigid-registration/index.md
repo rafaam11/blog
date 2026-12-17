@@ -1,7 +1,7 @@
 ---
 title: 점 기반 강체 정합
 description: 양쪽에서 같은 점 몇 개를 짚어 환자와 영상을 잇는 변환을 구한다. 점이 몇 개 필요한지, SVD가 왜 회전을 주는지, 거울상은 왜 나오는지 정리한다.
-date: 2026-12-16 09:00:00 +0900
+date: 2026-12-18 09:00:00 +0900
 type: Technical Deep Dive
 category: 3D 비전
 tags: [정합, 강체변환, SVD, 수술내비게이션, 3D-Vision]
