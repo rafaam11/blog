@@ -1,7 +1,7 @@
 ---
 title: "표면 정합: ICP"
 description: 표지점 없이 얼굴 표면을 훑어 환자와 영상을 맞춘다. 짝을 모르는 채 되풀이하면 왜 맞아 가는지, 언제 엉뚱한 곳에서 멈추는지 정리한다.
-date: 2026-12-18 09:00:00 +0900
+date: 2026-12-22 09:00:00 +0900
 type: Technical Deep Dive
 category: 3D 비전
 tags: [정합, ICP, 표면정합, 수술내비게이션, 3D-Vision]
