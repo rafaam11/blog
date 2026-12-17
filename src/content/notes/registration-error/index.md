@@ -1,7 +1,7 @@
 ---
 title: "정합 오차: FLE, FRE, TRE"
 description: 표지점이 잘 맞았다고 수술할 곳도 잘 맞는 것은 아니다. 세 가지 오차의 뜻과 관계, 표지점을 어디에 붙여야 하는지를 정리한다.
-date: 2026-12-17 09:00:00 +0900
+date: 2026-12-20 09:00:00 +0900
 type: Technical Deep Dive
 category: 3D 비전
 tags: [정합, 정합오차, TRE, 수술내비게이션, 3D-Vision]
