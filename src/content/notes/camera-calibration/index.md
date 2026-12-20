@@ -1,7 +1,7 @@
 ---
 title: '카메라 보정: Zhang 방법과 DLT'
 description: 사진만 찍어서 카메라의 초점거리와 주점을 알아내는 원리, 평면판을 여러 각도로 찍어야 하는 이유, 재투영 오차가 작아도 틀릴 수 있는 이유를 정리한다.
-date: 2026-12-21 09:00:00 +0900
+date: 2026-12-28 09:00:00 +0900
 type: Technical Deep Dive
 category: 3D 비전
 tags: [카메라보정, Zhang, DLT, 호모그래피, 재투영오차]
