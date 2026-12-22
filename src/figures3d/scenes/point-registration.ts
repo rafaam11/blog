@@ -3,6 +3,7 @@
 // they were image coordinates, so both frames coincide; at the end the patient's axes show T_image←patient.
 // The points and the rotation match the NumPy code in the note that uses this figure.
 import * as THREE from 'three';
+import { HEAD_CENTRE as CENTRE, fiducial, loadHead, skinNormal } from '../parts';
 import { Stage, ball, inv, mul, pose, triad } from '../stage';
 
 const vec = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
@@ -18,7 +19,6 @@ const ROTATION = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4(
 ));
 
 const SIZE = 240; // edge of the image volume
-const CENTRE = vec(SIZE / 2, SIZE / 2, SIZE / 2);
 /** Where the made-up patient frame really is. Only used to draw the head around the patient's points. */
 const TRUE_IMAGE_PATIENT = pose([75, 10, -15], [10, 90, 215]);
 
@@ -26,12 +26,14 @@ const mean = (points: THREE.Vector3[]) =>
   points.reduce((sum, p) => sum.add(p), new THREE.Vector3()).divideScalar(points.length);
 const shift = (v: THREE.Vector3) => new THREE.Matrix4().makeTranslation(v);
 
-export default function mount(host: HTMLElement) {
+export default async function mount(host: HTMLElement) {
+  const head = await loadHead(); // before the stage, which expects its lines in the same turn
   const stage = new Stage(host, {
     label: '영상에서 짚은 표지점 네 개와 환자에게서 짚은 같은 표지점 네 개를 겹치는 3D 그림.',
-    eye: [-330, 260, 930],
-    target: [115, 34, -50],
-    hfov: 44,
+    eye: [-300, 250, 980],
+    target: [120, -8, -40],
+    hfov: 49,
+    floor: { y: -282, x: 120, z: -60, radius: 330 },
   });
 
   // Room axes: the image's z (towards the head) is up and the face looks at the reader.
@@ -40,29 +42,42 @@ export default function mount(host: HTMLElement) {
   stage.scene.add(room);
   const toRoom = (p: THREE.Vector3) => p.clone().applyEuler(room.rotation);
 
-  const head = (material: THREE.Material) => {
-    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), material);
-    mesh.scale.set(72, 82, 88);
-    mesh.position.copy(CENTRE);
-    return mesh;
-  };
-
   const edges = new THREE.LineSegments(
     new THREE.EdgesGeometry(new THREE.BoxGeometry(SIZE, SIZE, SIZE)),
     stage.line('line'),
   );
   edges.position.copy(CENTRE);
-  const imagePoint = stage.flat('ink');
-  room.add(edges, head(stage.solid('ink-2', 0.22)), triad(stage, 52), ...IMAGE.map((p) => ball(p, 5.5, imagePoint)));
+  // The volume ends above the cut of the neck.
+  const scan = stage.glass('ink-2', 0.2, head, [new THREE.Plane(vec(0, 1, 0), 0)]);
+  scan.position.copy(CENTRE);
+  const outward = IMAGE.map((p) => skinNormal(head, p.clone().sub(CENTRE)));
+  const imagePoint = stage.mark('ink');
+  room.add(edges, scan, triad(stage, 52));
+  IMAGE.forEach((p, i) => {
+    const mark = stage.ghost(fiducial(stage, outward[i], imagePoint));
+    mark.traverse((part) => (part.castShadow = false)); // the two heads are drawn over each other, not in one room
+    mark.position.copy(p);
+    room.add(mark);
+  });
 
   const patient = new THREE.Group();
   patient.matrixAutoUpdate = false;
   const patientHead = new THREE.Group();
   patientHead.matrixAutoUpdate = false;
   patientHead.matrix.copy(inv(TRUE_IMAGE_PATIENT));
-  patientHead.add(head(stage.solid('accent', 0.2)));
-  const patientPoint = stage.flat('accent');
-  patient.add(patientHead, triad(stage, 52), ...PATIENT.map((p) => ball(p, 5.5, patientPoint)));
+  const skin = stage.glass('accent', 0.3, head);
+  skin.children[0].castShadow = true;
+  skin.position.copy(CENTRE);
+  patientHead.add(skin);
+  const patientPoint = stage.mark('accent');
+  // Shorter axes and a green origin, so that both frames can be told apart while they coincide.
+  patient.add(patientHead, triad(stage, 36), ball(vec(0, 0, 0), 6, patientPoint));
+  PATIENT.forEach((p, i) => {
+    const mark = stage.ghost(fiducial(stage, outward[i].clone().transformDirection(patientHead.matrix), patientPoint));
+    mark.traverse((part) => (part.castShadow = false));
+    mark.position.copy(p);
+    patient.add(mark);
+  });
   room.add(patient);
 
   // One thin bar per pair: its length is the distance in the table.

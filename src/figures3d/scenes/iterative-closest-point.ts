@@ -1,7 +1,7 @@
 // Iterative closest point: points swept over a face find their nearest surface points, move, and repeat.
 // The surface, the swept points and the steps are the same as in the NumPy code of the note.
 import * as THREE from 'three';
-import { Stage } from '../stage';
+import { Stage, cast } from '../stage';
 
 type Vec = [number, number, number];
 
@@ -85,7 +85,8 @@ export default function mount(host: HTMLElement) {
     label: '얼굴을 훑어 얻은 점들이 CT의 얼굴 표면에 맞아 들어가는 과정을 보여 주는 3D 그림.',
     eye: [360, 130, 600],
     target: [0, 0, 8],
-    hfov: 36,
+    hfov: 32,
+    floor: { y: -112, radius: 260 },
   });
 
   // Room axes: z (towards the head) is up and the face looks at the reader.
@@ -100,7 +101,7 @@ export default function mount(host: HTMLElement) {
     vertices.setXYZ(i, p.x, p.y, p.z);
   }
   sphere.computeVertexNormals();
-  room.add(new THREE.Mesh(sphere, stage.solid('ink-2', 0.44)));
+  room.add(cast(new THREE.Mesh(sphere, stage.solid('fig-light', { roughness: 0.7 }))));
 
   const around = directions(SURFACE);
   const surface = around.map(face);
@@ -150,13 +151,13 @@ export default function mount(host: HTMLElement) {
     return steps[count];
   }
 
-  const accent = stage.flat('accent');
+  const accent = stage.mark('accent');
   const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(2.2, 12, 8), accent, truth.length);
   dots.frustumCulled = false;
-  const lines = new THREE.LineSegments(new THREE.BufferGeometry(), stage.line('accent', 0.95));
-  lines.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(truth.length * 6), 3));
-  lines.frustumCulled = false;
-  room.add(dots, lines);
+  // One rod per pair. The farther apart the two are, the thicker the rod.
+  const rods = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 8), accent, truth.length);
+  rods.frustumCulled = false;
+  room.add(stage.ghost(dots, 0.35), stage.ghost(rods, 0.25));
 
   const state = { angle: 30, count: 0 };
   const angle = stage.slider('출발 각도', { min: 0, max: 90, step: 5, unit: '°', start: 30 }, (v) => {
@@ -179,19 +180,23 @@ export default function mount(host: HTMLElement) {
   function update() {
     const { points, pairs } = at(state.angle, state.count);
     const matrix = new THREE.Matrix4();
-    const ends = lines.geometry.getAttribute('position');
+    const up = new THREE.Vector3(0, 1, 0);
+    const turn = new THREE.Quaternion();
     let toSurface = 0;
     let toTruth = 0;
     points.forEach((p, i) => {
       const q = surface[pairs[i]];
       dots.setMatrixAt(i, matrix.makeTranslation(p));
-      ends.setXYZ(2 * i, p.x, p.y, p.z);
-      ends.setXYZ(2 * i + 1, q.x, q.y, q.z);
+      const gap = q.clone().sub(p);
+      const length = Math.max(gap.length(), 0.001);
+      const radius = THREE.MathUtils.clamp(length / 45, 0.35, 0.9);
+      turn.setFromUnitVectors(up, gap.divideScalar(length));
+      rods.setMatrixAt(i, matrix.compose(p.clone().add(q).multiplyScalar(0.5), turn, new THREE.Vector3(radius, length, radius)));
       toSurface += p.clone().sub(q).dot(normals[pairs[i]]) ** 2;
       toTruth += p.distanceToSquared(truth[i]);
     });
     dots.instanceMatrix.needsUpdate = true;
-    ends.needsUpdate = true;
+    rods.instanceMatrix.needsUpdate = true;
     show([toSurface, toTruth].map((sum) => Math.sqrt(sum / points.length)));
     stage.draw();
   }

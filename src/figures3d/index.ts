@@ -3,7 +3,7 @@
 // three.js is downloaded only when such a figure comes near the viewport.
 // Without WebGL or if loading fails, the still image simply stays.
 
-type Mount = (host: HTMLElement) => void;
+type Mount = (host: HTMLElement) => void | Promise<void>;
 
 const SCENES: Record<string, () => Promise<{ default: Mount }>> = {
   'frame-chain': () => import('./scenes/frame-chain'),
@@ -31,7 +31,7 @@ async function load(host: HTMLElement) {
   }
   try {
     const { default: mount } = await scene();
-    mount(host);
+    await mount(host);
     host.classList.add('is-live');
   } catch (error) {
     host.querySelector('.fig3d-live')?.remove();

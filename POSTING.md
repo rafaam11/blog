@@ -105,7 +105,7 @@ math: false
 ```
 
 - 장면은 `src/figures3d/scenes/`에 파일 하나로 만들고 `src/figures3d/index.ts`의 `SCENES`에 이름을 올린다.
-- 정지 그림은 장면의 처음 상태를 2배 해상도로 캡처한 것이다. 장면을 고치면 다시 찍는다.
+- 정지 그림은 장면의 처음 상태를 2배 해상도로 캡처한 것이다. 장면을 고치면 `npm run dev`를 켠 채 `node scripts/capture-figures.mjs http://localhost:4321/blog <장면 이름>`으로 다시 찍는다. 장면 이름을 빼면 모두 찍는다.
 - three.js는 독자가 그림 근처까지 내려왔을 때만 받는다. 3D 그림이 없는 글은 받지 않는다.
 - 쓰는 기준은 `docs/DESIGN.md`의 "3D 그림"을 본다.
 

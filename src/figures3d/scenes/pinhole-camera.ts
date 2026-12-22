@@ -1,6 +1,7 @@
 // Pinhole camera: a point, its ray, the plane z = 1 and the image plane.
 // Distances to the point are to scale. The two planes near the camera are enlarged.
 import * as THREE from 'three';
+import { cameraBody } from '../parts';
 import { Stage, ball, readout, rod, triad } from '../stage';
 
 const PIXEL = 0.005; // mm
@@ -15,20 +16,21 @@ const FAR = 400;
 export default function mount(host: HTMLElement) {
   const stage = new Stage(host, {
     label: '공간의 점에서 카메라 중심으로 가는 광선이 정규 평면과 영상 평면을 지나는 3D 그림.',
-    eye: [690, 300, 240],
-    target: [0, -22, -196],
-    hfov: 30,
+    eye: [650, 250, 170],
+    target: [0, -10, -165],
+    hfov: 38,
+    floor: { y: -88, z: -170, radius: 330 },
   });
 
   // Camera axes: x to the right, y down, z forward.
   const camera = new THREE.Group();
   camera.rotation.x = Math.PI;
   stage.scene.add(camera);
-  camera.add(triad(stage, 34));
+  camera.add(cameraBody(stage, 62), stage.ghost(triad(stage, 34), 0.5));
 
   const grey = stage.line('ink-2', 1.1);
   const thin = stage.line('line');
-  const accent = stage.flat('accent');
+  const accent = stage.mark('accent');
   const zero = new THREE.Vector3();
 
   const segments = (points: THREE.Vector3[], material: THREE.Material) =>
@@ -37,10 +39,9 @@ export default function mount(host: HTMLElement) {
   camera.add(segments([zero, RAY.clone().multiplyScalar(FAR)], thin));
 
   /** A see-through rectangle at z = 0 of its own group, with a frame and a grid. */
-  function plane(width: number, height: number, columns: number, rows: number) {
+  function plane(width: number, height: number, columns: number, rows: number, tint: THREE.Material) {
     const group = new THREE.Group();
-    const sheet = new THREE.Mesh(new THREE.PlaneGeometry(width, height), stage.solid('ink-2', 0.14));
-    (sheet.material as THREE.Material).side = THREE.DoubleSide;
+    const sheet = new THREE.Mesh(new THREE.PlaneGeometry(width, height), tint);
     const grid: THREE.Vector3[] = [];
     for (let i = 0; i <= columns; i++) {
       const x = (i / columns - 0.5) * width;
@@ -55,23 +56,23 @@ export default function mount(host: HTMLElement) {
     return group;
   }
 
-  const unitPlane = plane(UNIT * 1.6, UNIT * 1.2, 1, 1);
+  const unitPlane = plane(UNIT * 1.6, UNIT * 1.2, 1, 1, stage.sheet('ink-2', 0.16));
   unitPlane.position.z = UNIT;
   const width = COLUMNS * PIXEL * ENLARGE;
   const height = ROWS * PIXEL * ENLARGE;
-  const imagePlane = plane(width, height, 8, 6);
+  const imagePlane = plane(width, height, 8, 6, stage.sheet('accent', 0.14));
   const corner = new THREE.Vector3(-width / 2, -height / 2, 0);
   imagePlane.add(
-    rod(corner, corner.clone().add(new THREE.Vector3(34, 0, 0)), 1.3, stage.flat('ax-x')),
-    rod(corner, corner.clone().add(new THREE.Vector3(0, 34, 0)), 1.3, stage.flat('ax-y')),
-    ball(zero, 2.4, stage.flat('ink')),
+    rod(corner, corner.clone().add(new THREE.Vector3(34, 0, 0)), 1.3, stage.mark('ax-x')),
+    rod(corner, corner.clone().add(new THREE.Vector3(0, 34, 0)), 1.3, stage.mark('ax-y')),
+    ball(zero, 2.4, stage.mark('ink')),
   );
 
   const edges = segments(Array.from({ length: 8 }, () => new THREE.Vector3()), grey);
   edges.frustumCulled = false;
   camera.add(edges);
 
-  camera.add(ball(RAY.clone().multiplyScalar(UNIT), 3, stage.flat('ink')));
+  camera.add(ball(RAY.clone().multiplyScalar(UNIT), 3, stage.mark('ink')));
   const hit = ball(zero, 3.4, accent);
   const point = ball(zero, 7, accent);
   const ray = rod(zero, new THREE.Vector3(0, 0, 1), 1.1, accent);

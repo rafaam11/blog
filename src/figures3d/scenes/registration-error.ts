@@ -2,11 +2,13 @@
 // by an amount that depends on where the fiducials are and how far the target is from them.
 // The table uses the same formulas as fre and predict() in the note that uses this figure.
 import * as THREE from 'three';
+import { fiducial, loadHead, skinNormal } from '../parts';
 import { Stage, ball, rod } from '../stage';
 
 const vec = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 /** Image frame, mm. The fiducials of the note on point-based registration. */
 const FIDUCIALS = [vec(152, 58, 162), vec(84, 62, 164), vec(189, 128, 98), vec(109, 161, 195)];
+/** The ellipsoid over which the fiducials slide. The drawn head has the same size. */
 const HEAD = { centre: vec(120, 120, 120), radii: vec(72, 82, 88) };
 /** The fiducials gather around this direction from the head centre: the forehead. */
 const GATHER = vec(0.1, -0.8, 0.6).normalize();
@@ -58,12 +60,14 @@ function inverseInertia(points: THREE.Vector3[]) {
   ).invert();
 }
 
-export default function mount(host: HTMLElement) {
+export default async function mount(host: HTMLElement) {
+  const skin = await loadHead(); // before the stage, which expects its lines in the same turn
   const stage = new Stage(host, {
     label: '표지점 네 개로 정합을 여러 번 되풀이했을 때 목표가 놓이는 자리를 점으로 찍은 3D 그림.',
-    eye: [-380, 230, 720],
-    target: [122, 52, -105],
+    eye: [-400, 200, 700],
+    target: [120, 60, -120],
     hfov: 35,
+    floor: { y: -46, x: 120, z: -120, radius: 260 },
   });
 
   // Room axes: the image's z (towards the head) is up and the face looks at the reader.
@@ -72,31 +76,34 @@ export default function mount(host: HTMLElement) {
   stage.scene.add(room);
   const toRoom = (p: THREE.Vector3) => p.clone().applyEuler(room.rotation);
 
-  const head = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), stage.solid('ink-2', 0.22));
-  head.scale.copy(HEAD.radii);
+  const head = stage.glass('fig-body', 0.8, skin);
+  head.children[0].castShadow = true;
   head.position.copy(HEAD.centre);
   room.add(head);
 
   // Each fiducial carries a ball with the size of its localization error.
-  const ink = stage.flat('ink');
-  const accent = stage.flat('accent');
-  const haze = stage.solid('accent', 0.3);
+  const ink = stage.mark('ink');
+  const accent = stage.mark('accent');
+  const haze = stage.sheet('accent', 0.24);
+  haze.side = THREE.FrontSide;
   const fiducials = FIDUCIALS.map((p) => {
     const group = new THREE.Group();
-    group.add(ball(vec(0, 0, 0), 4, ink), ball(vec(0, 0, 0), FLE * ZOOM, haze));
+    const error = ball(vec(0, 0, 0), FLE * ZOOM, haze);
+    error.castShadow = error.receiveShadow = false;
+    group.add(stage.ghost(fiducial(stage, skinNormal(skin, p.clone().sub(HEAD.centre)), ink)), error);
     group.position.copy(p);
     room.add(group);
     return group;
   });
-  const centre = ball(START, 3, stage.flat('ink-2'));
+  const centre = ball(START, 3, stage.mark('ink-2'));
   const target = ball(START, 4, ink);
   // Unit length along y; stretched between the centre and the target.
-  const arm = rod(vec(0, 0, 0), vec(0, 1, 0), 0.8, stage.flat('ink-2'));
-  room.add(centre, target, arm);
+  const arm = rod(vec(0, 0, 0), vec(0, 1, 0), 0.8, stage.mark('ink-2'));
+  for (const mark of [centre, target, arm]) room.add(stage.ghost(mark, 0.6));
 
-  const cloud = new THREE.InstancedMesh(new THREE.SphereGeometry(1.5, 8, 6), accent, RUNS);
+  const cloud = new THREE.InstancedMesh(new THREE.SphereGeometry(1.4, 12, 8), accent, RUNS);
   cloud.frustumCulled = false;
-  room.add(cloud);
+  room.add(stage.ghost(cloud, 0.75));
 
   const normal = normals(3);
   const noise = Array.from({ length: RUNS }, () =>
