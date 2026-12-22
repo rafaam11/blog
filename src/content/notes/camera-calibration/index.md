@@ -8,6 +8,7 @@ tags: [카메라보정, Zhang, DLT, 호모그래피, 재투영오차]
 series: 수술 내비게이션을 위한 컴퓨터 비전
 seriesOrder: 7
 math: true
+draft: true
 ---
 
 [앞 글](/blog/posts/camera-model-and-distortion/)에서 카메라 한 대는 숫자 몇 개로 적을 수 있다고 했다. 초점거리 $f_x, f_y$, 주점 $c_x, c_y$, 왜곡 계수다. 이 숫자를 모르면 CT의 종양을 내시경 화면의 어디에 그려야 할지 계산할 수 없다.
