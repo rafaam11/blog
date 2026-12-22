@@ -6,9 +6,14 @@ import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /** Colour tokens from src/styles/tokens.css, without the leading dashes. */
-export type Token = 'surface' | 'ink' | 'ink-2' | 'line' | 'accent' | 'ax-x' | 'ax-y' | 'ax-z';
+export type Token = 'surface' | 'ink' | 'ink-2' | 'line' | 'accent' | 'ax-x' | 'ax-y' | 'ax-z'
+  | 'fig-body' | 'fig-case' | 'fig-light';
+
+type Body = THREE.MeshStandardMaterial;
+type Tracked = Body | THREE.MeshBasicMaterial | THREE.LineBasicMaterial | LineMaterial;
 
 export interface LabelOptions {
   /** 'T' is for transforms: mono font, accent colour. */
@@ -28,6 +33,8 @@ export interface StageOptions {
   target: [number, number, number];
   /** Horizontal field of view in degrees. Kept constant so a narrow screen still shows the full width. */
   hfov: number;
+  /** The ground that receives the shadows: its height, and the centre and radius of what stands on it. */
+  floor: { y: number; x?: number; z?: number; radius: number };
 }
 
 /** Rigid transform from rotations about x, then y, then z (degrees) and a translation (mm): R = Rz Ry Rx. */
@@ -50,13 +57,14 @@ export class Stage {
   private readonly renderer: THREE.WebGLRenderer;
   private readonly camera = new THREE.PerspectiveCamera(40, 1.6, 10, 10000);
   private readonly controls: OrbitControls;
-  private readonly materials: { token: Token; material: THREE.MeshBasicMaterial | THREE.MeshLambertMaterial | THREE.LineBasicMaterial | LineMaterial }[] = [];
+  private readonly materials: { token: Token; material: Tracked }[] = [];
   private readonly labels: { el: HTMLElement; leader: HTMLElement; at: () => THREE.Vector3; align: number; dx: number; dy: number }[] = [];
   private readonly strokes = new Map<THREE.LineBasicMaterial, LineMaterial>();
   private readonly syncLines: (() => void)[] = [];
-  private readonly sky = new THREE.HemisphereLight();
+  private readonly shade = new THREE.ShadowMaterial({ depthWrite: false });
   private readonly labelObserver = new ResizeObserver(() => this.placeLabels());
   private queued = false;
+  private faint?: THREE.MeshBasicMaterial;
 
   constructor(host: HTMLElement, private readonly options: StageOptions) {
     const live = document.createElement('div');
@@ -72,21 +80,39 @@ export class Stage {
     const canvas = this.renderer.domElement;
     this.view.append(canvas);
 
-    this.sky.intensity = 1.55;
-    const sun = new THREE.DirectionalLight();
-    sun.intensity = 2.1;
-    sun.position.set(-300, 500, 340);
-    const rim = new THREE.DirectionalLight();
-    rim.intensity = 0.85;
-    rim.position.set(420, 180, -500);
-    this.scene.add(this.sky, sun, rim);
+    this.renderer.toneMapping = THREE.NeutralToneMapping;
+    this.renderer.localClippingEnabled = true;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.VSMShadowMap;
+
+    // Soft light from all around, one key light that casts the shadows, one light from behind for the outline.
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    const { y, x = 0, z = 0, radius } = options.floor;
+    const middle = new THREE.Vector3(x, y, z);
+    const sun = new THREE.DirectionalLight(0xffffff, 1.7);
+    sun.position.set(-0.45, 1.5, 0.6).multiplyScalar(radius * 1.6).add(middle);
+    sun.target.position.copy(middle);
+    sun.castShadow = true;
+    Object.assign(sun.shadow.camera, { left: -radius, right: radius, top: radius, bottom: -radius, near: 1, far: radius * 5 });
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.radius = 10;
+    sun.shadow.blurSamples = 16;
+    sun.shadow.bias = -0.0004;
+    sun.shadow.normalBias = radius / 500;
+    const rim = new THREE.DirectionalLight(0xffffff, 1.1);
+    rim.position.set(420, 260, -500);
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(radius * 3, 48), this.shade);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.copy(middle);
+    floor.receiveShadow = true;
+    floor.renderOrder = 4; // after the see-through bodies, whose depth keeps the shadow from showing through them
+    this.scene.add(sun, sun.target, rim, floor);
     this.light();
 
-    // Draw unlit annotations after translucent shells, still testing against opaque depth.
-    this.renderer.setTransparentSort((a, b) =>
-      Number(a.material.depthWrite) - Number(b.material.depthWrite) ||
-      a.renderOrder - b.renderOrder || b.z - a.z || a.id - b.id,
-    );
+    // See-through bodies from back to front. A body and its depth pass share a position, so they stay together.
+    this.renderer.setTransparentSort((a, b) => a.renderOrder - b.renderOrder || b.z - a.z || a.id - b.id);
 
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableZoom = false; // the wheel belongs to the page
@@ -124,17 +150,78 @@ export class Stage {
 
   // Materials follow the theme, so make them here and not in the scenes.
 
-  /** Unlit: shows exactly the token colour. For axes, arrows and points. */
-  flat(token: Token) {
-    return this.track(token, new THREE.MeshBasicMaterial({ toneMapped: false, transparent: true, depthWrite: true }));
+  /** For axes, arrows and points: keeps the token colour, with just enough shading to look round. */
+  mark(token: Token) {
+    const material = new THREE.MeshStandardMaterial({ roughness: 0.45, toneMapped: false, envMapIntensity: 0.35 });
+    material.emissiveIntensity = 0.62;
+    return this.track(token, material);
   }
 
-  /** Lit: for bodies. An opacity below 1 makes a see-through body. */
-  solid(token: Token, opacity = 1) {
-    return this.track(
-      token,
-      new THREE.MeshLambertMaterial({ transparent: opacity < 1, opacity, depthWrite: opacity === 1 }),
+  /** For bodies. */
+  solid(token: Token, { roughness = 0.62, metalness = 0 } = {}) {
+    return this.track(token, new THREE.MeshStandardMaterial({ roughness, metalness, envMapIntensity: 0.75 }));
+  }
+
+  /** A see-through body: clear where it faces the reader, denser towards its outline. Only its front is drawn. */
+  glass(token: Token, opacity: number, geometry: THREE.BufferGeometry, clippingPlanes: THREE.Plane[] = []) {
+    const material = this.solid(token, { roughness: 0.5 });
+    Object.assign(material, { transparent: true, opacity, clippingPlanes });
+    material.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <opaque_fragment>',
+        `float edge = pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 2.2);
+        diffuseColor.a = mix(diffuseColor.a, min(0.85, diffuseColor.a * 2.6 + 0.12), edge);
+        #include <opaque_fragment>`,
+      );
+    };
+    const group = new THREE.Group();
+    const depth = new THREE.Mesh(
+      geometry,
+      new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, clippingPlanes }),
     );
+    group.add(depth, new THREE.Mesh(geometry, material));
+    return group;
+  }
+
+  /** A flat see-through sheet, seen from both sides. */
+  sheet(token: Token, opacity: number) {
+    const material = this.solid(token);
+    Object.assign(material, { transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false });
+    return material;
+  }
+
+  /** Also show the parts of a mark that a body hides, faintly. Call it before the marks change their geometry. */
+  ghost<O extends THREE.Object3D>(object: O, opacity = 0.3) {
+    const meshes: THREE.Mesh[] = [];
+    object.traverse((o) => { if (o instanceof THREE.Mesh) meshes.push(o); });
+    for (const mesh of meshes) mesh.add(this.ghostOf(mesh, opacity));
+    return object;
+  }
+
+  /** The same for a group whose meshes are made again on every change. */
+  reghost(group: THREE.Group, opacity = 0.3) {
+    this.faint ??= this.track('accent', new THREE.MeshBasicMaterial({
+      transparent: true, opacity, depthFunc: THREE.GreaterDepth, depthWrite: false, toneMapped: false,
+    }));
+    for (const mesh of [...group.children] as THREE.Mesh[]) {
+      const copy = new THREE.Mesh(mesh.geometry, this.faint);
+      copy.renderOrder = 5;
+      mesh.add(copy);
+    }
+  }
+
+  private ghostOf(mesh: THREE.Mesh, opacity: number) {
+    const token = this.materials.find(({ material }) => material === mesh.material)!.token;
+    const material = this.track(token, new THREE.MeshBasicMaterial({
+      transparent: true, opacity, depthFunc: THREE.GreaterDepth, depthWrite: false, toneMapped: false,
+    }));
+    const copy = mesh instanceof THREE.InstancedMesh
+      ? new THREE.InstancedMesh(mesh.geometry, material, mesh.count)
+      : new THREE.Mesh(mesh.geometry, material);
+    if (copy instanceof THREE.InstancedMesh) copy.instanceMatrix = (mesh as THREE.InstancedMesh).instanceMatrix;
+    copy.frustumCulled = mesh.frustumCulled;
+    copy.renderOrder = 5;
+    return copy;
   }
 
   line(token: Token, width = token === 'line' ? 1 : token === 'accent' ? 1.8 : 1.4) {
@@ -163,6 +250,7 @@ export class Stage {
       const geometry = new LineSegmentsGeometry().setPositions(coords);
       const stroke = new LineSegments2(geometry, material);
       stroke.frustumCulled = false;
+      stroke.renderOrder = material.transparent ? -1 : 0; // before the see-through bodies in front of it
       line.layers.disable(0);
       line.add(stroke);
       let version = -1;
@@ -237,8 +325,8 @@ export class Stage {
     this.panel.append(el);
   }
 
-  private track<M extends THREE.MeshBasicMaterial | THREE.MeshLambertMaterial | THREE.LineBasicMaterial | LineMaterial>(token: Token, material: M): M {
-    material.color.set(this.colour(token));
+  private track<M extends Tracked>(token: Token, material: M): M {
+    this.paint(token, material);
     this.materials.push({ token, material });
     return material;
   }
@@ -247,21 +335,25 @@ export class Stage {
     return getComputedStyle(document.documentElement).getPropertyValue(`--${token}`).trim();
   }
 
-  private light() {
-    // Normalize the lighter neutral so both themes have comparable illumination.
-    const neutral = new THREE.Color(this.colour('surface'));
-    if (neutral.g < 0.5) neutral.set(this.colour('ink'));
-    neutral.multiplyScalar(1 / Math.max(neutral.r, neutral.g, neutral.b));
-    this.sky.color.copy(neutral);
-    this.sky.groundColor.copy(neutral).multiplyScalar(0.25);
-    for (const child of this.scene.children) {
-      if (child instanceof THREE.DirectionalLight) child.color.copy(neutral);
+  private paint(token: Token, material: Tracked) {
+    const colour = this.colour(token);
+    material.color.set(colour);
+    // Only marks glow; see mark().
+    if (material instanceof THREE.MeshStandardMaterial && !material.toneMapped) {
+      material.emissive.set(colour);
+      material.color.multiplyScalar(0.45);
     }
+  }
+
+  private light() {
+    const dark = new THREE.Color(this.colour('surface')).g < 0.5;
+    this.scene.environmentIntensity = dark ? 0.6 : 0.62;
+    this.shade.opacity = dark ? 0.45 : 0.17;
   }
 
   private recolour() {
     this.light();
-    for (const { token, material } of this.materials) material.color.set(this.colour(token));
+    for (const { token, material } of this.materials) this.paint(token, material);
     this.draw();
   }
 
@@ -337,19 +429,26 @@ export class Stage {
 
 const UP = new THREE.Vector3(0, 1, 0);
 
-/** Cylinder from one point to another. */
-export function rod(from: THREE.Vector3, to: THREE.Vector3, radius: number, material: THREE.Material) {
-  const axis = to.clone().sub(from);
-  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, axis.length(), 16), material);
-  mesh.position.copy(from).addScaledVector(axis, 0.5);
-  mesh.quaternion.setFromUnitVectors(UP, axis.normalize());
+/** Let a body cast and receive shadows. Marks cast none. */
+export function cast<M extends THREE.Mesh>(mesh: M) {
+  const material = mesh.material as THREE.Material;
+  mesh.castShadow = mesh.receiveShadow = material instanceof THREE.MeshStandardMaterial && material.toneMapped;
   return mesh;
 }
 
+/** Cylinder from one point to another. */
+export function rod(from: THREE.Vector3, to: THREE.Vector3, radius: number, material: THREE.Material) {
+  const axis = to.clone().sub(from);
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, axis.length(), 20), material);
+  mesh.position.copy(from).addScaledVector(axis, 0.5);
+  mesh.quaternion.setFromUnitVectors(UP, axis.normalize());
+  return cast(mesh);
+}
+
 export function ball(at: THREE.Vector3, radius: number, material: THREE.Material) {
-  const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 24, 16), material);
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 32, 20), material);
   mesh.position.copy(at);
-  return mesh;
+  return cast(mesh);
 }
 
 /** Coordinate axes: x, y and z in the axis colours of the design tokens. */
@@ -361,15 +460,15 @@ export function triad(stage: Stage, size: number) {
     ['ax-z', new THREE.Vector3(0, 0, 1)],
   ];
   for (const [token, dir] of axes) {
-    const material = stage.flat(token);
+    const material = stage.mark(token);
     const tip = dir.clone().multiplyScalar(size);
-    group.add(rod(new THREE.Vector3(), tip, size * 0.035, material));
-    const head = new THREE.Mesh(new THREE.ConeGeometry(size * 0.1, size * 0.24, 16), material);
+    group.add(rod(new THREE.Vector3(), tip, size * 0.032, material));
+    const head = new THREE.Mesh(new THREE.ConeGeometry(size * 0.085, size * 0.24, 24), material);
     head.position.copy(tip);
     head.quaternion.setFromUnitVectors(UP, dir);
     group.add(head);
   }
-  group.add(ball(new THREE.Vector3(), size * 0.08, stage.flat('ink')));
+  group.add(ball(new THREE.Vector3(), size * 0.08, stage.mark('ink')));
   return group;
 }
 
@@ -379,8 +478,8 @@ export class Arrow {
   private curve = new THREE.QuadraticBezierCurve3();
   private readonly material: THREE.Material;
 
-  constructor(stage: Stage, private readonly bend: THREE.Vector3, private readonly dashed = false) {
-    this.material = stage.flat('accent');
+  constructor(private readonly stage: Stage, private readonly bend: THREE.Vector3, private readonly dashed = false) {
+    this.material = stage.mark('accent');
   }
 
   /** `gap` keeps both ends clear of the axes they connect. */
@@ -398,13 +497,14 @@ export class Arrow {
     const pieces = this.dashed ? 13 : 1;
     for (let i = 0; i < pieces; i += 2) {
       const points = Array.from({ length: 33 }, (_, k) => this.curve.getPointAt(((i + k / 32) / pieces) * stop));
-      const tube = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 32, 2.2, 8);
+      const tube = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 32, 2, 12);
       this.group.add(new THREE.Mesh(tube, this.material));
     }
-    const head = new THREE.Mesh(new THREE.ConeGeometry(7.5, headLength, 16), this.material);
+    const head = new THREE.Mesh(new THREE.ConeGeometry(7, headLength, 24), this.material);
     head.position.copy(this.curve.getPointAt(1 - headLength / 2 / this.curve.getLength()));
     head.quaternion.setFromUnitVectors(UP, this.curve.getTangentAt(1));
     this.group.add(head);
+    this.stage.reghost(this.group);
   }
 
   /** A point on the arrow, from 0 at its start to 1 at its head. For its label. */

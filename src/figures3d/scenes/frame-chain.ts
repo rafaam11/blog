@@ -2,7 +2,8 @@
 // the patient and the pre-operative image. Moving the tracker changes only the tracker's numbers.
 // The poses are made up for the figure and match the NumPy code in the note that uses it.
 import * as THREE from 'three';
-import { Arrow, Stage, ball, inv, mul, origin, pose, rod, triad } from '../stage';
+import { HEAD_BASE, HEAD_CENTRE as CENTRE, loadHead, markerArray, pointer, slices, trackerBody } from '../parts';
+import { Arrow, Stage, ball, cast, inv, mul, origin, pose, rod, triad } from '../stage';
 
 // Transforms are named destination_source, as in T_image←patient.
 const TRACKER_PATIENT = pose([-160, -50, -20], [-15, -20, 400]);
@@ -13,15 +14,16 @@ const TIP = new THREE.Vector3(0, 0, 160); // in the tool frame
 const NEW_OLD = { deg: [-12, 8, 5], t: [30, -130, 0] } as const;
 
 const SIZE = 240; // edge of the image volume
-const CENTRE = new THREE.Vector3(SIZE / 2, SIZE / 2, SIZE / 2);
 const TARGET = new THREE.Vector3(142, 108, 112); // in the image frame
 
-export default function mount(host: HTMLElement) {
+export default async function mount(host: HTMLElement) {
+  const head = await loadHead(); // before the stage, which expects its lines in the same turn
   const stage = new Stage(host, {
     label: '추적기, 환자, 도구, 영상 좌표계와 그 사이의 변환을 그린 3D 그림.',
-    eye: [60, 330, 1250],
-    target: [15, 45, 0],
-    hfov: 55,
+    eye: [-270, 520, 1170],
+    target: [-22, 32, 10],
+    hfov: 56,
+    floor: { y: HEAD_BASE, x: 0, radius: 640 },
   });
 
   // The figure's own room frame: y is up, the phantom sits at the origin, the image space is to its right.
@@ -40,34 +42,24 @@ export default function mount(host: HTMLElement) {
     return group;
   };
 
-  const phantom = () => {
-    const body = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), stage.solid('ink-2', 0.28));
-    body.scale.set(72, 82, 88);
-    body.position.copy(CENTRE);
-    return [body, ball(TARGET, 9, stage.solid('ink-2'))];
-  };
+  // Real space: head with a reference array, tracker on its stand, tool.
+  const body = stage.glass('fig-body', 0.74, head);
+  body.children.forEach((mesh) => (mesh.castShadow = true));
+  body.position.copy(CENTRE);
+  frame(roomBody, body, ball(TARGET, 9, stage.solid('fig-case')));
+  const steel = stage.solid('fig-case', { roughness: 0.45 });
+  stage.scene.add(rod(origin(roomPatient), new THREE.Vector3(-46, 52, 8), 3.2, steel));
+  const spots = [[-50, 26], [-46, -30], [-4, -52], [44, -38]].map(([x, y]) => new THREE.Vector3(x, y, 0));
+  frame(roomPatient, markerArray(stage, spots, new THREE.Vector3()), triad(stage, 52));
 
-  // Real space: phantom with a reference marker, tracker, tool.
-  frame(roomBody, ...phantom());
-  const post = rod(origin(roomPatient), new THREE.Vector3(-48, 52, 12), 3, stage.solid('ink-2'));
-  stage.scene.add(post);
-  frame(roomPatient, triad(stage, 52));
-
-  const housing = new THREE.Mesh(new THREE.BoxGeometry(130, 30, 26), stage.solid('ink-2'));
-  housing.position.z = -16;
-  const lens = (x: number) => {
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(11, 11, 8, 24), stage.solid('ink'));
-    mesh.rotation.x = Math.PI / 2;
-    mesh.position.set(x, 0, 0);
-    return mesh;
-  };
-  const tracker = frame(roomTracker0, housing, lens(-48), lens(48), triad(stage, 52));
-  const tool = frame(
-    roomTool0,
-    rod(new THREE.Vector3(0, 0, 66), TIP, 3, stage.solid('ink-2')), // starts after the z axis
-    ball(TIP, 6, stage.flat('ink')),
-    triad(stage, 52),
-  );
+  const tracker = frame(roomTracker0, trackerBody(stage), stage.ghost(triad(stage, 64), 0.45));
+  const stand = new THREE.Group();
+  const pole = cast(new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 1, 24), steel));
+  const foot = cast(new THREE.Mesh(new THREE.CylinderGeometry(52, 56, 8, 48), steel));
+  foot.position.y = HEAD_BASE + 4;
+  stand.add(pole, foot);
+  stage.scene.add(stand);
+  const tool = frame(roomTool0, pointer(stage, TIP.z, 60), ball(TIP, 5, stage.mark('accent')), triad(stage, 52));
 
   // Image space: the same phantom as a volume, with the tip drawn where the chain of transforms puts it.
   const edges = new THREE.LineSegments(
@@ -75,22 +67,27 @@ export default function mount(host: HTMLElement) {
     stage.line('ink-2'),
   );
   edges.position.copy(CENTRE);
-  const virtualTip = ball(new THREE.Vector3(), 6, stage.flat('ink'));
-  frame(roomImage, edges, triad(stage, 52), ...phantom(), virtualTip);
+  // The volume ends above the cut of the neck.
+  const scan = stage.glass('fig-body', 0.2, head, [new THREE.Plane(new THREE.Vector3(0, 1, 0), SIZE / 2)]);
+  const cuts = new THREE.LineSegments(slices(head, -SIZE / 2 + 1, 80, 17), stage.line('line'));
+  scan.add(cuts);
+  scan.position.copy(CENTRE);
+  const virtualTip = ball(new THREE.Vector3(), 6, stage.mark('accent'));
+  frame(roomImage, edges, triad(stage, 52), scan, ball(TARGET, 9, stage.solid('fig-case')), virtualTip);
 
   const patientToTracker = new Arrow(stage, new THREE.Vector3(-20, 90, 60));
   const toolToTracker = new Arrow(stage, new THREE.Vector3(-10, 120, 0));
-  const patientToImage = new Arrow(stage, new THREE.Vector3(-190, -300, 120), true);
+  const patientToImage = new Arrow(stage, new THREE.Vector3(-170, -230, 230), true);
   stage.scene.add(patientToTracker.group, toolToTracker.group, patientToImage.group);
 
   stage.label('추적기', () => origin(tracker.matrix), { dx: -8, dy: -42 });
   stage.label('환자', () => origin(roomPatient), { align: 'right', dx: -14 });
-  stage.label('도구', () => origin(tool.matrix), { align: 'left', dx: 12, dy: -12 });
+  stage.label('도구', () => new THREE.Vector3(0, 0, -95).applyMatrix4(tool.matrix), { dy: -20 });
   stage.label('도구 끝', () => TIP.clone().applyMatrix4(tool.matrix), { align: 'left', dx: 8 });
   stage.label('영상 (CT)', () => new THREE.Vector3(SIZE / 2, SIZE / 2, SIZE).applyMatrix4(roomImage), { dy: -26 });
   stage.label('도구 끝', () => virtualTip.position.clone().applyMatrix4(roomImage), { align: 'left', dx: 8, dy: 17 });
   stage.label('T tracker←tool', () => toolToTracker.at(0.5), { kind: 'T', dy: -18 });
-  stage.label('T tracker←patient', () => patientToTracker.at(0.4), { kind: 'T', align: 'right', dx: -24, dy: 12 });
+  stage.label('T tracker←patient', () => patientToTracker.at(0.5), { kind: 'T', align: 'right', dx: 46, dy: 42 });
   stage.label('T image←patient', () => patientToImage.at(0.55), { kind: 'T', dy: 18 });
 
   const state = { push: 0, moved: 0 };
@@ -119,6 +116,10 @@ export default function mount(host: HTMLElement) {
       NEW_OLD.t.map((d) => d * k) as [number, number, number],
     );
     tracker.matrix.copy(mul(roomTracker0, inv(newOld)));
+    const back = new THREE.Vector3(0, 0, -30).applyMatrix4(tracker.matrix);
+    stand.position.set(back.x, 0, back.z);
+    pole.scale.y = back.y - HEAD_BASE;
+    pole.position.y = (back.y + HEAD_BASE) / 2;
     tool.matrix.copy(mul(roomTool0, new THREE.Matrix4().makeTranslation(0, 0, state.push)));
 
     // What the tracker would report, then the chain from the note.

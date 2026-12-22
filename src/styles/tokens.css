@@ -14,6 +14,9 @@
   --ax-x: #b8382b;
   --ax-y: #2c8050;
   --ax-z: #2b66ad;
+  --fig-body: #cbbfae;
+  --fig-case: #4a5157;
+  --fig-light: #e6e3dd;
 
   --measure: 46rem;
   --wide: 67rem;
@@ -40,6 +43,9 @@
   --ax-x: #e8776b;
   --ax-y: #63c48d;
   --ax-z: #74aaea;
+  --fig-body: #b5ada2;
+  --fig-case: #6b747b;
+  --fig-light: #e2dfd9;
   color-scheme: dark;
 }
 
@@ -59,6 +65,9 @@
     --ax-x: #e8776b;
     --ax-y: #63c48d;
     --ax-z: #74aaea;
+    --fig-body: #b5ada2;
+    --fig-case: #6b747b;
+    --fig-light: #e2dfd9;
     color-scheme: dark;
   }
 }

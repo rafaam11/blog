@@ -1,6 +1,7 @@
 // Zhang's calibration: four cameras look at one flat board from around it. The slider tilts them.
 // The errors are the output of the NumPy code of the note (200 trials for each tilt).
 import * as THREE from 'three';
+import { cameraBody, checkerboard, darkSquares } from '../parts';
 import { Stage, ball, readout, triad } from '../stage';
 
 const DISTANCE = 120; // mm, camera to board
@@ -19,33 +20,23 @@ export default function mount(host: HTMLElement) {
     eye: [210, 285, 370],
     target: [0, 56, 0],
     hfov: 38,
+    floor: { y: -5, radius: 190 },
   });
 
   // Board axes: x to the right, y towards the reader, z into the table, so that a camera above it looks along +z.
   const board = new THREE.Group();
   board.rotation.x = Math.PI / 2;
   stage.scene.add(board);
-  const dark = stage.flat('ink-2');
-  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(100, 80), stage.solid('surface'));
-  (sheet.material as THREE.Material).side = THREE.DoubleSide;
-  sheet.position.z = 0.4;
-  dark.side = THREE.DoubleSide;
-  board.add(sheet);
-  for (let i = 0; i < 8; i++) {
-    for (let j = 0; j < 6; j++) {
-      if ((i + j) % 2) continue;
-      const square = new THREE.Mesh(new THREE.PlaneGeometry(SQUARE, SQUARE), dark);
-      square.position.set((i - 3.5) * SQUARE, (j - 2.5) * SQUARE, 0);
-      board.add(square);
-    }
-  }
-  const edge = [[-50, -40], [50, -40], [50, 40], [-50, 40]].map(([x, y]) => new THREE.Vector3(x, y, 0));
-  board.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(edge), stage.line('ink-2')));
+  board.add(checkerboard(stage, 8, 6, SQUARE));
 
   const grey = stage.line('ink-2', 1.05);
-  const seen = stage.flat('accent');
+  const seen = stage.mark('accent');
   seen.side = THREE.DoubleSide;
-  const corners = [[-40, -30], [40, -30], [40, 30], [-40, 30]].map(([x, y]) => new THREE.Vector3(x, y, 0));
+  const screen = stage.sheet('fig-light', 0.72);
+  /** Corners of the dark squares on the board, four for each. Each camera shows them as it sees them. */
+  const corners = darkSquares(8, 6).flatMap(([x, y]) =>
+    [[0, 0], [1, 0], [1, 1], [0, 1]].map(([a, b]) => new THREE.Vector3((x + a) * SQUARE, (y + b) * SQUARE, 0)),
+  );
 
   const cameras = [0, 90, 180, 270].map((way) => {
     const group = new THREE.Group();
@@ -56,9 +47,13 @@ export default function mount(host: HTMLElement) {
     const zero = new THREE.Vector3();
     const frame = rim.flatMap((p, i) => [zero, p, p, rim[(i + 1) % 4]]);
     group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(frame), grey));
-    group.add(triad(stage, 13));
+    group.add(cameraBody(stage, 26), triad(stage, 13));
     const picture = new THREE.Mesh(new THREE.BufferGeometry().setFromPoints(corners), seen);
-    picture.geometry.setIndex([0, 1, 2, 0, 2, 3]);
+    picture.geometry.setIndex(corners.flatMap((_, i) => (i % 4 ? [] : [i, i + 1, i + 2, i, i + 2, i + 3])));
+    const film = new THREE.Mesh(new THREE.BufferGeometry().setFromPoints(rim), screen);
+    film.geometry.setIndex([0, 1, 2, 0, 2, 3]);
+    film.geometry.computeVertexNormals();
+    group.add(film);
     picture.frustumCulled = false;
     group.add(picture);
     board.add(group);
@@ -95,10 +90,11 @@ export default function mount(host: HTMLElement) {
       const spots = picture.geometry.getAttribute('position');
       corners.forEach((corner, i) => {
         const p = corner.clone().applyMatrix4(pose);
-        p.multiplyScalar(DRAWN / p.z);
+        p.multiplyScalar((DRAWN - 0.2) / p.z); // just in front of the screen
         spots.setXYZ(i, p.x, p.y, p.z);
       });
       spots.needsUpdate = true;
+      picture.geometry.computeVertexNormals();
     }
     show([tilt ? ERRORS[tilt / 5 - 1].map((v) => v.toFixed(1)) : ['못 구함', '못 구함']]);
     stage.draw();
