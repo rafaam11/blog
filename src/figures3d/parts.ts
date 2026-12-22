@@ -148,7 +148,63 @@ export function cameraBody(stage: Stage, size: number) {
   return group;
 }
 
-/** Calibration board in the plane z = 0, printed on the side that faces -z. */
+/**
+ * Rigid endoscope whose camera is the origin and looks along +z. The marker's origin is on the axis, `length` behind it.
+ * `spots` are the marker's spheres in the camera's axes, measured from the marker's origin.
+ */
+export function endoscope(stage: Stage, spots: THREE.Vector3[], length: number) {
+  const group = new THREE.Group();
+  const steel = stage.solid('fig-light', { roughness: 0.25, metalness: 0.65 });
+  const grip = stage.solid('fig-case', { roughness: 0.6 });
+  const shaft = drum(4, -1, 0, steel);
+  const back = new THREE.Group();
+  back.add(drum(9, -12, 34, grip), drum(10.5, 28, 33, steel), markerArray(stage, spots, vec(0, 0, 0), 6));
+  group.add(shaft, drum(4.3, -7, -1, grip), drum(3.2, -1.5, -0.5, stage.solid('ink', { roughness: 0.06 })), back);
+  const setLength = (mm: number) => {
+    shaft.scale.y = mm - 1.5;
+    shaft.position.z = -(mm + 1.5) / 2;
+    back.position.z = -mm;
+  };
+  setLength(length);
+  return { group, setLength };
+}
+
+/** X-ray tube whose focal spot is the origin and which shines along +z. `size` is the length of its housing. */
+export function xrayTube(stage: Stage, size: number) {
+  const group = new THREE.Group();
+  const s = size / 74;
+  const shell = stage.solid('fig-light', { roughness: 0.4 });
+  const dark = stage.solid('fig-case', { roughness: 0.5 });
+  const housing = box(74 * s, 44 * s, 44 * s, 12 * s, shell);
+  housing.position.z = -30 * s;
+  group.add(housing, drum(17 * s, -9 * s, -3 * s, dark), drum(12 * s, -4 * s, -1.5 * s, stage.solid('ink', { roughness: 0.2 })));
+  return group;
+}
+
+/** Flat X-ray detector with its square face, `size` wide, in the plane z = 0 and turned to -z. */
+export function flatPanel(stage: Stage, size: number) {
+  const group = new THREE.Group();
+  const shell = box(size + 14, size + 14, 20, 5, stage.solid('fig-case', { roughness: 0.5 }));
+  shell.position.z = 11;
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(size, size), stage.solid('surface', { roughness: 0.9 }));
+  face.rotation.x = Math.PI;
+  face.position.z = 0.4;
+  face.receiveShadow = true;
+  group.add(shell, face);
+  return group;
+}
+
+/** Draw a part as a pale copy, for places where it stands at another moment. Changes the part's own materials. */
+export function fade<O extends THREE.Object3D>(object: O, opacity: number) {
+  object.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return;
+    o.castShadow = false;
+    Object.assign(o.material, { transparent: true, opacity });
+  });
+  return object;
+}
+
+/** Calibration board in the plane z = 0,printed on the side that faces -z. */
 export function checkerboard(stage: Stage, columns: number, rows: number, square: number) {
   const group = new THREE.Group();
   const plate = box((columns + 2) * square, (rows + 2) * square, 5, 2, stage.solid('fig-light', { roughness: 0.5 }));

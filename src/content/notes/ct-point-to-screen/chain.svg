@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 156" role="img" aria-labelledby="t">
+  <title id="t">CT 영상에서 환자, 추적기, 내시경 마커, 카메라를 거쳐 화면까지 이어지는 다섯 고리와 그것을 다룬 글</title>
+  <defs>
+    <style>
+      text { font-family: "IBM Plex Sans KR", "Noto Sans KR", system-ui, sans-serif; font-size: 15px; fill: #14201f; text-anchor: middle; }
+      .s { font-size: 13px; fill: #5d6b69; }
+      .l { text-anchor: start; }
+      .r { text-anchor: end; }
+      .a { fill: #0e6b5c; }
+      .m { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; }
+      .o { fill: none; stroke: #cfd7d4; stroke-width: 1; }
+      .g { fill: none; stroke: #9aa6a3; stroke-width: 1.4; }
+      .w { fill: none; stroke: #0e6b5c; stroke-width: 1.6; }
+      .k { fill: none; stroke: #14201f; stroke-width: 1.6; }
+      .d { stroke-dasharray: 5 4; }
+    </style>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14201f"/></marker>
+    <marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0e6b5c"/></marker>
+  </defs>
+  <rect width="660" height="156" fill="#ffffff"/>
+  <rect x="16" y="40" width="88" height="38" rx="3" fill="#ffffff" stroke="#14201f" stroke-width="1.2"/>
+  <text x="60" y="64" style="font-size:14px">CT 영상</text>
+  <rect x="124" y="40" width="88" height="38" rx="3" fill="#ffffff" stroke="#14201f" stroke-width="1.2"/>
+  <text x="168" y="64" style="font-size:14px">환자</text>
+  <rect x="232" y="40" width="88" height="38" rx="3" fill="#ffffff" stroke="#14201f" stroke-width="1.2"/>
+  <text x="276" y="64" style="font-size:14px">추적기</text>
+  <rect x="340" y="40" width="88" height="38" rx="3" fill="#ffffff" stroke="#14201f" stroke-width="1.2"/>
+  <text x="384" y="64" style="font-size:14px">내시경 마커</text>
+  <rect x="448" y="40" width="88" height="38" rx="3" fill="#ffffff" stroke="#14201f" stroke-width="1.2"/>
+  <text x="492" y="64" style="font-size:14px">카메라</text>
+  <rect x="556" y="40" width="88" height="38" rx="3" fill="#ffffff" stroke="#14201f" stroke-width="1.2"/>
+  <text x="600" y="64" style="font-size:14px">화면</text>
+  <path class="w" d="M105 59L123 59" marker-end="url(#hg)"/>
+  <path class="o" d="M114 68L114 98"/>
+  <text x="114" y="116" class="a" style="font-size:14px">정합</text>
+  <text x="114" y="136" class="s">2~5편</text>
+  <path class="w" d="M213 59L231 59" marker-end="url(#hg)"/>
+  <path class="o" d="M222 68L222 98"/>
+  <text x="222" y="116" class="a" style="font-size:14px">추적기가 잰다</text>
+  <text x="222" y="136" class="s">8편</text>
+  <path class="w" d="M321 59L339 59" marker-end="url(#hg)"/>
+  <path class="o" d="M330 68L330 98"/>
+  <text x="330" y="116" class="a" style="font-size:14px">추적기가 잰다</text>
+  <text x="330" y="136" class="s">8편</text>
+  <path class="w" d="M429 59L447 59" marker-end="url(#hg)"/>
+  <path class="o" d="M438 68L438 98"/>
+  <text x="438" y="116" class="a" style="font-size:14px">hand-eye</text>
+  <text x="438" y="136" class="s">10·11편</text>
+  <path class="w" d="M537 59L555 59" marker-end="url(#hg)"/>
+  <path class="o" d="M546 68L546 98"/>
+  <text x="546" y="116" class="a" style="font-size:14px">카메라 보정</text>
+  <text x="546" y="136" class="s">6·7편</text>
+</svg>

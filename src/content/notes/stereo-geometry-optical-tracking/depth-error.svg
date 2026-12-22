@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 248" role="img" aria-labelledby="t">
+  <title id="t">두 카메라의 시선이 만나는 자리의 불확실한 범위</title>
+  <defs>
+    <style>
+      text { font-family: "IBM Plex Sans KR", "Noto Sans KR", system-ui, sans-serif; font-size: 15px; fill: #14201f; text-anchor: middle; }
+      .s { font-size: 13px; fill: #5d6b69; }
+      .l { text-anchor: start; }
+      .r { text-anchor: end; }
+      .a { fill: #0e6b5c; }
+      .m { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; }
+      .o { fill: none; stroke: #cfd7d4; stroke-width: 1; }
+      .g { fill: none; stroke: #9aa6a3; stroke-width: 1.4; }
+      .w { fill: none; stroke: #0e6b5c; stroke-width: 1.6; }
+      .k { fill: none; stroke: #14201f; stroke-width: 1.6; }
+      .d { stroke-dasharray: 5 4; }
+    </style>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14201f"/></marker>
+    <marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0e6b5c"/></marker>
+  </defs>
+  <rect width="660" height="248" fill="#ffffff"/>
+  <path class="o" d="M44 61.8L224 118"/>
+  <path class="o" d="M44 174.2L224 118"/>
+  <path d="M216.1 118L224 120.6L232.6 118L224 115.4Z" fill="#0e6b5c" fill-opacity="0.35" stroke="#0e6b5c" stroke-width="1.4"/>
+  <path class="o" d="M44 61.8L381.5 118"/>
+  <path class="o" d="M44 174.2L381.5 118"/>
+  <path d="M356.2 118L381.4 122.5L411.1 118L381.4 113.5Z" fill="#0e6b5c" fill-opacity="0.35" stroke="#0e6b5c" stroke-width="1.4"/>
+  <path class="o" d="M44 61.8L584 118"/>
+  <path class="o" d="M44 174.2L584 118"/>
+  <path d="M523.1 118L583.9 125.1L662.5 118L583.9 110.9Z" fill="#0e6b5c" fill-opacity="0.35" stroke="#0e6b5c" stroke-width="1.4"/>
+  <circle cx="44" cy="61.8" r="5" fill="#14201f"/>
+  <text x="14" y="45.8" class="l">왼쪽 카메라</text>
+  <circle cx="44" cy="174.2" r="5" fill="#14201f"/>
+  <text x="14" y="202.2" class="l">오른쪽 카메라</text>
+  <path class="g" d="M44 212H584" marker-end="url(#h)"/><text class="s" x="382" y="232">카메라에서 멀어지는 방향</text>
+</svg>
