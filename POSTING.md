@@ -30,13 +30,14 @@ tags: [태그1, 태그2]
 series: 시리즈 이름
 seriesOrder: 1
 math: false
+draft: true
 ---
 ```
 
 | 필드 | 필수 | 설명 |
 |---|---|---|
 | `title` | 예 | 글 제목 |
-| `date` | 예 | 발행 시각. `+0900`을 붙인다 |
+| `date` | 예 | 발행 시각. `+0900`을 붙인다. 비공개 글은 쓴 날을 적어 두고, 공개할 때 그날로 고친다 |
 | `type` | 예 | 글 유형. 아래 여덟 가지 가운데 하나 |
 | `category` | 예 | 테마. 아래 여덟 가지 가운데 하나를 한국어 이름으로 적는다 |
 | `tags` | 아니오 | 태그 목록. 태그 주소는 소문자로 바뀐다(`3D-Vision`은 `/tags/3d-vision/`) |
@@ -44,9 +45,17 @@ math: false
 | `seriesOrder` | 아니오 | 시리즈 안의 순서. 1부터 시작한다 |
 | `math` | 아니오 | `true`이면 수식 스타일(KaTeX)을 불러온다. 수식이 있는 글에만 켠다 |
 | `description` | 아니오 | 글 목록, 검색 결과, 공유 미리보기에 쓰는 한두 문장. 없으면 목록에서는 빠지고, 검색과 공유에는 사이트 설명을 쓴다 |
-| `draft` | 아니오 | `true`이면 배포본에서 빠진다. 로컬 미리보기에는 보인다 |
+| `draft` | 아니오 | `true`이면 비공개다. 목록, 시리즈, 태그, RSS, 주소 모두 배포본에서 빠지고 `npm run dev`에서만 보인다. 새 글은 `true`로 시작한다 |
 
 `type`에 쓸 수 있는 값: `Research Note`, `Paper Review`, `Technical Deep Dive`, `Implementation Note`, `Development Log`, `Research Journey`, `Project Case Study`, `Essay`. 뜻은 `docs/CONTENT-GUIDE.md`에 있다.
+
+## 비공개에서 공개로
+
+1. `draft: true` 줄을 지우고 `date`를 공개하는 날로 고친다.
+2. `npm run build`와 `npm run check:links`를 돌린다. 공개 글이 비공개 글을 링크하면 끊긴 링크로 잡힌다.
+3. `main`에 push하면 공개된다.
+
+`draft: true`는 사이트에서만 숨긴다. 이 레포는 공개 레포라서 push한 비공개 글의 원고는 GitHub에서 읽을 수 있다. 절차는 `docs/PUBLISHING.md`에 있다.
 
 ## 테마 (`category`)
 
