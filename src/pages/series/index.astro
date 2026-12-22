@@ -7,9 +7,9 @@ const notes = await getNotes();
 const all = buildSeries(notes);
 ---
 
-<Base title="Series" description="하나의 주제를 여러 편으로 나눠 쓰는 시리즈 목록." section="/series/">
-  <main id="main" class="wrap page">
-    <h1>Series</h1>
+<Base title="시리즈" description="하나의 주제를 여러 편으로 나눠 쓰는 시리즈 목록." section="/series/" sidebar="list">
+  <main id="main" class="page">
+    <h1>시리즈</h1>
     {all.map((s) => (
       <section aria-labelledby={`s-${s.name}`}>
         <h2 id={`s-${s.name}`}>{s.name}</h2>

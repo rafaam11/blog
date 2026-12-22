@@ -1,21 +1,23 @@
 /* Design tokens. The source of truth is docs/DESIGN.md. */
 :root {
-  --bg: #f7f8f8;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --ink: #14201f;
-  --ink-2: #5d6b69;
-  --line: #d9dedd;
+  --panel: #f6f6f6;
+  --ink: #1f1f1f;
+  --ink-2: #666666;
+  --line: #e0e0e0;
   --accent: #0e6b5c;
   --accent-soft: #e3efec;
   --signal: #8f4c00;
   --signal-soft: #f6ead9;
-  --code-bg: #eef1f0;
+  --code-bg: #f3f3f3;
   --ax-x: #b8382b;
   --ax-y: #2c8050;
   --ax-z: #2b66ad;
 
-  --measure: 42rem;
-  --wide: 68rem;
+  --measure: 46rem;
+  --wide: 67rem;
+  --side: 15rem;
   --font-sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", Consolas, monospace;
 
@@ -24,16 +26,17 @@
 
 /* Dark: chosen by the visitor, or by the system when no choice is stored. */
 :root[data-theme="dark"] {
-  --bg: #0f1514;
-  --surface: #151c1b;
-  --ink: #e4e9e7;
-  --ink-2: #9aa8a5;
-  --line: #27302f;
+  --bg: #161616;
+  --surface: #1d1d1d;
+  --panel: #1f1f1f;
+  --ink: #e6e6e6;
+  --ink-2: #a3a3a3;
+  --line: #303030;
   --accent: #5fc7b2;
   --accent-soft: #17302b;
   --signal: #e0a04a;
   --signal-soft: #33260f;
-  --code-bg: #1a2221;
+  --code-bg: #232323;
   --ax-x: #e8776b;
   --ax-y: #63c48d;
   --ax-z: #74aaea;
@@ -42,16 +45,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1514;
-    --surface: #151c1b;
-    --ink: #e4e9e7;
-    --ink-2: #9aa8a5;
-    --line: #27302f;
+    --bg: #161616;
+    --surface: #1d1d1d;
+    --panel: #1f1f1f;
+    --ink: #e6e6e6;
+    --ink-2: #a3a3a3;
+    --line: #303030;
     --accent: #5fc7b2;
     --accent-soft: #17302b;
     --signal: #e0a04a;
     --signal-soft: #33260f;
-    --code-bg: #1a2221;
+    --code-bg: #232323;
     --ax-x: #e8776b;
     --ax-y: #63c48d;
     --ax-z: #74aaea;

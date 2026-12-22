@@ -1,0 +1,58 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { CategoryName, GroupName } from '../data/categories';
+import { getNotes, isLife, tagSlug } from '../lib/notes';
+import { SITE, url } from '../site';
+import CategoryNav from './CategoryNav.astro';
+
+interface Props {
+  current?: CategoryName | GroupName | 'all';
+  /** Off on the home page, whose main column is already the recent notes. */
+  showRecent?: boolean;
+}
+
+const { current, showRecent = true } = Astro.props;
+const notes = await getNotes();
+const recent = notes.filter((n) => !isLife(n)).slice(0, 5);
+
+const counts = new Map<string, number>();
+for (const note of notes) for (const tag of note.data.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+const tags = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko')).slice(0, 12);
+
+// The photo is optional: without src/assets/profile.* the profile shows the name and introduction only.
+const photos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/profile.{webp,png,jpg,jpeg}', { eager: true });
+const photo = Object.values(photos)[0]?.default;
+---
+
+<aside class="side" aria-label="블로그 정보">
+  <section class="profile">
+    {photo && <Image src={photo} width={192} height={192} alt={`${SITE.profileName} 사진`} />}
+    <p class="who">{SITE.profileName}</p>
+    <p class="bio">{SITE.bio}</p>
+    <ul class="out">
+      {SITE.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </section>
+
+  <section class="side-cats">
+    <h2>카테고리</h2>
+    <CategoryNav notes={notes} current={current} />
+  </section>
+
+  {showRecent && (
+    <section>
+      <h2>최근 글</h2>
+      <ul class="recent">
+        {recent.map((n) => <li><a href={url(`/posts/${n.id}/`)}>{n.data.title}</a></li>)}
+      </ul>
+    </section>
+  )}
+
+  <section>
+    <h2><a href={url('/tags/')}>태그</a></h2>
+    <ul class="taglist">
+      {tags.map(([tag]) => <li><a href={url(`/tags/${tagSlug(tag)}/`)}>{tag}</a></li>)}
+    </ul>
+  </section>
+</aside>

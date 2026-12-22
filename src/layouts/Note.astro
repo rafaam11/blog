@@ -8,7 +8,7 @@ import PrevNext from '../components/PrevNext.astro';
 import SeriesBox from '../components/SeriesBox.astro';
 import Toc from '../components/Toc.astro';
 import { categorySlug, groupOf } from '../data/categories';
-import { isLife, isoDate, seriesPosition, tagSlug, type Note, type SeriesPart } from '../lib/notes';
+import { displayDate, isLife, isoDate, seriesPosition, tagSlug, type Note, type SeriesPart } from '../lib/notes';
 import { url } from '../site';
 
 interface Props {
@@ -19,7 +19,6 @@ interface Props {
 
 const { note, all, headings } = Astro.props;
 const { data } = note;
-const date = isoDate(data.date);
 const pos = seriesPosition(note, all);
 
 const group = groupOf(data.category);
@@ -33,18 +32,18 @@ const prev = pos ? pos.prev : asPart(chain[at + 1]);
 const next = pos ? pos.next : asPart(chain[at - 1]);
 ---
 
-<Base title={data.title} description={data.description} section="/notes/" ogType="article">
+<Base title={data.title} description={data.description} section="/notes/" ogType="article" sidebar="note" category={data.category}>
   <Fragment slot="head">
     <meta property="article:published_time" content={data.date.toISOString()} />
     {data.math && <link rel="stylesheet" href={katexCss} />}
   </Fragment>
-  <main id="main" class="wrap note">
+  <main id="main" class="page note">
     <article>
       <header class="nhead">
-        <p class="kind"><a href={url('/notes/')}>Notes</a> / <a href={url(`/category/${group.slug}/`)}>{group.name}</a> / <a href={url(`/category/${categorySlug(data.category)}/`)}>{data.category}</a> / {data.type}</p>
+        <p class="kind"><a href={url(`/category/${group.slug}/`)}>{group.name}</a> / <a href={url(`/category/${categorySlug(data.category)}/`)}>{data.category}</a> / {data.type}</p>
         <h1>{data.title}</h1>
         <div class="meta">
-          <time datetime={date}>{date}</time>
+          <time datetime={isoDate(data.date)}>{displayDate(data.date)}</time>
           {data.tags.length > 0 && (
             <span>
               {data.tags.map((tag, i) => (
@@ -54,7 +53,7 @@ const next = pos ? pos.next : asPart(chain[at - 1]);
           )}
         </div>
         {pos && <SeriesBox view={pos.view} index={pos.index} />}
-        <Toc headings={headings} variant="inline" />
+        <Toc headings={headings} />
       </header>
 
       <div class="prose">
@@ -69,26 +68,7 @@ const next = pos ? pos.next : asPart(chain[at - 1]);
         emptyNext={pos ? '마지막 편이다' : '가장 최근 글이다'}
       />
     </article>
-
-    <Toc headings={headings} variant="side" />
   </main>
 </Base>
 
 {note.body?.includes('data-scene=') && <Figures3d />}
-
-<script is:inline>
-  // Mark the section being read in the side table of contents.
-  (function () {
-    var links = document.querySelectorAll('.toc a');
-    if (!links.length || !('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) {
-          a.classList.toggle('on', decodeURIComponent(a.hash) === '#' + e.target.id);
-        });
-      });
-    }, { rootMargin: '-10% 0px -75% 0px' });
-    document.querySelectorAll('.prose h2[id]').forEach(function (h) { io.observe(h); });
-  })();
-</script>

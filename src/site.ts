@@ -1,6 +1,9 @@
 export const SITE = {
   title: 'Jinmin Kim',
   author: 'Jinmin Kim',
+  /** Name and one-line introduction in the sidebar profile. */
+  profileName: '김진민',
+  bio: '의료영상·수술 내비게이션 소프트웨어를 개발하는 연구원',
   lang: 'ko',
   locale: 'ko_KR',
   timeZone: 'Asia/Seoul',
@@ -14,9 +17,10 @@ export const SITE = {
 } as const;
 
 export const MENU = [
-  { label: 'Notes', path: '/notes/' },
-  { label: 'Series', path: '/series/' },
-  { label: 'About', path: '/about/' },
+  { label: '홈', path: '/' },
+  { label: '전체 글', path: '/notes/' },
+  { label: '시리즈', path: '/series/' },
+  { label: '소개', path: '/about/' },
 ] as const;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
