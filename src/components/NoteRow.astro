@@ -1,30 +1,39 @@
 ---
+import { Image } from 'astro:assets';
 import { categorySlug } from '../data/categories';
-import { isoDate, seriesPosition, tagSlug, type Note } from '../lib/notes';
+import { coverOf, displayDate, isoDate, seriesPosition, type Note } from '../lib/notes';
 import { url } from '../site';
 
 interface Props {
   note: Note;
   all: Note[];
-  showTags?: boolean;
 }
 
-const { note, all, showTags = false } = Astro.props;
-const date = isoDate(note.data.date);
+const { note, all } = Astro.props;
+const { data } = note;
+const href = url(`/posts/${note.id}/`);
 const pos = seriesPosition(note, all);
+// The title links to the same page, so the thumbnail link stays out of the tab order and the reading order.
+const cover = await coverOf(note);
 ---
 
-<li>
-  <time datetime={date}>{date}</time>
-  <span class="k">
-    <a href={url(`/posts/${note.id}/`)}>{note.data.title}</a>
-    {showTags && note.data.tags.length > 0 && (
-      <span class="t">
-        {note.data.tags.map((tag, i) => (
-          <Fragment>{i > 0 && ', '}<a href={url(`/tags/${tagSlug(tag)}/`)}>{tag}</a></Fragment>
-        ))}
-      </span>
-    )}
-  </span>
-  <span class="n"><a href={url(`/category/${categorySlug(note.data.category)}/`)}>{note.data.category}</a>, {note.data.type}{pos && `, 시리즈 ${pos.total}편 중 ${pos.index + 1}편`}</span>
+<li class:list={['entry', { 'no-thumb': !cover }]}>
+  {cover && (
+    <a class="thumb" href={href} tabindex="-1" aria-hidden="true">
+      {cover.isSvg ? (
+        <img class="svg" src={cover.image.src} alt="" loading="lazy" decoding="async" />
+      ) : (
+        <Image src={cover.image} width={352} alt="" />
+      )}
+    </a>
+  )}
+  <div class="body">
+    <h2><a href={href}>{data.title}</a></h2>
+    {data.description && <p class="desc">{data.description}</p>}
+    <p class="meta">
+      <a href={url(`/category/${categorySlug(data.category)}/`)}>{data.category}</a>
+      <time datetime={isoDate(data.date)}>{displayDate(data.date)}</time>
+      {pos && <span>시리즈 {pos.index + 1}/{pos.total}편</span>}
+    </p>
+  </div>
 </li>

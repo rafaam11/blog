@@ -1,6 +1,7 @@
 ---
-// Category menu shown above note lists: one row per group. Each link is a static page, so it works
-// without scripts. Groups and themes appear once they have a note, or while their own page is open.
+// Category menu: groups with their themes below, as a vertical list. Used in the sidebar and, on narrow
+// screens, in the collapsible box above note lists. Each link is a static page, so it works without
+// scripts. Groups and themes appear once they have a note, or while their own page is open.
 import { categoriesIn, GROUPS, type CategoryName, type GroupName } from '../data/categories';
 import type { Note } from '../lib/notes';
 import { url } from '../site';
@@ -22,19 +23,23 @@ const rows = GROUPS.map((group) => ({
 ---
 
 <nav class="cats" aria-label="분류">
-  <div class="row">
-    <a class="g" href={url('/notes/')} aria-current={current === 'all' ? 'page' : undefined}>전체<span class="c">{notes.length}</span></a>
-  </div>
-  {rows.map(({ group, themes }) => (
-    <div class="row">
-      <a class="g" href={url(`/category/${group.slug}/`)} aria-current={current === group.name ? 'page' : undefined}>{group.name}</a>
-      <div class="in">
-        {themes.map((c) => (
-          <a href={url(`/category/${c.slug}/`)} aria-current={current === c.name ? 'page' : undefined}>
-            {c.name}<span class="c">{c.count}</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  ))}
+  <ul>
+    <li>
+      <a href={url('/notes/')} aria-current={current === 'all' ? 'page' : undefined}>전체 글 <span class="c">({notes.length})</span></a>
+    </li>
+    {rows.map(({ group, themes }) => (
+      <li>
+        <a href={url(`/category/${group.slug}/`)} aria-current={current === group.name ? 'page' : undefined}>{group.name}</a>
+        {themes.length > 0 && (
+          <ul>
+            {themes.map((c) => (
+              <li>
+                <a href={url(`/category/${c.slug}/`)} aria-current={current === c.name ? 'page' : undefined}>{c.name} <span class="c">({c.count})</span></a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ul>
 </nav>

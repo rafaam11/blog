@@ -9,9 +9,9 @@ for (const note of notes) for (const tag of note.data.tags) counts.set(tag, (cou
 const tags = [...counts].sort((a, b) => a[0].localeCompare(b[0], 'ko'));
 ---
 
-<Base title="Tags" description="태그별 글 목록." section="/notes/">
-  <main id="main" class="wrap page">
-    <h1>Tags</h1>
+<Base title="태그" description="태그별 글 목록." section="/notes/" sidebar="list">
+  <main id="main" class="page">
+    <h1>태그</h1>
     <p class="intro">글에 붙인 태그와 태그별 글 수다.</p>
     <ul class="rows tags">
       {tags.map(([tag, count]) => (

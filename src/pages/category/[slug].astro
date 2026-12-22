@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import CategoryNav from '../../components/CategoryNav.astro';
 import NoteRow from '../../components/NoteRow.astro';
 import { CATEGORIES, GROUPS, groupOf, type Category, type Group } from '../../data/categories';
 import { getNotes, type Note } from '../../lib/notes';
@@ -37,17 +36,18 @@ const parent = 'group' in view ? groupOf(view.name) : undefined;
   description={`${view.name} 글 목록. ${view.intro}`}
   section="/notes/"
   noindex={notes.length === 0}
+  sidebar="list"
+  category={view.name}
 >
-  <main id="main" class="wrap page">
-    <p class="small muted">
+  <main id="main" class="page">
+    <p class="small muted path">
       <a href={url('/category/')}>분류</a>{parent && <Fragment> / <a href={url(`/category/${parent.slug}/`)}>{parent.name}</a></Fragment>}
     </p>
-    <h1>{view.name}</h1>
-    <p class="intro">{view.intro} 글 {notes.length}편.</p>
-    <CategoryNav notes={all} current={view.name} />
+    <h1>{view.name} <span class="count">{notes.length}</span></h1>
+    <p class="intro">{view.intro}</p>
     {notes.length > 0 ? (
-      <ul class="rows notes">
-        {notes.map((note) => <NoteRow note={note} all={all} showTags />)}
+      <ul class="entries">
+        {notes.map((note) => <NoteRow note={note} all={all} />)}
       </ul>
     ) : (
       <p class="muted">아직 발행한 글이 없다.</p>

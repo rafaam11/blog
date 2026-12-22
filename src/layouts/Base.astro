@@ -6,7 +6,11 @@ import '@fontsource/ibm-plex-sans-kr/700.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
+import CategoryNav from '../components/CategoryNav.astro';
+import Sidebar from '../components/Sidebar.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import type { CategoryName, GroupName } from '../data/categories';
+import { getNotes } from '../lib/notes';
 import { MENU, SITE, url } from '../site';
 
 interface Props {
@@ -16,9 +20,21 @@ interface Props {
   section?: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
+  /** Two columns with the sidebar. "list" also puts the category menu above the content on narrow screens. */
+  sidebar?: 'list' | 'note';
+  /** Category menu entry to mark as current. */
+  category?: CategoryName | GroupName | 'all';
 }
 
-const { title, description = SITE.description, section, ogType = 'website', noindex = false } = Astro.props;
+const {
+  title,
+  description = SITE.description,
+  section,
+  ogType = 'website',
+  noindex = false,
+  sidebar,
+  category,
+} = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
@@ -75,7 +91,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
         <ThemeToggle />
       </div>
     </header>
-    <slot />
+    {sidebar ? (
+      <div class="wrap cols">
+        {sidebar === 'list' && (
+          <details class="cats-m">
+            <summary>카테고리</summary>
+            <CategoryNav notes={await getNotes()} current={category} />
+          </details>
+        )}
+        <slot />
+        <Sidebar current={category} showRecent={section !== '/'} />
+      </div>
+    ) : (
+      <slot />
+    )}
     <footer class="foot">
       <div class="wrap">
         <span>{SITE.author}</span>

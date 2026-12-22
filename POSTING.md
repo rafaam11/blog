@@ -43,7 +43,7 @@ math: false
 | `series` | 아니오 | 시리즈 이름. 시리즈에 속한 글에만 적는다 |
 | `seriesOrder` | 아니오 | 시리즈 안의 순서. 1부터 시작한다 |
 | `math` | 아니오 | `true`이면 수식 스타일(KaTeX)을 불러온다. 수식이 있는 글에만 켠다 |
-| `description` | 아니오 | 검색 결과와 공유 미리보기에 쓰는 한두 문장. 없으면 사이트 설명을 쓴다 |
+| `description` | 아니오 | 글 목록, 검색 결과, 공유 미리보기에 쓰는 한두 문장. 없으면 목록에서는 빠지고, 검색과 공유에는 사이트 설명을 쓴다 |
 | `draft` | 아니오 | `true`이면 배포본에서 빠진다. 로컬 미리보기에는 보인다 |
 
 `type`에 쓸 수 있는 값: `Research Note`, `Paper Review`, `Technical Deep Dive`, `Implementation Note`, `Development Log`, `Research Journey`, `Project Case Study`, `Essay`. 뜻은 `docs/CONTENT-GUIDE.md`에 있다.
@@ -62,7 +62,7 @@ math: false
 | `리뷰` | `/category/reviews/` | 일상 |
 
 - 큰 분류는 적지 않는다. 테마를 따라 자동으로 정해진다.
-- 일상 글은 홈의 최근 노트와 RSS에 나오지 않는다. `/notes/`와 분류 페이지에는 나온다.
+- 일상 글은 홈과 사이드바의 최근 글, RSS에 나오지 않는다. `/notes/`와 분류 페이지에는 나온다.
 - 한국어 이름이 정본이다. bolt Press가 내보내는 md의 `category`도 이 이름을 쓴다.
 - 띄어쓰기와 대소문자가 달라도(`AI비서`, `3d 비전`), 영어 slug를 적어도(`grad-school`), 한 칸짜리 목록(`[영어]`)이어도 빌드가 한국어 이름으로 바꿔 받는다.
 - 이름과 slug의 대응은 `src/data/categories.ts`에 있다. 테마 설명은 `docs/CONTENT-GUIDE.md`에 있다.
@@ -88,6 +88,7 @@ math: false
 - 그림 바로 다음 문단을 기울임 한 줄로 쓰면 그림 설명으로 표시된다.
 - 대체 텍스트는 빠뜨리지 않는다.
 - 남의 그림을 쓰면 설명에 출처와 사용 조건을 적는다.
+- 글 목록의 썸네일은 본문에서 자동으로 고른다. 첫 번째 webp, png, jpg를 쓰고, 없으면 첫 번째 SVG를 쓴다. 그림이 없으면 썸네일 없이 나온다. 위처럼 `./`로 시작하는 경로만 찾는다.
 
 ### 3D 그림
 

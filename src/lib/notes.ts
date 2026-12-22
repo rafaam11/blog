@@ -1,3 +1,4 @@
+import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { groupOf } from '../data/categories';
 import { SERIES } from '../data/series';
@@ -31,6 +32,22 @@ export function tagSlug(tag: string): string {
 /** YYYY-MM-DD in the site's time zone. */
 export function isoDate(date: Date): string {
   return new Intl.DateTimeFormat('sv-SE', { timeZone: SITE.timeZone }).format(date);
+}
+
+/** YYYY.MM.DD, the form shown to readers. */
+export function displayDate(date: Date): string {
+  return isoDate(date).replaceAll('-', '.');
+}
+
+const noteImages = import.meta.glob<{ default: ImageMetadata }>('/src/content/notes/**/*.{webp,png,jpg,jpeg,svg}');
+
+/** Thumbnail for note lists: the first photo or render in the body, else the first SVG, else none. */
+export async function coverOf(note: Note): Promise<{ image: ImageMetadata; isSvg: boolean } | undefined> {
+  const files = [...(note.body ?? '').matchAll(/!\[[^\]]*\]\(\.\/([^)\s]+)/g)].map((m) => m[1]);
+  const file = files.find((f) => /\.(webp|png|jpe?g)$/i.test(f)) ?? files.find((f) => /\.svg$/i.test(f));
+  const load = file && noteImages[`/src/content/notes/${note.id}/${file}`];
+  if (!load) return undefined;
+  return { image: (await load()).default, isSvg: /\.svg$/i.test(file) };
 }
 
 export interface SeriesPart {

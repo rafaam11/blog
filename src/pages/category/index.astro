@@ -8,8 +8,8 @@ const notes = await getNotes();
 const count = (name: string) => notes.filter((n) => n.data.category === name).length;
 ---
 
-<Base title="분류" description="연구, 기록, 일상으로 나눈 글 분류." section="/notes/">
-  <main id="main" class="wrap page">
+<Base title="분류" description="연구, 기록, 일상으로 나눈 글 분류." section="/notes/" sidebar="note">
+  <main id="main" class="page">
     <h1>분류</h1>
     <p class="intro">글은 모두 아래 테마 가운데 하나에 속한다.</p>
     {GROUPS.map((g) => (
