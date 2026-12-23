@@ -39,7 +39,7 @@ math: true
 
 **마커가 보여야 한다.** 크게 기울이면 마커가 추적기를 등지거나 측정 범위를 벗어난다.
 
-내시경을 움직이는 방법과 보정판을 움직이는 방법을 실제로 견준 연구에서도 보정판을 움직이는 쪽이 더 정확했다. 연구팀은 추적기의 오차가 측정 범위 안에서 고르지 않은 것과 내시경을 든 손의 떨림을 까닭으로 꼽았다[2].
+내시경을 움직이는 방법과 보정판을 움직이는 방법을 실제로 견준 연구에서도 보정판을 움직이는 쪽이 더 정확했다. 연구팀은 추적기의 오차가 측정 범위 안에서 고르지 않은 것과 내시경을 든 손의 떨림을 까닭으로 꼽았다[1].
 
 ## 고리에 변이 하나 늘어난다
 
@@ -49,7 +49,7 @@ math: true
 
 *그림. 화살표는 출발 좌표계에서 도착 좌표계로 그렸다.*
 
-카메라에서 추적기로 가는 두 길이 같다는 것이 식이다[1].
+카메라에서 추적기로 가는 두 길이 같다는 것이 식이다.
 
 $$
 A_i\, X = C_i\, Z\, B_i
@@ -67,7 +67,7 @@ $$
 
 ## 어느 쪽부터 푸나
 
-모르는 것이 둘이니 푸는 순서를 고를 수 있다[1][3].
+모르는 것이 둘이니 푸는 순서를 고를 수 있다[2].
 
 | 방법 | 하는 일 |
 |---|---|
@@ -85,13 +85,13 @@ $$
 
 사진마다 $X$가 하나씩 나오니 평균을 낸다.
 
-세 방법은 잰 값에 오차가 없으면 같은 답을 준다. 오차가 있으면 다르다. 여러 방법을 견준 연구에서는 카메라에서 마커까지가 보정판에서 마커까지보다 **멀 때** 순차가 가장 좋았다[3]. 내시경이 바로 그런 경우다.
+세 방법은 잰 값에 오차가 없으면 같은 답을 준다. 오차가 있으면 다르다. 여러 방법을 견준 연구에서는 카메라에서 마커까지가 보정판에서 마커까지보다 **멀 때** 순차가 가장 좋았다[2]. 내시경이 바로 그런 경우다.
 
 까닭은 지렛대의 길이로 짐작할 수 있다. 회전이 조금 틀리면 멀리 있는 것일수록 크게 벗어난다. 직접 방법은 마커의 작은 회전 오차에 300 mm짜리 지렛대를 물린 채 $X$의 이동을 연립해서 푼다. 순차 방법은 60 mm짜리 $Z$를 먼저 풀고, 긴 쪽은 곱셈과 평균으로만 다룬다.
 
 ### Z를 미리 재어 둘 수도 있다
 
-보정판의 모서리는 눈에 보인다. 추적되는 프로브로 모서리를 여러 개 짚으면, 판의 좌표와 마커의 좌표로 짝이 되는 점들이 생긴다. [두 번째 글](/blog/posts/point-based-rigid-registration/)의 점 기반 정합으로 $Z$를 바로 구할 수 있다[1]. 카메라의 원점은 짚을 수 없지만 보정판의 모서리는 짚을 수 있기 때문이다. **잴 수 없는 $X$를, 잴 수 있는 $Z$로 옮겨 놓은 셈이다.**
+보정판의 모서리는 눈에 보인다. 추적되는 프로브로 모서리를 여러 개 짚으면, 판의 좌표와 마커의 좌표로 짝이 되는 점들이 생긴다. [두 번째 글](/blog/posts/point-based-rigid-registration/)의 점 기반 정합으로 $Z$를 바로 구할 수 있다. 카메라의 원점은 짚을 수 없지만 보정판의 모서리는 짚을 수 있기 때문이다. **잴 수 없는 $X$를, 잴 수 있는 $Z$로 옮겨 놓은 셈이다.**
 
 ## 얼마나 달라지나
 
@@ -115,7 +115,7 @@ $$
 
 각각은 자기 조건에서 가장 좋은 답이다. 그런데 화면에는 둘을 **곱한 것**이 나온다. 정합의 작은 회전 오차는 hand-eye의 이동을 만나 커지고, 그 위에 추적기의 오차가 또 얹힌다. 각자 100점을 받은 둘을 이어 붙였는데 이음매가 벌어지는 것이다.
 
-그렇다면 처음부터 화면에 그려지는 조건에서 둘을 함께 구하면 어떨까[4]. 변환의 고리를 다시 그려 보자. 보정판을 환자로 바꾸면 된다.
+그렇다면 처음부터 화면에 그려지는 조건에서 둘을 함께 구하면 어떨까[3]. 변환의 고리를 다시 그려 보자. 보정판을 환자로 바꾸면 된다.
 
 $$
 \begin{aligned}
@@ -131,7 +131,7 @@ $$
 
 $A$는 추적기가 잰다. $B$는 내시경 사진에서 구한다. CT에도 보이고 내시경에도 보이는 표지를 여러 개 붙여 두면, CT에서의 위치와 사진에서의 픽셀이 짝이 된다. 위치를 아는 점들이 찍힌 사진 한 장에서 카메라의 자세를 구하는 문제를 PnP라고 한다. [일곱 번째 글](/blog/posts/camera-calibration/)의 보정과 같은 식인데 카메라의 속 $K$를 이미 안다는 점만 다르다. 모르는 것이 여섯 개뿐이라 점 세 개면 답이 몇 개로 좁혀지고, 하나 더 있으면 가릴 수 있다.
 
-이 방법을 제안한 연구는 모형 실험에서 따로 하는 방법보다 화면의 그림이 유의하게 더 정확했다고 보고했다[4]. 공짜는 아니다. 내시경에 표지가 여러 개 보이는 자리가 있어야 한다.
+이 방법을 제안한 연구는 모형 실험에서 따로 하는 방법보다 화면의 그림이 유의하게 더 정확했다고 보고했다[3]. 공짜는 아니다. 내시경에 표지가 여러 개 보이는 자리가 있어야 한다.
 
 ## 수술 내비게이션에서는
 
@@ -139,7 +139,7 @@ $A$는 추적기가 잰다. $B$는 내시경 사진에서 구한다. CT에도 �
 
 **내시경은 손에 들지 말고 세워 둔다.** 거치대에 고정하고 보정판만 손으로 기울인다. 순차 방법은 내시경이 가만히 있다고 놓고 푸는 것이라, 움직이면 식이 맞지 않는다.
 
-**추적기 가까이에서 한다.** 보정판과 내시경을 추적기에 되도록 가까이 두는 편이 좋다[2].
+**추적기 가까이에서 한다.** 보정판과 내시경을 추적기에 되도록 가까이 두는 편이 좋다[1].
 
 **마지막 확인은 화면에서 한다.** $X$의 오차와 정합의 오차를 따로 적어 두는 것만으로는 화면이 얼마나 어긋날지 알 수 없다. 위치를 아는 점을 화면에 겹쳐 그려 보아야 한다.
 
@@ -272,7 +272,6 @@ for x in (60, 300):
 
 ## 참고문헌
 
-1. J. Hong, *Surgical Navigation: Image-guided Surgery with Virtual and Augmented Reality*, ver. 0.1, DGIST, 2021.
-2. S. Lee, H. Lee, H. Choi, S. Jeon, and J. Hong, "Effective calibration of an endoscope to an optical tracking system for medical augmented reality," *Cogent Engineering*, vol. 4, no. 1, art. 1359955, 2017, doi: [10.1080/23311916.2017.1359955](https://doi.org/10.1080/23311916.2017.1359955).
-3. S. Lee, H. Lee, H. Choi, S. Jeon, H. Ha, and J. Hong, "Comparative study of hand–eye calibration methods for augmented reality using an endoscope," *Journal of Electronic Imaging*, vol. 27, no. 4, art. 043017, 2018, doi: [10.1117/1.JEI.27.4.043017](https://doi.org/10.1117/1.jei.27.4.043017).
-4. S. Lee, S. Shim, H.-G. Ha, H. Lee, and J. Hong, "Simultaneous optimization of patient–image registration and hand–eye calibration for accurate augmented reality in surgery," *IEEE Transactions on Biomedical Engineering*, vol. 67, no. 9, pp. 2669–2682, 2020, doi: [10.1109/TBME.2020.2967802](https://doi.org/10.1109/tbme.2020.2967802).
+1. S. Lee, H. Lee, H. Choi, S. Jeon, and J. Hong, "Effective calibration of an endoscope to an optical tracking system for medical augmented reality," *Cogent Engineering*, vol. 4, no. 1, art. 1359955, 2017, doi: [10.1080/23311916.2017.1359955](https://doi.org/10.1080/23311916.2017.1359955).
+2. S. Lee, H. Lee, H. Choi, S. Jeon, H. Ha, and J. Hong, "Comparative study of hand–eye calibration methods for augmented reality using an endoscope," *Journal of Electronic Imaging*, vol. 27, no. 4, art. 043017, 2018, doi: [10.1117/1.JEI.27.4.043017](https://doi.org/10.1117/1.jei.27.4.043017).
+3. S. Lee, S. Shim, H.-G. Ha, H. Lee, and J. Hong, "Simultaneous optimization of patient–image registration and hand–eye calibration for accurate augmented reality in surgery," *IEEE Transactions on Biomedical Engineering*, vol. 67, no. 9, pp. 2669–2682, 2020, doi: [10.1109/TBME.2020.2967802](https://doi.org/10.1109/tbme.2020.2967802).

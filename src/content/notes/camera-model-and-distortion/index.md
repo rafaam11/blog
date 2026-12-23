@@ -82,7 +82,7 @@ $$
 u = f_x \frac{X}{Z} + c_x, \qquad v = f_y \frac{Y}{Z} + c_y
 $$
 
-주점은 영상의 한가운데 근처이지만 정확히 가운데라는 보장은 없다. 조립할 때 조금씩 어긋나기 때문이다[1].
+주점은 대개 영상의 한가운데 근처에 있다[1]. 정확히 가운데라고 정해 두지 않고 $c_x$와 $c_y$를 따로 구한다.
 
 이 식을 행렬로 쓰면 카메라 행렬이 된다[2].
 
@@ -136,9 +136,9 @@ $$
 
 $y$도 같은 배율을 곱한다. $k_1$이 음수면 가장자리가 오그라드는 통형, 양수면 늘어나는 핀쿠션형이 된다.
 
-렌즈가 영상 센서와 나란하지 않으면 한쪽으로 쏠리는 왜곡도 생긴다. 접선 왜곡이라고 하며 대개 방사 왜곡보다 작다[4].
+렌즈가 영상 센서와 나란하지 않으면 한쪽으로 쏠리는 왜곡도 생긴다. 접선 왜곡이라고 하며 대개 방사 왜곡보다 작다[1].
 
-**왜곡은 정규 좌표에서 적는다.** 픽셀이 아니다. 왜곡은 렌즈로 들어온 방향에 따라 생기지, 픽셀을 어떻게 세느냐와는 상관이 없기 때문이다. 덕분에 영상을 절반으로 줄여도 초점거리와 주점만 고치면 되고 왜곡 계수는 그대로 쓴다[4].
+**왜곡은 정규 좌표에서 적는다.** 픽셀이 아니다. 왜곡은 렌즈로 들어온 방향에 따라 생기지, 픽셀을 어떻게 세느냐와는 상관이 없기 때문이다. 덕분에 영상을 절반으로 줄여도 초점거리와 주점만 고치면 되고 왜곡 계수는 그대로 쓴다[1].
 
 ### 내시경에서는 무시할 수 없다
 
@@ -153,13 +153,13 @@ $y$도 같은 배율을 곱한다. $k_1$이 음수면 가장자리가 오그라�
 
 가운데에서는 왜곡이 있는지도 모를 정도다. 가장자리로 가면 정합에서 1 mm를 줄이려고 들인 노력이 무색해진다. **화면 가운데에서만 맞춰 보고 잘 맞는다고 하면 안 된다.**
 
-겹쳐 그리는 방법은 두 가지다. 영상을 반듯하게 펴고 그 위에 그리거나, 그릴 것을 렌즈와 똑같이 휘게 해서 원래 영상 위에 그린다. 영상을 펴면 가장자리가 늘어나 화질이 떨어지고 빈 픽셀이 생긴다. 뒤의 방법은 영상을 건드리지 않는다[1].
+겹쳐 그리는 방법은 두 가지다. 영상을 반듯하게 펴고 그 위에 그리거나, 그릴 것을 렌즈와 똑같이 휘게 해서 원래 영상 위에 그린다. 영상을 펴면 가장자리의 픽셀을 일부 잃거나, 다 남기는 대신 검게 빈 곳이 생긴다[4]. 뒤의 방법은 영상을 건드리지 않는다.
 
 ### 되돌리는 식은 없다
 
 반듯한 자리에서 휜 자리로 가는 식은 위에 있다. 거꾸로 가는 간단한 식은 없다. 그래서 답을 하나 찍고, 앞으로 가는 식에 넣어 보고, 어긋난 만큼 고치기를 되풀이한다. 몇 번이면 충분히 가까워진다.
 
-여기에는 조건이 있다. 가운데에서 멀어질수록 휜 자리도 계속 멀어져야 한다. $k_1=-0.3$만 쓰면 $r = 1.05$를 넘는 순간부터 오히려 안쪽으로 되돌아온다. 서로 다른 두 방향이 같은 자리에 찍힌다는 뜻이니 실제 렌즈로는 있을 수 없는 일이다. 보정 결과가 이렇게 나왔다면 **보정이 실패한 것**이다. 가운데는 그럴듯해 보여서 놓치기 쉽다[4].
+여기에는 조건이 있다. 가운데에서 멀어질수록 휜 자리도 계속 멀어져야 한다. $k_1=-0.3$만 쓰면 $r = 1.05$를 넘는 순간부터 오히려 안쪽으로 되돌아온다. 서로 다른 두 방향이 같은 자리에 찍힌다는 뜻이니 실제 렌즈로는 있을 수 없는 일이다. 보정 결과가 이렇게 나왔다면 **보정이 실패한 것**이다. 가운데는 그럴듯해 보여서 놓치기 쉽다[1].
 
 ## 코드로 확인하기
 
@@ -235,7 +235,7 @@ x    벗어난 픽셀  100 mm 앞에서 (mm)
 
 ## 참고문헌
 
-1. J. Hong, *Surgical Navigation: Image-guided Surgery with Virtual and Augmented Reality*, ver. 0.1, DGIST, 2021.
+1. OpenCV, ["Camera Calibration and 3D Reconstruction"](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html).
 2. Z. Zhang, "A flexible new technique for camera calibration," *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 22, no. 11, pp. 1330–1334, 2000, doi: [10.1109/34.888718](https://doi.org/10.1109/34.888718).
 3. R. Melo, J. P. Barreto, and G. Falcão, "A new solution for camera calibration and real-time image distortion correction in medical endoscopy–initial technical evaluation," *IEEE Transactions on Biomedical Engineering*, vol. 59, no. 3, pp. 634–644, 2012, doi: [10.1109/TBME.2011.2177268](https://doi.org/10.1109/TBME.2011.2177268).
-4. OpenCV, ["Camera Calibration and 3D Reconstruction"](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html).
+4. OpenCV, ["Camera Calibration"](https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html), OpenCV-Python Tutorials.

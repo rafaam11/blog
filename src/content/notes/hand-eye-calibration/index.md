@@ -108,7 +108,7 @@ $R_A - I$에 회전축 방향의 화살표를 곱하면 0이 된다. 축 위의 
 | 같은 축으로 여러 번 돌린다 | 5개 |
 | 서로 다른 두 축으로 돌린다 | **6개** |
 
-같은 축으로는 아무리 여러 번 돌려도 축 방향의 거리 하나가 끝까지 남는다. 최소 조건은 **평행하지 않은 두 축으로 두 번 움직이는 것**이고, 위치로 세면 세 곳이다[5].
+같은 축으로는 아무리 여러 번 돌려도 축 방향의 거리 하나가 끝까지 남는다. 최소 조건은 **평행하지 않은 두 축으로 두 번 움직이는 것**이고, 위치로 세면 세 곳이다[1].
 
 ## 크게 돌릴수록 좋다
 
@@ -147,11 +147,11 @@ $$
 | 구하는 것 | $X$ | $X$와 $Y$ |
 | 좋은 점 | 모르는 것이 하나다 | 잰 자세를 그대로 쓴다. $Y$로 검산할 수 있다 |
 
-필요한 움직임의 조건은 같다. $Y$까지 함께 구하는 방법은 Dornaika와 Horaud[6], Shah[7] 등이 내놓았다. Shah의 방법은 행렬의 곱을 크로네커 곱으로 펼쳐서 일차식으로 만든다.
+필요한 움직임의 조건은 같다. $Y$까지 함께 구하는 방법은 Dornaika와 Horaud[5], Shah[6] 등이 내놓았다. Shah의 방법은 행렬의 곱을 크로네커 곱으로 펼쳐서 일차식으로 만든다.
 
 ### 나누어 풀까, 함께 풀까
 
-회전을 먼저 풀고 이동을 풀면 쉽다. 대신 **회전의 오차가 이동으로 넘어간다**[1][6]. 처음부터 함께 풀면 넘어갈 일이 없지만, 각도의 오차와 mm의 오차를 어떤 비율로 더할지 정해야 한다[1]. 여러 방법을 견준 연구들은 회전과 이동을 함께 다듬는 비선형 최적화가 잡음에 가장 안정적이라고 보고했다[5][6]. 식을 풀어 얻은 답을 출발점으로 쓰고 다듬는 순서는 카메라 보정과 같다.
+회전을 먼저 풀고 이동을 풀면 쉽다. 대신 **회전의 오차가 이동으로 넘어간다**[5]. 처음부터 함께 풀면 넘어갈 일이 없지만, 각도의 오차와 mm의 오차를 어떤 비율로 더할지 정해야 한다[1]. 여러 방법을 견준 연구들은 회전과 이동을 함께 다듬는 비선형 최적화가 잡음에 가장 안정적으로 보인다고 보고했다[1][5]. 식을 풀어 얻은 답을 출발점으로 쓰고 다듬는 순서는 카메라 보정과 같다.
 
 ## 수술 내비게이션에서는
 
@@ -295,10 +295,9 @@ for name, motions in [
 
 ## 참고문헌
 
-1. J. Hong, *Surgical Navigation: Image-guided Surgery with Virtual and Augmented Reality*, ver. 0.1, DGIST, 2021.
+1. R. Horaud and F. Dornaika, "Hand-eye calibration," *The International Journal of Robotics Research*, vol. 14, no. 3, pp. 195–210, 1995, doi: [10.1177/027836499501400301](https://doi.org/10.1177/027836499501400301).
 2. Y. C. Shiu and S. Ahmad, "Calibration of wrist-mounted robotic sensors by solving homogeneous transform equations of the form AX=XB," *IEEE Transactions on Robotics and Automation*, vol. 5, no. 1, pp. 16–29, 1989, doi: [10.1109/70.88014](https://doi.org/10.1109/70.88014).
 3. R. Y. Tsai and R. K. Lenz, "A new technique for fully autonomous and efficient 3D robotics hand/eye calibration," *IEEE Transactions on Robotics and Automation*, vol. 5, no. 3, pp. 345–358, 1989, doi: [10.1109/70.34770](https://doi.org/10.1109/70.34770).
 4. F. C. Park and B. J. Martin, "Robot sensor calibration: solving AX=XB on the Euclidean group," *IEEE Transactions on Robotics and Automation*, vol. 10, no. 5, pp. 717–721, 1994, doi: [10.1109/70.326576](https://doi.org/10.1109/70.326576).
-5. R. Horaud and F. Dornaika, "Hand-eye calibration," *The International Journal of Robotics Research*, vol. 14, no. 3, pp. 195–210, 1995, doi: [10.1177/027836499501400301](https://doi.org/10.1177/027836499501400301).
-6. F. Dornaika and R. Horaud, "Simultaneous robot-world and hand-eye calibration," *IEEE Transactions on Robotics and Automation*, vol. 14, no. 4, pp. 617–622, 1998, doi: [10.1109/70.704233](https://doi.org/10.1109/70.704233).
-7. M. Shah, "Solving the robot-world/hand-eye calibration problem using the Kronecker product," *Journal of Mechanisms and Robotics*, vol. 5, no. 3, 2013, doi: [10.1115/1.4024473](https://doi.org/10.1115/1.4024473).
+5. F. Dornaika and R. Horaud, "Simultaneous robot-world and hand-eye calibration," *IEEE Transactions on Robotics and Automation*, vol. 14, no. 4, pp. 617–622, 1998, doi: [10.1109/70.704233](https://doi.org/10.1109/70.704233).
+6. M. Shah, "Solving the robot-world/hand-eye calibration problem using the Kronecker product," *Journal of Mechanisms and Robotics*, vol. 5, no. 3, art. 031007, 2013, doi: [10.1115/1.4024473](https://doi.org/10.1115/1.4024473).

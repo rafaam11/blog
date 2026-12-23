@@ -25,7 +25,7 @@ math: true
 
 카메라 한 대는 픽셀 하나에서 방향 하나를 얻는다. 두 번째 카메라가 같은 점을 보면 방향을 하나 더 얻는다. 두 카메라가 어디에 있는지 알면 광선 두 개를 공간에 그릴 수 있고, **만나는 곳이 그 점**이다. 이것을 삼각측량이라고 한다.
 
-두 카메라가 나란히 앞을 보는 가장 간단한 경우에는 식이 한 줄이다[1].
+두 카메라가 나란히 앞을 보는 가장 간단한 경우에는 식이 한 줄이다.
 
 $$
 Z = \frac{f\,b}{d}
@@ -66,7 +66,7 @@ x_2 \cdot (t \times R x_1) = 0
 x_2^\top \underbrace{[t]_\times R}_{E}\, x_1 = 0
 $$
 
-$[t]_\times$는 외적을 행렬로 쓴 것이다. $E$를 필수 행렬(essential matrix)이라고 한다. Longuet-Higgins가 1981년에 두 사진만으로 카메라의 자세와 장면을 되찾는 방법을 내놓으면서 쓴 것이 이 관계다[2].
+$[t]_\times$는 외적을 행렬로 쓴 것이다. $E$를 필수 행렬(essential matrix)이라고 한다. Longuet-Higgins가 1981년에 두 사진만으로 카메라의 자세와 장면을 되찾는 방법을 내놓으면서 쓴 것이 이 관계다[1].
 
 정규 좌표 대신 픽셀로 바로 쓰고 싶으면 양쪽에 $K^{-1}$을 끼워 넣는다.
 
@@ -80,7 +80,7 @@ $F$를 기초 행렬(fundamental matrix)이라고 한다. 둘의 차이는 **카
 
 거꾸로 짝이 되는 점들을 알면 $F$를 구할 수 있다. 짝 하나가 식 하나를 준다. $F$의 숫자는 아홉 개이고 전체 배율을 빼면 여덟 개다. 그래서 짝 여덟 개로 일차식을 푸는 방법이 널리 쓰이고 8점 알고리즘이라고 부른다.
 
-다만 여덟 개가 모두 자유로운 것은 아니다. 어떤 방향에 $t$를 외적하면 $t$ 쪽 성분은 늘 사라지므로 $F$의 행렬식은 0이어야 한다. 이 조건까지 세면 **자유도는 일곱**이다. 8점 알고리즘은 우선 여덟 개로 풀고 나중에 이 조건을 맞춘다. 픽셀 값을 그대로 넣으면 결과가 크게 흔들리는데, 풀기 전에 점들을 옮기고 크기를 맞추기만 해도 훨씬 좋아진다[3].
+다만 여덟 개가 모두 자유로운 것은 아니다. 어떤 방향에 $t$를 외적하면 $t$ 쪽 성분은 늘 사라지므로 $F$의 행렬식은 0이어야 한다. 이 조건까지 세면 **자유도는 일곱**이다. 8점 알고리즘은 우선 여덟 개로 풀고 나중에 이 조건을 맞춘다. 픽셀 값을 그대로 넣으면 결과가 크게 흔들리는데, 풀기 전에 점들을 옮기고 크기를 맞추기만 해도 훨씬 좋아진다[2].
 
 하나 더 기억할 것이 있다. 식의 오른쪽이 0이라 $t$를 두 배로 해도 그대로 성립한다. **사진 두 장만으로는 크기를 알 수 없다.** 작은 모형을 가까이서 찍은 것인지 큰 것을 멀리서 찍은 것인지 가릴 수 없다는 뜻이다. 크기를 알려면 카메라 사이의 거리나 물체의 길이를 하나는 알아야 한다.
 
@@ -98,7 +98,7 @@ $F$를 기초 행렬(fundamental matrix)이라고 한다. 둘의 차이는 **카
 
 ### 짝을 잘못 짓는 경우
 
-구슬은 모두 똑같이 생겼다. 얼굴이나 무늬로 구별할 수 없으니 선 위에 있는지만 본다. 그런데 **구슬 두 개가 두 카메라와 한 평면 위에 놓이면** 선이 겹친다. 어느 것이 짝인지 정할 수 없다[4]. 잘못 이으면 아무것도 없는 허공에 구슬이 생긴다. 이럴 때는 구슬 사이의 거리가 도구의 배치와 맞는지 따져서 걸러 낸다.
+구슬은 모두 똑같이 생겼다. 얼굴이나 무늬로 구별할 수 없으니 선 위에 있는지만 본다. 그런데 **구슬 두 개가 두 카메라와 한 평면 위에 놓이면** 선이 겹친다. 어느 것이 짝인지 정할 수 없다[3]. 잘못 이으면 아무것도 없는 허공에 구슬이 생긴다. 이럴 때는 구슬 사이의 거리가 도구의 배치와 맞는지 따져서 걸러 낸다.
 
 카메라 하나만 가려져도 깊이를 잃는다. 추적기와 구슬 사이에 사람이 서면 안 되는 까닭이다.
 
@@ -129,7 +129,7 @@ $$
 | 2000 | 0.05 | 0.36 |
 | 2500 | 0.06 | 0.56 |
 
-거리가 두 배가 되면 옆 방향 오차는 두 배, 깊이 방향 오차는 네 배쯤 된다. 이런 치우침은 실제 장비에서도 나타난다. 광학 추적기 다섯 종류의 흔들림을 잰 연구는 모든 장비에서 카메라에서 멀어지는 방향의 성분이 대부분을 차지한다고 보고했다[5].
+거리가 두 배가 되면 옆 방향 오차는 두 배, 깊이 방향 오차는 네 배쯤 된다. 이런 치우침은 실제 장비에서도 나타난다. 광학 추적기 다섯 종류의 흔들림을 잰 연구는 모든 장비에서 카메라에서 멀어지는 방향의 성분이 대부분을 차지한다고 보고했다[4].
 
 두 카메라를 더 벌리면 $b$가 커져서 깊이 오차가 준다. 대신 장치가 커지고, 두 카메라가 함께 볼 수 있는 범위가 줄어든다.
 
@@ -141,7 +141,7 @@ $$
 
 **오차가 모든 방향으로 같다는 가정을 조심한다.** [세 번째 글](/blog/posts/registration-error/)에서 오차를 예측할 때 점의 오차가 어느 방향으로나 같다고 했다. 추적기로 짚은 점은 그렇지 않다. 그 식은 어림으로 쓰고, 방향이 중요한 곳에서는 따로 따져야 한다.
 
-**제품의 정확도 숫자 하나를 그대로 믿지 않는다.** 오차는 측정 범위 안에서도 자리마다 다르다. 사양에 적힌 하나의 값은 어떤 범위에서 어떻게 잰 통계인지에 따라 달라진다[6].
+**제품의 정확도 숫자 하나를 그대로 믿지 않는다.** 오차는 측정 범위 안에서도 자리마다 다르다. 사양에 적힌 하나의 값은 어떤 범위에서 어떻게 잰 통계인지에 따라 달라진다[5].
 
 ## 코드로 확인하기
 
@@ -237,9 +237,8 @@ for a in balls:
 
 ## 참고문헌
 
-1. J. Hong, *Surgical Navigation: Image-guided Surgery with Virtual and Augmented Reality*, ver. 0.1, DGIST, 2021.
-2. H. C. Longuet-Higgins, "A computer algorithm for reconstructing a scene from two projections," *Nature*, vol. 293, no. 5828, pp. 133–135, 1981, doi: [10.1038/293133a0](https://doi.org/10.1038/293133a0).
-3. R. I. Hartley, "In defense of the eight-point algorithm," *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 19, no. 6, pp. 580–593, 1997, doi: [10.1109/34.601246](https://doi.org/10.1109/34.601246).
-4. S. Bi, Y. Gu, J. Zou, L. Wang, C. Zhai, and M. Gong, "High precision optical tracking system based on near infrared trinocular stereo vision," *Sensors*, vol. 21, no. 7, art. 2528, 2021, doi: [10.3390/s21072528](https://doi.org/10.3390/s21072528).
-5. R. Khadem, C. C. Yeh, M. Sadeghi-Tehrani, M. R. Bax, J. A. Johnson, J. N. Welch, E. P. Wilkinson, and R. Shahidi, "Comparative tracking error analysis of five different optical tracking systems," *Computer Aided Surgery*, vol. 5, no. 2, pp. 98–107, 2000, doi: [10.1002/1097-0150(2000)5:2<98::AID-IGS4>3.0.CO;2-H](https://doi.org/10.1002/1097-0150%282000%295%3A2%3C98%3A%3AAID-IGS4%3E3.0.CO%3B2-H).
-6. A. D. Wiles, D. G. Thompson, and D. D. Frantz, "Accuracy assessment and interpretation for optical tracking systems," in *Medical Imaging 2004: Visualization, Image-Guided Procedures, and Display*, Proc. SPIE, vol. 5367, 2004, doi: [10.1117/12.536128](https://doi.org/10.1117/12.536128).
+1. H. C. Longuet-Higgins, "A computer algorithm for reconstructing a scene from two projections," *Nature*, vol. 293, no. 5828, pp. 133–135, 1981, doi: [10.1038/293133a0](https://doi.org/10.1038/293133a0).
+2. R. I. Hartley, "In defense of the eight-point algorithm," *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 19, no. 6, pp. 580–593, 1997, doi: [10.1109/34.601246](https://doi.org/10.1109/34.601246).
+3. S. Bi, Y. Gu, J. Zou, L. Wang, C. Zhai, and M. Gong, "High precision optical tracking system based on near infrared trinocular stereo vision," *Sensors*, vol. 21, no. 7, art. 2528, 2021, doi: [10.3390/s21072528](https://doi.org/10.3390/s21072528).
+4. R. Khadem, C. C. Yeh, M. Sadeghi-Tehrani, M. R. Bax, J. A. Johnson, J. N. Welch, E. P. Wilkinson, and R. Shahidi, "Comparative tracking error analysis of five different optical tracking systems," *Computer Aided Surgery*, vol. 5, no. 2, pp. 98–107, 2000, doi: [10.1002/1097-0150(2000)5:2<98::AID-IGS4>3.0.CO;2-H](https://doi.org/10.1002/1097-0150%282000%295%3A2%3C98%3A%3AAID-IGS4%3E3.0.CO%3B2-H).
+5. A. D. Wiles, D. G. Thompson, and D. D. Frantz, "Accuracy assessment and interpretation for optical tracking systems," in *Medical Imaging 2004: Visualization, Image-Guided Procedures, and Display*, Proc. SPIE, vol. 5367, pp. 421–432, 2004, doi: [10.1117/12.536128](https://doi.org/10.1117/12.536128).

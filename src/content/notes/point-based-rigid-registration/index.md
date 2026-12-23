@@ -25,7 +25,7 @@ math: true
 
 두 장의 지도를 겹치는 일을 떠올려 보자. 축척이 같고 방향만 다른 지도라면, 양쪽에서 같은 건물 몇 개를 찾아 맞추면 된다. 나머지 길과 강은 저절로 겹친다. 정합도 같다. 양쪽에서 찾을 수 있는 점 몇 개를 맞추면 그 사이의 모든 점이 따라온다.
 
-여기서 쓰는 점을 표지점이라고 한다. 눈, 코, 귀의 한 지점처럼 몸에 원래 있는 것을 쓰기도 하고, 인공 표지를 붙이기도 한다. 배나 팔다리에서는 또렷한 지점을 찾기 어렵다. 피부에 붙인 표지는 피부와 함께 밀리고, 뼈에 박은 표지는 정확하지만 상처를 남긴다[1].
+여기서 쓰는 점을 표지점이라고 한다. 눈, 코, 귀의 한 지점처럼 몸에 원래 있는 것을 쓰기도 하고, 인공 표지를 붙이기도 한다. 배나 팔다리에서는 또렷한 지점을 찾기 어렵다. 피부에 붙인 표지는 피부가 밀리는 만큼 부정확하고, 뼈에 박은 표지는 밀리지 않지만 상처를 남긴다[1].
 
 이 글의 방법에는 중요한 전제가 하나 있다. **짝을 이미 안다**는 것이다. 영상의 1번 점이 환자의 1번 점이라는 사실은 사람이 정해 준다. 짝을 모를 때 푸는 방법은 표면 정합에서 다룬다.
 
@@ -57,11 +57,11 @@ $$
 \min_{R,\,t}\ \sum_i \left\| R\,p_i + t - q_i \right\|^2
 $$
 
-이때 남은 거리의 제곱평균제곱근을 표지점 정합 오차(FRE)라고 부른다[1].
+이때 남은 거리의 제곱평균제곱근을 표지점 정합 오차(FRE)라고 부른다[2].
 
 제곱을 쓰면 큰 오차가 더 크게 반영된다. 네 점 가운데 하나를 엉뚱한 곳에 짚으면, 나머지 세 점이 정확해도 답이 그쪽으로 끌려간다.
 
-이 문제는 조금씩 고쳐 가며 풀 필요가 없다. 1987년에 Arun 등이 SVD로 한 번에 푸는 방법을 발표했다[2]. 요령은 이동과 회전을 나누는 것이다. 아래 그림에서 두 단계를 따로 움직여 볼 수 있다.
+이 문제는 조금씩 고쳐 가며 풀 필요가 없다. 1987년에 Arun 등이 SVD로 한 번에 푸는 방법을 발표했다[3]. 요령은 이동과 회전을 나누는 것이다. 아래 그림에서 두 단계를 따로 움직여 볼 수 있다.
 
 <div class="fig3d" data-scene="point-registration">
 
@@ -135,14 +135,14 @@ SVD는 회전을 직접 구하는 계산이 아니다. 양쪽에서 짝이 되�
 
 한 가지가 남았다. 오른손 장갑은 아무리 돌려도 왼손 장갑이 되지 않는다. SVD가 찾은 두 축 묶음이 한쪽은 오른손 모양, 다른 쪽은 왼손 모양이면 어떤 회전으로도 세 방향을 모두 맞출 수 없다. 이때 $VU^\top$은 회전이 아니라 거울상이고, $\det(VU^\top) = -1$이다.
 
-그러면 가장 덜 중요한 짝 하나를 포기한다. 특이값이 가장 작은 세 번째 방향을 뒤집으면 손해가 가장 작다[3].
+그러면 가장 덜 중요한 짝 하나를 포기한다. 특이값이 가장 작은 세 번째 방향을 뒤집으면 손해가 가장 작다[4].
 
 $$
 R = V \begin{bmatrix} 1 & & \\ & 1 & \\ & & d \end{bmatrix} U^\top,
 \qquad d = \det(VU^\top)
 $$
 
-$d$가 $-1$이 되는 경우는 두 가지로 나뉜다[4].
+$d$가 $-1$이 되는 경우는 두 가지로 나뉜다[5].
 
 **점이 한 평면에 있을 때.** 평면에 수직인 방향으로는 점이 퍼져 있지 않으므로 $s_3 = 0$이다. 그 방향의 앞뒤를 데이터가 알려 주지 않으니, SVD는 어느 쪽이든 내놓을 수 있다. 표지점이 세 개면 언제나 한 평면에 있다. 세 점으로 정합할 때 이 확인을 빠뜨리면 멀쩡한 데이터에서도 거울상이 나올 수 있다.
 
@@ -152,7 +152,7 @@ $d$가 $-1$이 되는 경우는 두 가지로 나뉜다[4].
 
 ## 자주 어긋나는 곳
 
-**점이 한 직선에 가깝다.** 완전히 한 직선이면 $s_2$와 $s_3$이 모두 0이고, 그 직선 둘레의 회전이 정해지지 않는다. SVD를 쓰는 방법은 이런 배치를 다루지 못하며, 직선에 가까워질수록 오차도 커진다[4]. 표지점은 한 직선에서 벗어나게, 넓게 퍼뜨린다.
+**점이 한 직선에 가깝다.** 완전히 한 직선이면 $s_2$와 $s_3$이 모두 0이고, 그 직선 둘레의 회전이 정해지지 않는다. SVD를 쓰는 방법은 이런 배치를 다루지 못하며, 직선에 가까워질수록 오차도 커진다[5]. 표지점은 한 직선에서 벗어나게, 넓게 퍼뜨린다.
 
 **짝을 잘못 지었다.** 그림의 데이터에서 1번과 2번을 바꾸면 남는 거리가 3.2 mm에서 49.2 mm로 뛴다. 이런 실수는 금방 드러난다.
 
@@ -164,7 +164,7 @@ $d$가 $-1$이 되는 경우는 두 가지로 나뉜다[4].
 
 환자의 점을 짚을 때 추적기에 보이는 것은 도구 끝이 아니라 마커다. 마커에서 끝까지의 위치 $p_{\text{tool}}$을 알아야 좌표를 얻을 수 있다. 자로 재기는 어렵다. 마커 좌표계의 원점과 축은 눈에 보이지 않기 때문이다.
 
-대신 끝을 작은 홈에 대고 손잡이를 여러 방향으로 기울인다. 그동안 추적기는 마커의 자세 $T_{\text{tracker}\leftarrow\text{tool}}$을 계속 잰다. $j$번째로 잰 회전과 이동을 $R_j$, $t_j$라고 하자. 마커는 움직이지만 끝은 홈에 머문다. 홈의 위치를 추적기 기준으로 $c$라고 하면, 모든 자세에서 같은 식이 성립한다. 이것이 피벗 보정이다[5].
+대신 끝을 작은 홈에 대고 손잡이를 여러 방향으로 기울인다. 그동안 추적기는 마커의 자세 $T_{\text{tracker}\leftarrow\text{tool}}$을 계속 잰다. $j$번째로 잰 회전과 이동을 $R_j$, $t_j$라고 하자. 마커는 움직이지만 끝은 홈에 머문다. 홈의 위치를 추적기 기준으로 $c$라고 하면, 모든 자세에서 같은 식이 성립한다. 이것이 피벗 보정이다[6].
 
 $$
 R_j\,p_{\text{tool}} + t_j = c
@@ -187,7 +187,7 @@ $$
 
 그래서 손잡이를 제자리에서 돌리기만 하면 자세를 백 번 재어도 도구의 길이를 알 수 없다. 앞뒤로만 기울여도 마찬가지로 옆 방향의 위치가 정해지지 않는다. 앞뒤와 좌우로 모두 기울여야 한다.
 
-마커가 그리는 구의 중심을 찾는 풀이도 있다. Yaniv는 이 방법과 1차식으로 푸는 두 방법을 비교했고, 자신의 실험에서는 1차식 쪽이 더 정밀했다고 보고한다[5].
+마커가 그리는 구의 중심을 찾는 풀이도 있다. Yaniv는 이 방법과 1차식으로 푸는 두 방법을 비교했고, 자신의 실험에서는 1차식 쪽이 더 정밀했다고 보고한다[6].
 
 ## 코드로 확인하기
 
@@ -283,8 +283,11 @@ for name, motion in [("기울임", tilts), ("제자리 회전", spins)]:
 
 ## 참고문헌
 
-1. J. Hong, *Surgical Navigation: Image-guided Surgery with Virtual and Augmented Reality*, ver. 0.1, DGIST, 2021.
-2. K. S. Arun, T. S. Huang, and S. D. Blostein, "Least-squares fitting of two 3-D point sets," *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. PAMI-9, no. 5, pp. 698–700, 1987, doi: [10.1109/TPAMI.1987.4767965](https://doi.org/10.1109/TPAMI.1987.4767965).
-3. S. Umeyama, "Least-squares estimation of transformation parameters between two point patterns," *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 13, no. 4, pp. 376–380, 1991, doi: [10.1109/34.88573](https://doi.org/10.1109/34.88573).
-4. D. W. Eggert, A. Lorusso, and R. B. Fisher, "Estimating 3-D rigid body transformations: a comparison of four major algorithms," *Machine Vision and Applications*, vol. 9, pp. 272–290, 1997, doi: [10.1007/s001380050048](https://doi.org/10.1007/s001380050048).
-5. Z. Yaniv, "Which pivot calibration?," *Proc. SPIE 9415, Medical Imaging 2015*, 941527, 2015, doi: [10.1117/12.2081348](https://doi.org/10.1117/12.2081348).
+1. M. Nilius and M. H. Nilius, "How precise are oral splints for frameless stereotaxy in guided ear, nose, throat, and maxillofacial surgery: a cadaver study," *European Radiology Experimental*, vol. 5, art. 27, 2021, doi: [10.1186/s41747-021-00223-3](https://doi.org/10.1186/s41747-021-00223-3).
+2. J. M. Fitzpatrick, J. B. West, and C. R. Maurer, "Predicting error in rigid-body point-based registration," *IEEE Transactions on Medical Imaging*, vol. 17, no. 5, pp. 694–702, 1998, doi: [10.1109/42.736021](https://doi.org/10.1109/42.736021).
+3. K. S. Arun, T. S. Huang, and S. D. Blostein, "Least-squares fitting of two 3-D point sets," *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. PAMI-9, no. 5, pp. 698–700, 1987, doi: [10.1109/TPAMI.1987.4767965](https://doi.org/10.1109/TPAMI.1987.4767965).
+4. S. Umeyama, "Least-squares estimation of transformation parameters between two point patterns," *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 13, no. 4, pp. 376–380, 1991, doi: [10.1109/34.88573](https://doi.org/10.1109/34.88573).
+5. D. W. Eggert, A. Lorusso, and R. B. Fisher, "Estimating 3-D rigid body transformations: a comparison of four major algorithms," *Machine Vision and Applications*, vol. 9, pp. 272–290, 1997, doi: [10.1007/s001380050048](https://doi.org/10.1007/s001380050048).
+6. Z. Yaniv, "Which pivot calibration?," *Proc. SPIE 9415, Medical Imaging 2015*, 941527, 2015, doi: [10.1117/12.2081348](https://doi.org/10.1117/12.2081348).
+
+2026-12-23: 참고문헌을 정리하고, 표지의 장단점과 FRE의 정의에 출처를 새로 달았다.

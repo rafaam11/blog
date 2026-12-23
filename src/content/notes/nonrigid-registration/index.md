@@ -11,7 +11,7 @@ math: true
 draft: true
 ---
 
-지금까지는 머리를 단단한 물체로 다루었다. 머리뼈는 정말 그렇다. 그러나 머리뼈를 열면 안쪽은 그렇지 않다. 뇌가 중력 쪽으로 가라앉는다. 수술 28건에서 뇌 표면의 움직임을 잰 연구는 평균 1 cm쯤 이동했다고 보고한다[2].
+지금까지는 머리를 단단한 물체로 다루었다. 머리뼈는 정말 그렇다. 그러나 머리뼈를 열면 안쪽은 그렇지 않다. 뇌가 중력 쪽으로 가라앉는다. 수술 28건에서 뇌 표면의 움직임을 잰 연구는 평균 1 cm쯤 이동했다고 보고한다[1].
 
 이때 수술 전에 찍은 영상은 옛날 지도가 된다. 회전과 이동을 아무리 잘 골라도 겹칠 수 없다. 영상의 모양 자체를 바꾸어야 한다.
 
@@ -31,9 +31,9 @@ draft: true
 
 **아핀 변환.** 회전과 이동에 늘이기와 기울이기를 더한다. 3차원에서는 숫자가 열두 개다. 직선은 직선으로, 나란한 선은 나란한 선으로 남는다. 전체의 크기나 비율이 다를 때는 이것으로 되지만, 한 군데만 움푹 들어간 모양은 나타내지 못한다.
 
-**얇은 판 스플라인.** 얇은 철판의 몇 곳을 손가락으로 밀어 정해 준 자리에 고정한다고 하자. 나머지 부분은 가장 덜 휘는 모양으로 알아서 자리를 잡는다. 그 모양을 식으로 쓴 것이다[3]. 짝이 되는 점 몇 개만 주면 그 사이를 자연스럽게 채워 준다. 대신 한 점을 밀면 판 전체가 조금씩 움직인다.
+**얇은 판 스플라인.** 얇은 철판의 몇 곳을 손가락으로 밀어 정해 준 자리에 고정한다고 하자. 나머지 부분은 가장 덜 휘는 모양으로 알아서 자리를 잡는다. 그 모양을 식으로 쓴 것이다[2]. 짝이 되는 점 몇 개만 주면 그 사이를 자연스럽게 채워 준다. 대신 한 점을 밀면 판 전체가 조금씩 움직인다.
 
-**B-스플라인.** 영상 위에 성긴 격자를 얹고, 격자점마다 화살표를 하나씩 둔다. 그 사이의 자리는 둘레에 있는 화살표를 섞어서 정한다. 격자점 하나를 당기면 그 근처만 움직인다. 격자가 성기면 큰 변형만, 촘촘하면 잘게 휘는 변형까지 나타낼 수 있다. 1999년에 Rueckert 등이 유방 MR 영상을 맞추면서 전체는 아핀으로, 나머지는 이 방법으로 나타내는 틀을 제안했다[4].
+**B-스플라인.** 영상 위에 성긴 격자를 얹고, 격자점마다 화살표를 하나씩 둔다. 그 사이의 자리는 둘레에 있는 화살표를 섞어서 정한다. 격자점 하나를 당기면 그 근처만 움직인다. 격자가 성기면 큰 변형만, 촘촘하면 잘게 휘는 변형까지 나타낼 수 있다. 1999년에 Rueckert 등이 유방 MR 영상을 맞추면서 전체는 아핀으로, 나머지는 이 방법으로 나타내는 틀을 제안했다[3].
 
 점이 몇 개 있고 그 사이를 채우고 싶으면 앞의 것이, 영상 전체를 보며 조금씩 고쳐 갈 때는 뒤의 것이 다루기 쉽다. 한 곳을 고쳐도 먼 곳을 다시 계산하지 않아도 되기 때문이다.
 
@@ -68,13 +68,13 @@ $$
 
 $E(f)$는 변형이 휜 정도이고, $\lambda$는 거기에 매기는 값이다. $\lambda$가 0이면 모든 짝을 지난다. 아주 크면 전혀 휘지 못해서 아핀과 같아진다. 그 사이 어딘가에 가장 나은 값이 있다. 이렇게 답에 조건을 얹는 것을 정칙화라고 한다.
 
-비강체 정합에서 정칙화는 덤이 아니라 꼭 필요한 것이다[5]. 주어진 정보만으로는 답이 하나로 정해지지 않기 때문이다. 간의 안쪽처럼 밝기가 고른 곳에서는 속이 어떻게 움직여도 영상이 똑같아 보인다. 그곳의 움직임은 영상이 아니라 우리가 얹은 조건이 정한다. 결과를 읽을 때 **어디까지가 데이터이고 어디부터가 가정인지** 나누어 보아야 하는 까닭이다.
+비강체 정합에서 정칙화는 덤이 아니라 꼭 필요한 것이다[4]. 주어진 정보만으로는 답이 하나로 정해지지 않기 때문이다. 간의 안쪽처럼 밝기가 고른 곳에서는 속이 어떻게 움직여도 영상이 똑같아 보인다. 그곳의 움직임은 영상이 아니라 우리가 얹은 조건이 정한다. 결과를 읽을 때 **어디까지가 데이터이고 어디부터가 가정인지** 나누어 보아야 하는 까닭이다.
 
 ### 접히지 않았는지 본다
 
 휘는 정도를 풀어 주면 격자가 접히기도 한다. 서로 다른 두 점이 같은 자리로 가거나 앞뒤가 뒤바뀐다. 영상은 그럴듯해 보여도 실제 조직은 그렇게 움직이지 못한다.
 
-접힘은 야코비안 행렬식으로 찾는다. 변환이 그 자리의 부피를 몇 배로 바꾸는지를 나타내는 값이다. 1이면 그대로, 0.5면 절반으로 줄어든 것이고, 0보다 작으면 뒤집힌 것이다. 이 값이 어디서나 0보다 크면 접힌 데가 없다[5]. B-스플라인은 매끄럽지만 접히지 않는다는 보장은 없다[5]. 그래서 정합을 마치면 이 값을 확인한다.
+접힘은 야코비안 행렬식으로 찾는다. 변환이 그 자리의 부피를 몇 배로 바꾸는지를 나타내는 값이다. 1이면 그대로, 0.5면 절반으로 줄어든 것이고, 0보다 작으면 뒤집힌 것이다. 이 값이 어디서나 0보다 크면 접힌 데가 없다[4]. B-스플라인은 매끄럽지만 접히지 않는다는 보장은 없다[4]. 그래서 정합을 마치면 이 값을 확인한다.
 
 ## 짝 점이 없으면 무엇을 보나
 
@@ -104,7 +104,7 @@ $$
 I(A, B) = \sum_{a,\,b} p(a, b)\, \log_2 \frac{p(a, b)}{p(a)\,p(b)}
 $$
 
-$p(a, b)$는 두 밝기가 함께 나올 확률, $p(a)$와 $p(b)$는 따로 나올 확률이다. 두 영상이 아무 상관이 없으면 분수가 1이 되어 값이 0이다. 짝이 몇 군데에 모일수록 커진다. Maes 등은 CT, MR, PET를 강체 정합하면서, 뼈나 윤곽을 미리 따 두지 않고 이 값만으로 맞출 수 있음을 보였다[6].
+$p(a, b)$는 두 밝기가 함께 나올 확률, $p(a)$와 $p(b)$는 따로 나올 확률이다. 두 영상이 아무 상관이 없으면 분수가 1이 되어 값이 0이다. 짝이 몇 군데에 모일수록 커진다. Maes 등은 CT, MR, PET를 강체 정합하면서, 뼈나 윤곽을 미리 따 두지 않고 이 값만으로 맞출 수 있음을 보였다[5].
 
 그림의 두 영상을 옆으로 밀어 가며 세 가지 값을 재어 보았다. 어긋나지 않은 자리가 정답인데, 차이의 제곱은 17칸, 상관계수는 22칸 어긋난 자리를 가장 좋다고 골랐다. 상호정보량만 제자리를 골랐다.
 
@@ -118,7 +118,7 @@ $$
 \min_f\ D(f) + \lambda\,E(f)
 $$
 
-$D(f)$는 변형을 적용한 영상이 다른 영상과 **안 닮은 정도**다. 한 번에 풀리지 않으므로 조금씩 고쳐 가며 내려간다. [ICP](/blog/posts/iterative-closest-point/)와 마찬가지로 엉뚱한 골짜기에서 멈출 수 있다. 그래서 순서를 지킨다. 먼저 강체로, 다음에 아핀으로 큰 어긋남을 없애고, 성긴 격자에서 촘촘한 격자로 옮겨 간다. 큰 변형부터 잡고 잔 변형으로 내려가는 이 방식은 의료영상 정합에서 흔히 쓴다[5].
+$D(f)$는 변형을 적용한 영상이 다른 영상과 **안 닮은 정도**다. 한 번에 풀리지 않으므로 조금씩 고쳐 가며 내려간다. [ICP](/blog/posts/iterative-closest-point/)와 마찬가지로 엉뚱한 골짜기에서 멈출 수 있다. 그래서 순서를 지킨다. 먼저 강체로, 다음에 아핀으로 큰 어긋남을 없애고, 성긴 격자에서 촘촘한 격자로 옮겨 간다. 큰 변형부터 잡고 잔 변형으로 내려가는 이 방식은 의료영상 정합에서 흔히 쓴다[4].
 
 ## 수술 내비게이션에서는
 
@@ -257,9 +257,8 @@ for name, score in [("차이의 제곱", ssd), ("상관계수", corr),
 
 ## 참고문헌
 
-1. J. Hong, *Surgical Navigation: Image-guided Surgery with Virtual and Augmented Reality*, ver. 0.1, DGIST, 2021.
-2. D. W. Roberts, A. Hartov, F. E. Kennedy, M. I. Miga, and K. D. Paulsen, "Intraoperative brain shift and deformation: a quantitative analysis of cortical displacement in 28 cases," *Neurosurgery*, vol. 43, no. 4, pp. 749–758, 1998, doi: [10.1097/00006123-199810000-00010](https://doi.org/10.1097/00006123-199810000-00010).
-3. F. L. Bookstein, "Principal warps: thin-plate splines and the decomposition of deformations," *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 11, no. 6, pp. 567–585, 1989, doi: [10.1109/34.24792](https://doi.org/10.1109/34.24792).
-4. D. Rueckert, L. I. Sonoda, C. Hayes, D. L. G. Hill, M. O. Leach, and D. J. Hawkes, "Nonrigid registration using free-form deformations: application to breast MR images," *IEEE Transactions on Medical Imaging*, vol. 18, no. 8, pp. 712–721, 1999, doi: [10.1109/42.796284](https://doi.org/10.1109/42.796284).
-5. A. Sotiras, C. Davatzikos, and N. Paragios, "Deformable medical image registration: a survey," *IEEE Transactions on Medical Imaging*, vol. 32, no. 7, pp. 1153–1190, 2013, doi: [10.1109/TMI.2013.2265603](https://doi.org/10.1109/TMI.2013.2265603).
-6. F. Maes, A. Collignon, D. Vandermeulen, G. Marchal, and P. Suetens, "Multimodality image registration by maximization of mutual information," *IEEE Transactions on Medical Imaging*, vol. 16, no. 2, pp. 187–198, 1997, doi: [10.1109/42.563664](https://doi.org/10.1109/42.563664).
+1. D. W. Roberts, A. Hartov, F. E. Kennedy, M. I. Miga, and K. D. Paulsen, "Intraoperative brain shift and deformation: a quantitative analysis of cortical displacement in 28 cases," *Neurosurgery*, vol. 43, no. 4, pp. 749–758, 1998, doi: [10.1097/00006123-199810000-00010](https://doi.org/10.1097/00006123-199810000-00010).
+2. F. L. Bookstein, "Principal warps: thin-plate splines and the decomposition of deformations," *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 11, no. 6, pp. 567–585, 1989, doi: [10.1109/34.24792](https://doi.org/10.1109/34.24792).
+3. D. Rueckert, L. I. Sonoda, C. Hayes, D. L. G. Hill, M. O. Leach, and D. J. Hawkes, "Nonrigid registration using free-form deformations: application to breast MR images," *IEEE Transactions on Medical Imaging*, vol. 18, no. 8, pp. 712–721, 1999, doi: [10.1109/42.796284](https://doi.org/10.1109/42.796284).
+4. A. Sotiras, C. Davatzikos, and N. Paragios, "Deformable medical image registration: a survey," *IEEE Transactions on Medical Imaging*, vol. 32, no. 7, pp. 1153–1190, 2013, doi: [10.1109/TMI.2013.2265603](https://doi.org/10.1109/TMI.2013.2265603).
+5. F. Maes, A. Collignon, D. Vandermeulen, G. Marchal, and P. Suetens, "Multimodality image registration by maximization of mutual information," *IEEE Transactions on Medical Imaging*, vol. 16, no. 2, pp. 187–198, 1997, doi: [10.1109/42.563664](https://doi.org/10.1109/42.563664).

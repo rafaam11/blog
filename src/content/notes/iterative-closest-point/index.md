@@ -25,7 +25,7 @@ math: true
 
 이럴 때 쓰는 요령이 있다. **하나를 대충 정하고, 번갈아 고친다.** 눈을 감고 가면을 쓰는 일과 비슷하다. 얼굴에 대충 대고, 닿는 느낌에 맞추어 조금 움직이고, 다시 느껴 보고 또 움직인다. 처음에 어디가 어디에 닿아야 하는지 몰라도 코가 코 자리에 들어간다.
 
-이 방법이 ICP(Iterative Closest Point)다. 1992년에 Besl과 McKay[2], Chen과 Medioni[3]가 각각 발표했다. 순서는 셋뿐이다.
+이 방법이 ICP(Iterative Closest Point)다. 1992년에 Besl과 McKay[1], Chen과 Medioni[2]가 각각 발표했다. 순서는 셋뿐이다.
 
 1. **짝짓기.** 훑은 점마다 가장 가까운 표면의 점을 짝으로 삼는다.
 2. **정합.** 그 짝이 맞다고 치고 회전과 이동을 구한다.
@@ -51,11 +51,11 @@ math: true
 - 정합은 그 짝들의 거리 합을 가장 작게 만드는 변환을 고른다. 움직이지 않는 것도 선택지이므로 합이 늘 수 없다.
 - 짝짓기는 점마다 더 가까운 상대가 있으면 바꾼다. 점마다 거리가 늘 수 없으니 합도 늘 수 없다.
 
-줄기만 하는 값은 어딘가에서 멈춘다. 그래서 ICP는 언제나 수렴한다[2]. 안심이 되는 말 같지만, **어디에서** 멈추는지는 말하지 않는다.
+줄기만 하는 값은 어딘가에서 멈춘다. 그래서 ICP는 언제나 수렴한다[1]. 안심이 되는 말 같지만, **어디에서** 멈추는지는 말하지 않는다.
 
 안개 낀 산에서 내려오는 사람을 생각해 보자. 발밑의 기울기만 보고 낮은 쪽으로 한 걸음씩 간다. 언젠가는 더 내려갈 데가 없는 곳에 이른다. 그곳이 산 아래 마을일 수도 있고, 중턱의 움푹한 자리일 수도 있다. 어느 쪽인지는 출발한 곳이 정한다.
 
-그래서 ICP에는 **처음 위치**가 필요하다. 수술 내비게이션에서는 눈꼬리나 코끝처럼 알아보기 쉬운 지점 서너 개를 짚어 점 기반 정합을 먼저 한다. 조금 부정확해도 된다. 산 아래 마을이 보이는 비탈에 내려놓기만 하면 나머지는 ICP가 한다. 출발점을 조금씩 바꾸어 여러 번 돌리고 가장 좋은 결과를 고르는 방법도 있다[4].
+그래서 ICP에는 **처음 위치**가 필요하다. 수술 내비게이션에서는 눈꼬리나 코끝처럼 알아보기 쉬운 지점 서너 개를 짚어 점 기반 정합을 먼저 한다. 조금 부정확해도 된다. 산 아래 마을이 보이는 비탈에 내려놓기만 하면 나머지는 ICP가 한다. 출발점을 조금씩 바꾸어 여러 번 돌리고 가장 좋은 결과를 고르는 방법도 있다[3].
 
 ## 표면에 붙으려 하지 말고 미끄러지게
 
@@ -81,7 +81,7 @@ $n_i$와 내적하면 수직 방향의 어긋남만 남는다. 옆으로 움직�
 
 이 식은 SVD로 한 번에 풀리지 않는다. 대신 한 번에 움직이는 각도가 작다고 보고 회전을 1차식으로 바꾸면 보통의 최소제곱이 된다. 어차피 되풀이하므로 한 번의 답이 조금 거칠어도 된다.
 
-결과는 크게 다르다. 같은 30°를 점-점은 백 번 해도 2.7 mm 남기고, 점-평면은 열 번이면 끝난다. Rusinkiewicz와 Levoy도 여러 방식을 견주어 점-평면이 훨씬 빨리 수렴한다고 보고했다. 편평한 면에 얕은 홈이 있는 모양에서는 점-점이 아예 답에 이르지 못했다[4].
+결과는 크게 다르다. 같은 30°를 점-점은 백 번 해도 2.7 mm 남기고, 점-평면은 열 번이면 끝난다. Rusinkiewicz와 Levoy도 여러 방식을 견주어 점-평면이 훨씬 빨리 수렴한다고 보고했다. 편평한 면에 얕은 홈이 있는 모양에서는 점-점이 아예 답에 이르지 못했다[3].
 
 공짜는 아니다. 각도가 작다는 가정이 깨지는 먼 곳에서는 거리가 오히려 늘어날 수 있다. 앞 절에서 말한 "늘어나는 일은 없다"는 점-점에만 해당한다.
 
@@ -110,7 +110,7 @@ $n_i$와 내적하면 수직 방향의 어긋남만 남는다. 옆으로 움직�
 
 표에서 답이 나온다.
 
-- **굴곡이 있는 곳을 넣는다.** 콧대와 눈 둘레처럼 방향이 급히 바뀌는 곳이 미끄러짐을 막는다. 점의 수보다 수직 방향이 얼마나 다양한지가 중요하다. 훑은 점이 많을 때는 수직 방향이 고르게 섞이도록 골라 쓰기도 한다[4].
+- **굴곡이 있는 곳을 넣는다.** 콧대와 눈 둘레처럼 방향이 급히 바뀌는 곳이 미끄러짐을 막는다. 점의 수보다 수직 방향이 얼마나 다양한지가 중요하다. 훑은 점이 많을 때는 수직 방향이 고르게 섞이도록 골라 쓰기도 한다[3].
 - **넓게 훑는다.** 코 둘레만 훑으면 굴곡이 있어도 1.1 mm가 남는다. 지렛대가 짧기 때문이다.
 - **목표에 가까운 쪽을 넣는다.** TRE가 지렛대처럼 커지는 것은 표면 정합에서도 마찬가지다.
 
@@ -126,7 +126,7 @@ $n_i$와 내적하면 수직 방향의 어긋남만 남는다. 옆으로 움직�
 
 기준을 너무 빡빡하게 잡으면 처음의 짝이 대부분 빠져서 움직이지 못한다. 처음에는 느슨하게 두고 가까워질수록 조인다.
 
-그래도 남는 것이 있다. 피부 자체가 CT를 찍을 때와 다르면 어떤 기준으로도 걸러지지 않는다. 신경외과 환자를 대상으로 한 연구들에서 표면 정합의 오차는 2~5 mm로 보고되었고, 모형에서는 2 mm 아래로 내려갔다. 그 차이의 원인으로 피부의 변화가 꼽힌다[5].
+그래도 남는 것이 있다. 피부 자체가 CT를 찍을 때와 다르면 어떤 기준으로도 걸러지지 않는다. 신경외과 환자를 대상으로 한 연구들에서 표면 정합의 오차는 2~5 mm로 보고되었고, 모형에서는 2 mm 아래로 내려갔다. 그 차이의 원인으로 피부의 변화가 꼽힌다[4].
 
 ## 코드로 확인하기
 
@@ -281,8 +281,9 @@ for name in [*places, "얼굴 전체"]:
 
 ## 참고문헌
 
-1. J. Hong, *Surgical Navigation: Image-guided Surgery with Virtual and Augmented Reality*, ver. 0.1, DGIST, 2021.
-2. P. J. Besl and N. D. McKay, "A method for registration of 3-D shapes," *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 14, no. 2, pp. 239–256, 1992, doi: [10.1109/34.121791](https://doi.org/10.1109/34.121791).
-3. Y. Chen and G. Medioni, "Object modelling by registration of multiple range images," *Image and Vision Computing*, vol. 10, no. 3, pp. 145–155, 1992, doi: [10.1016/0262-8856(92)90066-C](https://doi.org/10.1016/0262-8856(92)90066-C).
-4. S. Rusinkiewicz and M. Levoy, "Efficient variants of the ICP algorithm," *Proceedings of the Third International Conference on 3-D Digital Imaging and Modeling*, pp. 145–152, 2001, doi: [10.1109/IM.2001.924423](https://doi.org/10.1109/IM.2001.924423).
-5. J. M. Fitzpatrick, "The role of registration in accurate surgical guidance," *Proceedings of the Institution of Mechanical Engineers, Part H: Journal of Engineering in Medicine*, vol. 224, no. 5, pp. 607–622, 2010, doi: [10.1243/09544119JEIM589](https://doi.org/10.1243/09544119JEIM589).
+1. P. J. Besl and N. D. McKay, "A method for registration of 3-D shapes," *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 14, no. 2, pp. 239–256, 1992, doi: [10.1109/34.121791](https://doi.org/10.1109/34.121791).
+2. Y. Chen and G. Medioni, "Object modelling by registration of multiple range images," *Image and Vision Computing*, vol. 10, no. 3, pp. 145–155, 1992, doi: [10.1016/0262-8856(92)90066-C](https://doi.org/10.1016/0262-8856(92)90066-C).
+3. S. Rusinkiewicz and M. Levoy, "Efficient variants of the ICP algorithm," *Proceedings of the Third International Conference on 3-D Digital Imaging and Modeling*, pp. 145–152, 2001, doi: [10.1109/IM.2001.924423](https://doi.org/10.1109/IM.2001.924423).
+4. J. M. Fitzpatrick, "The role of registration in accurate surgical guidance," *Proceedings of the Institution of Mechanical Engineers, Part H: Journal of Engineering in Medicine*, vol. 224, no. 5, pp. 607–622, 2010, doi: [10.1243/09544119JEIM589](https://doi.org/10.1243/09544119JEIM589).
+
+2026-12-23: 참고문헌을 정리했다.

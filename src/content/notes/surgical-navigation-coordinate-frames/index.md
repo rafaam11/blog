@@ -47,13 +47,13 @@ math: true
 
 하나로 통일하면 편할 것 같지만, 장치마다 자기 기준으로만 말할 수 있다.
 
-**도구 좌표계**는 도구에 붙인 마커에 고정된다. 추적기는 도구 끝을 직접 보지 못한다. 끝은 몸 안에 들어가 있고, 추적기에 보이는 것은 바깥에 남은 마커다. 도구가 휘지 않는다면 마커에서 끝까지의 위치는 늘 같다. 그래서 이 값을 한 번 재어 두고 계속 쓴다. 그림에서는 (0, 0, 160)이다. 도구 끝을 한곳에 대고 손잡이를 이리저리 돌려 이 값을 구하는 방법을 피벗 보정이라고 한다[5]. 계산은 다음 글에서 다룬다.
+**도구 좌표계**는 도구에 붙인 마커에 고정된다. 추적기는 도구 끝을 직접 보지 못한다. 끝은 몸 안에 들어가 있고, 추적기에 보이는 것은 바깥에 남은 마커다. 도구가 휘지 않는다면 마커에서 끝까지의 위치는 늘 같다. 그래서 이 값을 한 번 재어 두고 계속 쓴다. 그림에서는 (0, 0, 160)이다. 도구 끝을 한곳에 대고 손잡이를 이리저리 돌려 이 값을 구하는 방법을 피벗 보정이라고 한다[4]. 계산은 다음 글에서 다룬다.
 
 **추적기 좌표계**는 재는 장치의 기준이다. 추적기가 내놓는 모든 값은 여기서 읽은 것이다.
 
-**환자 좌표계**는 환자에게 단단히 고정한 기준 마커를 원점으로 삼는다. 환자가 전혀 움직이지 않는다면 추적기 좌표계를 환자 좌표계로 대신 써도 된다[1]. 실제로는 수술대가 움직이고 누군가 추적기를 건드린다. 기준 마커가 있으면 그때마다 환자의 위치를 새로 잴 수 있다.
+**환자 좌표계**는 환자에게 단단히 고정한 기준 마커를 원점으로 삼는다. 환자가 전혀 움직이지 않는다면 추적기 좌표계를 환자 좌표계로 대신 써도 된다. 실제로는 수술대가 움직이고 누군가 추적기를 건드린다. 기준 마커가 있으면 그때마다 환자의 위치를 새로 잴 수 있다.
 
-**영상 좌표계**는 CT에 딸린 기준이다. CT는 원래 격자에 담긴 숫자여서 "몇 번째 줄, 몇 번째 칸"으로 위치를 말한다. 이 번호를 mm 단위의 위치로 바꾸려면 첫 화소의 위치, 줄과 칸의 방향, 화소 간격이 필요하다. DICOM 파일에는 이 정보가 함께 들어 있다[3].
+**영상 좌표계**는 CT에 딸린 기준이다. CT는 원래 격자에 담긴 숫자여서 "몇 번째 줄, 몇 번째 칸"으로 위치를 말한다. 이 번호를 mm 단위의 위치로 바꾸려면 첫 화소의 위치, 줄과 칸의 방향, 화소 간격이 필요하다. DICOM 파일에는 이 정보가 함께 들어 있다[2].
 
 ## 변환에는 회전과 이동이 들어 있다
 
@@ -113,7 +113,7 @@ $$
 
 변환에는 이름을 붙인다. 이 시리즈에서는 도착하는 좌표계를 앞에, 출발하는 좌표계를 뒤에 쓴다. 환자 기준의 좌표를 추적기 기준으로 바꾸는 변환은 $T_{\text{tracker}\leftarrow\text{patient}}$다.
 
-이 표기의 좋은 점은 곱하는 순서를 이름이 알려 준다는 것이다. 맞닿은 두 이름이 같으면 이어지고, 같은 이름은 지워진다[2].
+이 표기의 좋은 점은 곱하는 순서를 이름이 알려 준다는 것이다. 맞닿은 두 이름이 같으면 이어지고, 같은 이름은 지워진다[1].
 
 $$
 T_{a\leftarrow b}\,T_{b\leftarrow c} = T_{a\leftarrow c}
@@ -173,7 +173,7 @@ $$
 
 **역행렬을 빠뜨린다.** 추적기가 준 $T_{\text{tracker}\leftarrow\text{patient}}$를 뒤집지 않고 곱해도 계산은 된다. 그림의 값으로 해 보면 맞는 답은 $(172.2, 83.7, 161.4)$인데 $(436.6, -125.4, 215.3)$이 나온다. 341 mm 떨어진 곳이지만 숫자만 보아서는 틀린 줄 모른다. 변수 이름에 `T_tracker_patient`처럼 양쪽 좌표계를 모두 적으면 맞닿은 이름이 다른 것이 눈에 띈다.
 
-**축의 방향 약속이 다르다.** DICOM은 x축이 환자의 왼쪽, y축이 뒤쪽, z축이 머리 쪽을 향한다[3]. 줄여서 LPS라고 부른다. 3D Slicer는 안에서 RAS를 쓴다. 앞의 두 축이 반대여서 x와 y의 부호가 뒤집힌다[4]. 이때 어긋나는 거리는 $2\sqrt{x^2+y^2}$이다. 원점에서 멀면 금방 드러나지만, 원점 가까이에서는 작은 정합 오차처럼 보일 수 있다.
+**축의 방향 약속이 다르다.** DICOM은 x축이 환자의 왼쪽, y축이 뒤쪽, z축이 머리 쪽을 향한다[2]. 줄여서 LPS라고 부른다. 3D Slicer는 안에서 RAS를 쓴다. 앞의 두 축이 반대여서 x와 y의 부호가 뒤집힌다[3]. 이때 어긋나는 거리는 $2\sqrt{x^2+y^2}$이다. 원점에서 멀면 금방 드러나지만, 원점 가까이에서는 작은 정합 오차처럼 보일 수 있다.
 
 **번호와 mm를 섞는다.** 화소 간격이 0.5 mm인 영상에서 100번째 칸은 50 mm 떨어진 곳이다. 번호를 그대로 mm로 쓰면 간격이 1 mm인 영상에서만 우연히 맞는다.
 
@@ -240,8 +240,9 @@ follow(T_new_old @ T_tracker_patient, T_new_old @ T_tracker_tool)
 
 ## 참고문헌
 
-1. J. Hong, *Surgical Navigation: Image-guided Surgery with Virtual and Augmented Reality*, ver. 0.1, DGIST, 2021.
-2. K. M. Lynch and F. C. Park, *Modern Robotics: Mechanics, Planning, and Control*, Cambridge University Press, 2017, ch. 3, doi: [10.1017/9781316661239](https://doi.org/10.1017/9781316661239).
-3. NEMA, "DICOM PS3.3: Information Object Definitions, C.7.6.2 Image Plane Module," [dicom.nema.org](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.6.2.html).
-4. 3D Slicer, "Coordinate systems," [slicer.readthedocs.io](https://slicer.readthedocs.io/en/latest/user_guide/coordinate_systems.html).
-5. Z. Yaniv, "Which pivot calibration?," *Proc. SPIE 9415, Medical Imaging 2015*, 941527, 2015, doi: [10.1117/12.2081348](https://doi.org/10.1117/12.2081348).
+1. K. M. Lynch and F. C. Park, *Modern Robotics: Mechanics, Planning, and Control*, Cambridge University Press, 2017, ch. 3, doi: [10.1017/9781316661239](https://doi.org/10.1017/9781316661239).
+2. NEMA, "DICOM PS3.3: Information Object Definitions, C.7.6.2 Image Plane Module," [dicom.nema.org](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.6.2.html).
+3. 3D Slicer, "Coordinate systems," [slicer.readthedocs.io](https://slicer.readthedocs.io/en/latest/user_guide/coordinate_systems.html).
+4. Z. Yaniv, "Which pivot calibration?," *Proc. SPIE 9415, Medical Imaging 2015*, 941527, 2015, doi: [10.1117/12.2081348](https://doi.org/10.1117/12.2081348).
+
+2026-12-23: 참고문헌을 정리했다.

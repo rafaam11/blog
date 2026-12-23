@@ -27,7 +27,7 @@ CT에서 화면까지 다섯 고리가 있다. 모두 앞에서 다룬 것이다
 
 *그림. 아래의 숫자는 그 고리를 다룬 글의 번호다.*
 
-[첫 글](/blog/posts/surgical-navigation-coordinate-frames/)에서 정한 대로 맞닿은 이름을 이어 쓴다. 카메라까지는 4×4 행렬 네 개의 곱이다[1].
+[첫 글](/blog/posts/surgical-navigation-coordinate-frames/)에서 정한 대로 맞닿은 이름을 이어 쓴다. 카메라까지는 4×4 행렬 네 개의 곱이다.
 
 $$
 \begin{aligned}
@@ -59,7 +59,7 @@ $$
 
 손전등으로 벽의 한 점을 비춘다고 하자. 손목이 1° 틀어지면 1 m 앞의 벽에서는 불빛이 17 mm 움직인다. 5 m 앞의 벽에서는 87 mm 움직인다. 손목은 똑같이 틀렸는데 벽이 멀수록 크게 빗나간다.
 
-변환의 회전 오차도 그렇다. 변환 $A$와 $B$를 곱하면 이동은 $R_A t_B + t_A$가 된다. $R_A$가 조금 틀리면 그 오차에 $t_B$의 길이가 곱해진다. 교재는 이것을 곱셈 오차라고 부른다[1].
+변환의 회전 오차도 그렇다. 변환 $A$와 $B$를 곱하면 이동은 $R_A t_B + t_A$가 된다. $R_A$가 조금 틀리면 그 오차에 $t_B$의 길이가 곱해진다.
 
 그래서 고리마다 물어야 할 것은 두 가지다. **얼마나 틀어졌나**, 그리고 **틀어진 곳에서 목표까지 얼마나 먼가**. 두 번째가 지렛대의 길이다.
 
@@ -112,7 +112,7 @@ $$
 e = \sqrt{e_1^2 + e_2^2 + e_3^2 + e_4^2}
 $$
 
-West와 Maurer는 도구를 환자 기준 마커에 대해 추적할 때, 두 변환에서 생기는 추적 오차가 이렇게 더해진다는 것을 보였다[2]. 위의 값을 넣으면 1.79 mm로, 모두 한꺼번에 흔든 결과와 거의 같다.
+West와 Maurer는 도구를 환자 기준 마커에 대해 추적할 때, 두 변환에서 생기는 추적 오차가 이렇게 더해진다는 것을 보였다[1]. 위의 값을 넣으면 1.79 mm로, 모두 한꺼번에 흔든 결과와 거의 같다.
 
 피타고라스의 정리와 같은 식이니 그림으로 그릴 수 있다. 오차 하나가 변 하나이고, 앞의 빗변에 직각으로 다음 변을 세운다.
 
@@ -134,7 +134,7 @@ West와 Maurer는 도구를 환자 기준 마커에 대해 추적할 때, 두 �
 
 기준 마커의 오차는 아예 없애도 전체가 1.7 mm 아래로 내려가지 않는다. 이미 좋은 고리를 더 좋게 만드는 일은 화면에 거의 나타나지 않는다.
 
-줄이는 길도 둘이다. 각을 줄이거나 지렛대를 줄인다. 마커에서도 구슬의 수와 퍼진 모양, 구슬에서 목표까지의 자리가 추적 오차를 정한다[2].
+줄이는 길도 둘이다. 각을 줄이거나 지렛대를 줄인다. 마커에서도 구슬의 수와 퍼진 모양, 구슬에서 목표까지의 자리가 추적 오차를 정한다[1].
 
 | 고리 | 각을 줄인다 | 지렛대를 줄인다 |
 |---|---|---|
@@ -312,5 +312,4 @@ for name, one in zip(names, np.eye(4)):
 
 ## 참고문헌
 
-1. J. Hong, *Surgical Navigation: Image-guided Surgery with Virtual and Augmented Reality*, ver. 0.1, DGIST, 2021.
-2. J. B. West and C. R. Maurer, Jr., "Designing optically tracked instruments for image-guided surgery," *IEEE Transactions on Medical Imaging*, vol. 23, no. 5, pp. 533–545, 2004, doi: [10.1109/TMI.2004.825614](https://doi.org/10.1109/TMI.2004.825614).
+1. J. B. West and C. R. Maurer, Jr., "Designing optically tracked instruments for image-guided surgery," *IEEE Transactions on Medical Imaging*, vol. 23, no. 5, pp. 533–545, 2004, doi: [10.1109/TMI.2004.825614](https://doi.org/10.1109/TMI.2004.825614).

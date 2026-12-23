@@ -60,7 +60,7 @@ $$
 
 ## 구슬은 왜 두 층인가
 
-[일곱 번째 글](/blog/posts/camera-calibration/)에서 보정하는 길을 두 가지 보았다. 평면판을 기울여 가며 여러 장 찍는 Zhang의 방법과, 입체를 한 장 찍는 DLT다. 구슬이 한 층이면 평면판과 같으니 여러 장이 필요하다. 두 층이면 입체이므로 한 장으로 풀린다[1].
+[일곱 번째 글](/blog/posts/camera-calibration/)에서 보정하는 길을 두 가지 보았다. 평면판을 기울여 가며 여러 장 찍는 Zhang의 방법과, 입체를 한 장 찍는 DLT다. 구슬이 한 층이면 평면판과 같으니 여러 장이 필요하다. 두 층이면 입체이므로 한 장으로 풀린다.
 
 카메라는 여러 장 찍으면 그만인데 C-arm은 왜 한 장을 고집할까. 여러 장으로 푸는 방법에는 **찍는 동안 $K$가 변하지 않는다**는 조건이 깔려 있다. C-arm은 무거운 선원과 검출기를 긴 팔 끝에 매달고 있다. 팔을 돌리면 휘고, 선원과 검출기의 자리가 서로 달라진다. 사진마다 $K$가 다르니 사진마다 따로 보정해야 한다.
 
@@ -102,12 +102,12 @@ $$
 
 장치에 따라서는 그림자 자체가 휘어 나온다. 왜곡은 검출기의 종류에 달려 있다.
 
-예전부터 쓰던 영상증배관(image intensifier)의 사진에는 세 가지 왜곡이 나타난다[1][2]. 가장자리가 늘어나는 **핀쿠션형**, 영상이 S자로 비틀리는 **S자형**(sigmoidal), 일부만 찌그러지는 **국소 왜곡**이다. 평판 검출기는 왜곡을 거의 무시할 수 있어서 앞의 DLT를 그대로 쓸 수 있다[1].
+예전부터 쓰던 영상증배관(image intensifier)의 사진에는 세 가지 왜곡이 나타난다[1]. 가장자리가 늘어나는 **핀쿠션형**, 영상이 S자로 비틀리는 **S자형**(sigmoidal), 일부만 찌그러지는 **국소 왜곡**이다. 평판 검출기에는 이런 기하 왜곡이 없다고 알려져 있다[2]. 그래서 앞의 DLT를 그대로 쓸 수 있다.
 
 왜곡이 있을 때 푸는 길은 둘이다.
 
-- **먼저 편다.** 구슬이 고르게 박힌 판을 검출기 앞에 붙여 찍고, 휘어진 격자가 반듯해지도록 다항식으로 편다. 편 사진은 바늘구멍 모델로 다룬다[2].
-- **함께 푼다.** 왜곡까지 넣은 비선형 모델을 세운다. 왜곡이 작은 가운데의 구슬로 먼저 대강 풀고, 전체 구슬로 초점거리, 자세, 왜곡 계수를 함께 다듬는다[3].
+- **먼저 편다.** 구슬이 고르게 박힌 판을 검출기 앞에 붙여 찍고, 휘어진 격자가 반듯해지도록 다항식으로 편다. 편 사진은 바늘구멍 모델로 다룬다[1].
+- **함께 푼다.** 왜곡까지 넣은 비선형 모델을 세운다. 영상 가운데의 구슬로 먼저 풀고, 전체 구슬로 보정값을 다듬는다[3].
 
 렌즈의 왜곡과 다른 점이 하나 있다. [여섯 번째 글](/blog/posts/camera-model-and-distortion/)의 $k_1$, $k_2$는 점을 바깥으로 밀거나 안으로 당긴다. S자형 왜곡은 영상을 **비튼다.** 그래서 $k_1$, $k_2$만으로는 나타낼 수 없다.
 
@@ -128,9 +128,9 @@ $$
 
 **보정한 C-arm은 변환 하나를 준다.** 구슬의 위치를 아는 팬텀에 추적기용 마커를 붙여 두면, 구슬로 구한 $R$, $t$와 추적기가 본 팬텀의 자세를 이어서 선원이 추적기 좌표계의 어디에 있는지 알 수 있다. [첫 번째 글](/blog/posts/surgical-navigation-coordinate-frames/)의 변환 사슬에 카메라 대신 C-arm이 들어가는 셈이다.
 
-**팬텀은 수술할 곳 가까이에 둔다.** 팬텀을 검출기에 붙이면 환자에게서 멀다. 앞의 표에서 본 것처럼 팬텀에서 벗어날수록 오차가 커진다. 보정점의 가운데와 목표가 가까울수록 목표의 오차가 작았다는 보고가 있고, 그래서 무릎 위에 올려놓는 작은 팬텀을 만든 연구도 있다[2].
+**팬텀은 수술할 곳 가까이에 둔다.** 팬텀을 검출기에 붙이면 환자에게서 멀다. 앞의 표에서 본 것처럼 팬텀에서 벗어날수록 오차가 커진다. 보정점의 가운데와 목표가 가까울수록 목표의 오차가 작았다는 보고가 있고, 그래서 무릎 위에 올려놓는 작은 팬텀을 만든 연구도 있다[1].
 
-**구슬은 많을수록 좋지만은 않다.** 구슬이 많으면 서로 겹치고 뼈를 가린다[2]. 환자와 함께 찍는 팬텀에서는 필요한 만큼만 쓴다.
+**구슬은 많을수록 좋지만은 않다.** 구슬이 많으면 서로 겹치고 봐야 할 곳을 가린다[1]. 환자와 함께 찍는 팬텀에서는 필요한 만큼만 쓴다.
 
 **한 장으로는 깊이를 모른다.** 보정을 해도 픽셀 하나가 주는 것은 여전히 광선 하나다. 나사 끝이 광선 위의 어디에 있는지 알려면 각도를 바꾸어 한 장을 더 찍어야 한다. [여덟 번째 글](/blog/posts/stereo-geometry-optical-tracking/)의 삼각측량과 같다.
 
@@ -253,7 +253,7 @@ for z in (500, 600, 700):
 
 ## 참고문헌
 
-1. J. Hong, *Surgical Navigation: Image-guided Surgery with Virtual and Augmented Reality*, ver. 0.1, DGIST, 2021.
-2. N. Guo, B. Yang, Y. Wang, H. Liu, L. Hu, and T. Wang, "New calibrator with points distributed conical helically for online calibration of C-arm," *Sensors*, vol. 19, no. 9, art. 1989, 2019, doi: [10.3390/s19091989](https://doi.org/10.3390/s19091989).
+1. N. Guo, B. Yang, Y. Wang, H. Liu, L. Hu, and T. Wang, "New calibrator with points distributed conical helically for online calibration of C-arm," *Sensors*, vol. 19, no. 9, art. 1989, 2019, doi: [10.3390/s19091989](https://doi.org/10.3390/s19091989).
+2. J. A. Seibert, "Flat-panel detectors: how much better are they?," *Pediatric Radiology*, vol. 36, suppl. 2, pp. 173–181, 2006, doi: [10.1007/s00247-006-0208-0](https://doi.org/10.1007/s00247-006-0208-0).
 3. C. Meng, J. Zhang, F. Zhou, and T. Wang, "New method for geometric calibration and distortion correction of conventional C-arm," *Computers in Biology and Medicine*, vol. 52, pp. 49–56, 2014, doi: [10.1016/j.compbiomed.2014.06.009](https://doi.org/10.1016/j.compbiomed.2014.06.009).
 4. M. J. Daly, J. H. Siewerdsen, Y. B. Cho, D. A. Jaffray, and J. C. Irish, "Geometric calibration of a mobile C-arm for intraoperative cone-beam CT," *Medical Physics*, vol. 35, no. 5, pp. 2124–2136, 2008, doi: [10.1118/1.2907563](https://doi.org/10.1118/1.2907563).

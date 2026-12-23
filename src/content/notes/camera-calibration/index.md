@@ -37,9 +37,9 @@ $$
 
 $P$에는 숫자가 열두 개 있다. 전체에 같은 수를 곱해도 같은 사진이 되므로 실제로 정해야 하는 것은 열한 개다. 위치를 아는 점 하나가 사진에 찍히면 가로와 세로로 식이 **두 개** 생긴다. 나누는 부분을 한쪽으로 넘기면 $P$에 대한 일차식이 되어서 한꺼번에 풀린다.
 
-그래서 점이 여섯 개면 된다. 이 방법을 DLT(direct linear transformation)라고 한다[2]. 구한 $P$를 다시 $K$와 $R$, $t$로 나누면 카메라의 속과 자세를 얻는다.
+그래서 점이 여섯 개면 된다. 이 방법을 DLT(direct linear transformation)라고 한다[1]. 구한 $P$를 다시 $K$와 $R$, $t$로 나누면 카메라의 속과 자세를 얻는다.
 
-조건이 하나 있다. **점들이 한 평면 위에만 있으면 안 된다.** 뒤의 코드에서 확인하듯이, 한 평면의 점은 스무 개를 찍어도 열한 개 가운데 여덟 개밖에 정하지 못한다. 그래서 서로 직각인 판 두세 장을 정밀하게 붙인 물건이 필요했다. 만들기 어렵고 비싸다[4].
+조건이 하나 있다. **점들이 한 평면 위에만 있으면 안 된다.** 뒤의 코드에서 확인하듯이, 한 평면의 점은 스무 개를 찍어도 열한 개 가운데 여덟 개밖에 정하지 못한다. 그래서 서로 직각인 판 두세 장을 정밀하게 붙인 물건이 필요했다. 만들기 어렵고 비싸다[3].
 
 ## 평면 한 장이면 왜 모자라나
 
@@ -55,7 +55,7 @@ $P$에는 숫자가 열두 개 있다. 전체에 같은 수를 곱해도 같은 
 
 ## 사진 한 장이 주는 것은 두 개
 
-Zhang의 방법은 이 생각을 식으로 옮긴 것이다[3]. 판 위의 점은 모두 $Z=0$이라고 놓을 수 있다. 그러면 $R$의 셋째 열은 곱해질 일이 없어 사라지고, 판에서 사진으로 가는 변환은 3×3 행렬 $H$가 된다.
+Zhang의 방법은 이 생각을 식으로 옮긴 것이다[2]. 판 위의 점은 모두 $Z=0$이라고 놓을 수 있다. 그러면 $R$의 셋째 열은 곱해질 일이 없어 사라지고, 판에서 사진으로 가는 변환은 3×3 행렬 $H$가 된다.
 
 $$
 H \sim K \begin{bmatrix} r_1 & r_2 & t \end{bmatrix}
@@ -89,11 +89,11 @@ $$
 - **0°에서는** 아예 풀리지 않는다.
 - **30°를 넘으면** 더 기울여도 거의 나아지지 않는다.
 
-Zhang의 모의실험에서도 45° 근처가 가장 좋았다[4]. 다만 많이 기울이면 칸이 납작하게 찍혀서 모서리를 정확히 찾기 어려워진다. 이 그림은 그것까지 따지지는 않았다.
+Zhang의 모의실험에서도 45° 근처가 가장 좋았다[3]. 다만 많이 기울이면 칸이 납작하게 찍혀서 모서리를 정확히 찾기 어려워진다. 이 그림은 그것까지 따지지는 않았다.
 
 ### 찍어도 소용없는 사진
 
-기울기가 **같은** 사진은 몇 장을 더 찍어도 새로운 정보를 주지 않는다[3].
+기울기가 **같은** 사진은 몇 장을 더 찍어도 새로운 정보를 주지 않는다[2].
 
 - 판을 들고 옆이나 앞뒤로 옮기기만 한 사진
 - 판을 책상 위에서 뱅글뱅글 돌린 사진
@@ -104,7 +104,7 @@ Zhang의 모의실험에서도 45° 근처가 가장 좋았다[4]. 다만 많이
 
 식을 풀어 얻은 답은 출발점이다. 조건식을 만족시켰을 뿐, 사진과 얼마나 맞는지를 직접 따진 것이 아니다. 렌즈 왜곡도 빠져 있다.
 
-그래서 구한 값으로 판의 모서리가 어디에 찍힐지 계산하고, 실제로 찍힌 자리와 견준다. 이 차이를 재투영 오차라고 한다. 모든 사진, 모든 모서리의 재투영 오차를 제곱해 더한 값이 가장 작아지도록 초점거리, 주점, 왜곡 계수, 판의 자세를 **함께** 조금씩 고친다[3].
+그래서 구한 값으로 판의 모서리가 어디에 찍힐지 계산하고, 실제로 찍힌 자리와 견준다. 이 차이를 재투영 오차라고 한다. 모든 사진, 모든 모서리의 재투영 오차를 제곱해 더한 값이 가장 작아지도록 초점거리, 주점, 왜곡 계수, 판의 자세를 **함께** 조금씩 고친다[2].
 
 왜곡은 가장자리에서 크므로 판이 화면의 가장자리까지 들어온 사진이 있어야 한다. 가운데에만 판을 놓고 찍으면 가장자리의 왜곡은 짐작으로 채워진다.
 
@@ -127,11 +127,11 @@ Zhang의 모의실험에서도 45° 근처가 가장 좋았다[4]. 다만 많이
 
 ## 수술 내비게이션에서는
 
-**초점이나 배율을 바꾸면 다시 해야 한다.** 렌즈가 움직이면 초점거리와 왜곡이 달라진다. 배율을 높이면 보정 자체도 어려워진다. 초점이 맞는 깊이가 얇아져서 판을 크게 기울이면 흐려지고, 흐려지지 않을 만큼만 기울이면 앞에서 본 것처럼 잘 풀리지 않는다[1].
+**초점이나 배율을 바꾸면 다시 해야 한다.** 렌즈가 움직이면 초점거리와 왜곡이 달라진다. 초점이 맞는 깊이도 배율에 따라 달라진다[4]. 이 깊이가 얇으면 보정 자체가 어려워진다. 판을 크게 기울이면 흐려지고, 흐려지지 않을 만큼만 기울이면 앞에서 본 것처럼 잘 풀리지 않는다.
 
 **쓰는 거리에서 찍는다.** 내시경은 가까운 곳을 본다. 멀리 세워 둔 큰 판으로 보정하면 초점이 맞지 않는다.
 
-**판은 평평해야 한다.** 판이 전체적으로 휘어 있으면 칸 하나하나가 조금씩 틀린 것보다 결과가 더 나빠진다[4]. 종이만 들고 찍지 말고 단단한 판에 붙인다.
+**판은 평평해야 한다.** 판이 전체적으로 휘어 있으면 칸 하나하나가 조금씩 틀린 것보다 결과가 더 나빠진다[3]. 종이만 들고 찍지 말고 단단한 판에 붙인다.
 
 ## 코드로 확인하기
 
@@ -248,7 +248,7 @@ for name, p in [("한 평면의 점 20개", flat),
 
 ## 참고문헌
 
-1. J. Hong, *Surgical Navigation: Image-guided Surgery with Virtual and Augmented Reality*, ver. 0.1, DGIST, 2021.
-2. Y. I. Abdel-Aziz and H. M. Karara, "Direct linear transformation from comparator coordinates into object space coordinates in close-range photogrammetry," *Photogrammetric Engineering & Remote Sensing*, vol. 81, no. 2, pp. 103–107, 2015 (1971년 학술대회 논문의 재수록), doi: [10.14358/PERS.81.2.103](https://doi.org/10.14358/PERS.81.2.103).
-3. Z. Zhang, "A flexible new technique for camera calibration," *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 22, no. 11, pp. 1330–1334, 2000, doi: [10.1109/34.888718](https://doi.org/10.1109/34.888718).
-4. Z. Zhang, ["A flexible new technique for camera calibration,"](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr98-71.pdf) Microsoft Research, Technical Report MSR-TR-98-71, 1998.
+1. Y. I. Abdel-Aziz and H. M. Karara, "Direct linear transformation from comparator coordinates into object space coordinates in close-range photogrammetry," *Photogrammetric Engineering & Remote Sensing*, vol. 81, no. 2, pp. 103–107, 2015 (1971년 학술대회 논문의 재수록), doi: [10.14358/PERS.81.2.103](https://doi.org/10.14358/PERS.81.2.103).
+2. Z. Zhang, "A flexible new technique for camera calibration," *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 22, no. 11, pp. 1330–1334, 2000, doi: [10.1109/34.888718](https://doi.org/10.1109/34.888718).
+3. Z. Zhang, ["A flexible new technique for camera calibration,"](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr98-71.pdf) Microsoft Research, Technical Report MSR-TR-98-71, 1998.
+4. L. Ma and B. Fei, "Comprehensive review of surgical microscopes: technology development and medical applications," *Journal of Biomedical Optics*, vol. 26, no. 1, art. 010901, 2021, doi: [10.1117/1.JBO.26.1.010901](https://doi.org/10.1117/1.JBO.26.1.010901).
