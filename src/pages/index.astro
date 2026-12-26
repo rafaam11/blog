@@ -8,7 +8,7 @@ const notes = await getNotes();
 const recent = notes.filter((n) => !isLife(n)).slice(0, 10);
 ---
 
-<Base section="/" sidebar="list">
+<Base section="/" sidebar>
   <main id="main" class="page">
     <h1>최근 글</h1>
     <ul class="entries">

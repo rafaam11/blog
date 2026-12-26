@@ -7,7 +7,7 @@ const notes = await getNotes();
 const all = buildSeries(notes);
 ---
 
-<Base title="시리즈" description="하나의 주제를 여러 편으로 나눠 쓰는 시리즈 목록." section="/series/" sidebar="list">
+<Base title="시리즈" description="하나의 주제를 여러 편으로 나눠 쓰는 시리즈 목록." section="/series/" sidebar>
   <main id="main" class="page">
     <h1>시리즈</h1>
     {all.map((s) => (

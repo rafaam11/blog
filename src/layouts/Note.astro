@@ -32,7 +32,7 @@ const prev = pos ? pos.prev : asPart(chain[at + 1]);
 const next = pos ? pos.next : asPart(chain[at - 1]);
 ---
 
-<Base title={data.title} description={data.description} section="/notes/" ogType="article" sidebar="note" category={data.category}>
+<Base title={data.title} description={data.description} section="/notes/" ogType="article" sidebar category={data.category}>
   <Fragment slot="head">
     <meta property="article:published_time" content={data.date.toISOString()} />
     {data.math && <link rel="stylesheet" href={katexCss} />}

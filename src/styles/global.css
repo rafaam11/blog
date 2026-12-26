@@ -22,12 +22,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .top { border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding-top: 14px; padding-bottom: 12px; }
 .top .name { font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; margin-right: auto; }
-.top nav { display: flex; gap: 22px; font-size: 15.5px; }
-.top nav a { color: var(--ink-2); text-decoration: none; padding: 4px 0; }
-.top nav a:hover { color: var(--ink); }
-.top nav a[aria-current="page"] { color: var(--ink); box-shadow: 0 2px 0 var(--accent); }
-.theme-toggle { font: inherit; font-size: 14px; color: var(--ink-2); background: transparent; border: 1px solid var(--line); border-radius: 3px; padding: 2px 10px; cursor: pointer; }
-.theme-toggle:hover { color: var(--ink); border-color: var(--ink-2); }
+.top .wrap > nav { display: flex; gap: 22px; font-size: 15.5px; }
+.top .wrap > nav a { color: var(--ink-2); text-decoration: none; padding: 4px 0; }
+.top .wrap > nav a:hover { color: var(--ink); }
+.top .wrap > nav a[aria-current="page"] { color: var(--ink); box-shadow: 0 2px 0 var(--accent); }
+.theme-toggle, .menu-toggle, .drawer-close { font: inherit; font-size: 14px; color: var(--ink-2); background: transparent; border: 1px solid var(--line); border-radius: 3px; padding: 2px 10px; cursor: pointer; }
+.theme-toggle:hover, .menu-toggle:hover, .drawer-close:hover { color: var(--ink); border-color: var(--ink-2); }
+.menu-toggle { display: none; }
 
 /* 제목 단계 */
 h1 { font-size: clamp(1.5rem, 1.25rem + 1vw, 1.9rem); line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
@@ -45,11 +46,10 @@ p { margin: 0 0 1.1em; }
 .page h2 a:hover { color: var(--accent); }
 .count { font-size: 0.9rem; font-weight: 400; letter-spacing: 0; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
-/* 2단: 본문이 문서에서 먼저 오고, 넓은 화면에서만 사이드바를 왼쪽에 놓는다 */
-.cols { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); gap: 0 40px; align-items: start; }
-.cols > main { grid-column: 2; grid-row: 1; min-width: 0; }
-.cols > .side { grid-column: 1; grid-row: 1; }
-.cats-m { display: none; }
+/* 2단: 본문이 문서에서 먼저 오고, 넓은 화면에서는 사이드바를 오른쪽에 놓는다 */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) var(--side); gap: 0 64px; align-items: start; }
+.cols > main { grid-column: 1; grid-row: 1; min-width: 0; }
+.cols > .side { grid-column: 2; grid-row: 1; }
 
 /* 사이드바 */
 .side { margin: 28px 0 48px; font-size: 0.9rem; line-height: 1.6; }
@@ -57,15 +57,23 @@ p { margin: 0 0 1.1em; }
 .side h2 { font-size: 0.95rem; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
 .side h2 a { color: var(--ink); text-decoration: none; }
 .side ul { list-style: none; margin: 0; padding: 0; }
-.side .profile { padding: 18px 16px; background: var(--panel); }
-.side .profile img { display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; }
+.side .profile { padding: 24px 16px; border: 1px solid var(--line); text-align: center; }
+.side .profile img { display: block; width: 128px; height: 128px; border-radius: 50%; object-fit: cover; margin: 0 auto 14px; }
 .side .who { margin: 0; font-size: 1.05rem; font-weight: 600; }
 .side .bio { margin: 2px 0 8px; color: var(--ink-2); }
 .out { display: flex; flex-wrap: wrap; gap: 2px 14px; list-style: none; margin: 0; padding: 0; }
+.side .out { justify-content: center; }
 .recent li { padding: 4px 0; }
 .recent a, .taglist a { color: var(--ink-2); text-decoration: none; }
 .recent a:hover, .taglist a:hover { color: var(--ink); text-decoration: underline; }
 .side .taglist { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+
+/* 서랍 메뉴: 좁은 화면에서 사이드바를 여는 dialog(src/components/SideDrawer.astro) */
+.drawer { position: fixed; inset: 0 0 0 auto; width: min(20rem, 85vw); max-width: none; height: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; border-left: 1px solid var(--line); background: var(--bg); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+.drawer::backdrop { background: var(--scrim); }
+.drawer-head { display: flex; justify-content: flex-end; padding: 14px 20px; }
+.drawer .side { margin: 0; padding: 0 20px 32px; border-top: 0; }
+html:has(.drawer[open]) { overflow: hidden; }
 
 /* 분류 메뉴 */
 .cats ul { list-style: none; margin: 0; padding: 0; }
@@ -77,13 +85,17 @@ p { margin: 0 0 1.1em; }
 
 /* 글 목록 */
 .entries { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.entry { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.entry { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: 32px; padding: 18px 0; align-items: start; }
+.entry:first-child { padding-top: 28px; }
+/* 문서에서는 썸네일이 먼저지만 화면에서는 오른쪽에 놓아 글의 왼쪽 선을 맞춘다 */
+.entry .thumb { grid-column: 2; grid-row: 1; }
+.entry .body { grid-column: 1; grid-row: 1; min-width: 0; }
 .entry.no-thumb { grid-template-columns: minmax(0, 1fr); }
 /* SVG 그림은 바탕이 흰색이라 두 테마 모두 흰 상자에 넣는다 */
 .thumb { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #fff; border: 1px solid var(--line); }
 .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .thumb img.svg { object-fit: contain; padding: 6px; }
-.page:not(.note) .entry h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.page:not(.note) .entry h2 { margin: 0 0 4px; font-size: 1.3rem; }
 .entry .desc { margin: 0 0 6px; font-size: 0.92rem; line-height: 1.6; color: var(--ink-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .entry .meta { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 0; font-size: 0.84rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .entry .meta a { text-decoration: none; }
@@ -193,23 +205,22 @@ p { margin: 0 0 1.1em; }
 .pager .lab { display: block; font-size: 0.82rem; color: var(--ink-2); }
 .pager .r { text-align: right; }
 
-@media (max-width: 860px) {
+@media (max-width: 1060px) {
   .cols { grid-template-columns: minmax(0, 1fr); }
   .cols > main, .cols > .side { grid-column: 1; grid-row: auto; }
-  .cats-m { display: block; margin-top: 16px; border: 1px solid var(--line); background: var(--panel); font-size: 0.92rem; }
-  .cats-m summary { padding: 9px 14px; cursor: pointer; }
-  .cats-m .cats { padding: 0 14px 10px; }
-  .cats-m ~ .side .side-cats { display: none; }
-  .cats-m + .page { padding-top: 20px; }
   .side { margin: 0 0 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+  /* 스크립트가 있으면 사이드바는 서랍 안에서만 보인다. 옮기기 전에 본문 아래에 깜박이지 않게 숨긴다. */
+  .js .cols > .side { display: none; }
+  .menu-toggle:not([hidden]) { display: inline-block; }
 }
 @media (max-width: 700px) {
   .wrap { padding: 0 20px; }
   .top .wrap { gap: 8px 16px; }
-  .top nav { order: 3; width: 100%; gap: 20px; }
+  .top .wrap > nav { order: 3; width: 100%; gap: 20px; }
   .page { padding-top: 22px; padding-bottom: 36px; }
   .rows > li, .rows.cat-list > li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .entry { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding: 14px 0; }
+  .entry { grid-template-columns: minmax(0, 1fr) 104px; gap: 16px; padding: 14px 0; }
+  .entry:first-child { padding-top: 20px; }
   .page:not(.note) .entry h2 { font-size: 1.02rem; }
   .entry .desc { font-size: 0.87rem; }
   .pager { grid-template-columns: 1fr; }
@@ -223,4 +234,4 @@ p { margin: 0 0 1.1em; }
   .fig3d-slider { grid-template-columns: 5.8rem minmax(0, 1fr) 3.6rem; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
-@media print { .fig3d.is-live > p { display: block; } .fig3d-live { display: none; } .top nav, .theme-toggle, .toc, .side, .cats-m, .pager { display: none; } .cols { display: block; } body { background: #fff; } }
+@media print { .fig3d.is-live > p { display: block; } .fig3d-live { display: none; } .top .wrap > nav, .theme-toggle, .menu-toggle, .drawer, .toc, .side, .pager { display: none !important; } .cols { display: block; } body { background: #fff; } }

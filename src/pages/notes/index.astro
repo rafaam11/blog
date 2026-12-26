@@ -6,7 +6,7 @@ import { getNotes } from '../../lib/notes';
 const notes = await getNotes();
 ---
 
-<Base title="전체 글" description="연구 노트, 논문 리뷰, 구현 기록과 생각을 적은 글의 전체 목록." section="/notes/" sidebar="list" category="all">
+<Base title="전체 글" description="연구 노트, 논문 리뷰, 구현 기록과 생각을 적은 글의 전체 목록." section="/notes/" sidebar category="all">
   <main id="main" class="page">
     <h1>전체 글 <span class="count">{notes.length}</span></h1>
     {notes.length > 0 ? (

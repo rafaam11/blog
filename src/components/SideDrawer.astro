@@ -1,0 +1,53 @@
+---
+// Narrow screens: a header button opens the sidebar in a drawer. The script moves the sidebar node itself into
+// the dialog and back, so there is never a second copy. Without JavaScript the sidebar stays below the content.
+---
+
+<button class="menu-toggle" type="button" hidden aria-haspopup="dialog" data-drawer-open>메뉴</button>
+<dialog class="drawer" aria-label="블로그 메뉴" data-drawer>
+  <div class="drawer-head">
+    <button class="drawer-close" type="button" data-drawer-close>닫기</button>
+  </div>
+</dialog>
+
+<script is:inline>
+  (function () {
+    var open = document.querySelector('[data-drawer-open]');
+    var drawer = document.querySelector('[data-drawer]');
+    if (!open || !drawer) return;
+    // Without <dialog> support, drop the class that hides the sidebar on narrow screens.
+    if (!drawer.showModal) {
+      document.documentElement.classList.remove('js');
+      return;
+    }
+    // Same width as the one-column breakpoint in global.css.
+    var mq = window.matchMedia('(max-width: 1060px)');
+    open.addEventListener('click', function () { drawer.showModal(); });
+    drawer.querySelector('[data-drawer-close]').addEventListener('click', function () { drawer.close(); });
+    // A click on the backdrop reaches the dialog itself, left of the panel.
+    drawer.addEventListener('click', function (e) {
+      if (e.target === drawer && e.clientX < drawer.getBoundingClientRect().left) drawer.close();
+    });
+    // Coming back through the back button must not restore an open drawer.
+    window.addEventListener('pageshow', function (e) { if (e.persisted && drawer.open) drawer.close(); });
+    open.hidden = false;
+
+    // The sidebar is further down the document than this script.
+    document.addEventListener('DOMContentLoaded', function () {
+      var side = document.querySelector('.cols > .side');
+      if (!side) return;
+      var home = document.createComment('side');
+      side.before(home);
+      function place() {
+        if (mq.matches) {
+          drawer.appendChild(side);
+        } else {
+          if (drawer.open) drawer.close();
+          home.after(side);
+        }
+      }
+      mq.addEventListener('change', place);
+      place();
+    });
+  })();
+</script>
