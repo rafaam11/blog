@@ -88,6 +88,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
             <a href={url(m.path)} aria-current={section === m.path ? 'page' : undefined}>{m.label}</a>
           ))}
         </nav>
+        {/* The search page has the same field in its body. */}
+        {section !== '/search/' && (
+          <>
+            <form class="top-search" role="search" action={url('/search/')} method="get">
+              <label class="sr-only" for="top-q">글 검색</label>
+              <input id="top-q" type="search" name="q" placeholder="글 검색" autocomplete="off" />
+            </form>
+            <a class="top-search-link" href={url('/search/')}>검색</a>
+          </>
+        )}
         {sidebar && <SideDrawer />}
         <ThemeToggle />
       </div>

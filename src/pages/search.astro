@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../site';
+---
+
+<Base title="검색" description="블로그 글 검색" section="/search/" sidebar noindex>
+  <main id="main" class="page">
+    <h1>검색</h1>
+    <form class="search-form" role="search" action={url('/search/')} method="get" data-index={url('/search.json')}>
+      <label for="q">검색어</label>
+      <input id="q" type="search" name="q" autocomplete="off" />
+      <button type="submit">찾기</button>
+    </form>
+    <p class="intro small">제목, 태그, 설명, 본문에서 찾는다. 띄어쓰기와 대소문자는 가리지 않고, 낱말을 여러 개 적으면 모두 들어 있는 글만 보인다.</p>
+    <noscript><p>검색은 스크립트가 있어야 동작한다. <a href={url('/notes/')}>전체 글</a>에서 찾을 수 있다.</p></noscript>
+    <p class="search-status" aria-live="polite" data-status></p>
+    <ol class="entries results" data-results></ol>
+  </main>
+</Base>
+
+<script>
+  import { search, type SearchDoc, type SearchResult } from '../lib/search';
+
+  const form = document.querySelector<HTMLFormElement>('.search-form')!;
+  const input = form.querySelector('input')!;
+  const status = document.querySelector<HTMLElement>('[data-status]')!;
+  const list = document.querySelector<HTMLElement>('[data-results]')!;
+
+  // Fetched once, on the first search. A failure is not kept, so the next search tries again.
+  let index: Promise<SearchDoc[]> | undefined;
+  function load() {
+    index ??= fetch(form.dataset.index!)
+      .then((res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.json() as Promise<SearchDoc[]>;
+      })
+      .catch((error) => {
+        index = undefined;
+        throw error;
+      });
+    return index;
+  }
+
+  function el(tag: string, className?: string, ...children: (Node | string)[]) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    node.append(...children);
+    return node;
+  }
+
+  function row({ doc, excerpt }: SearchResult) {
+    const link = el('a', undefined, doc.title) as HTMLAnchorElement;
+    link.href = doc.url;
+
+    const text = el('p', 'excerpt');
+    let at = 0;
+    for (const [start, end] of excerpt.marks) {
+      text.append(excerpt.text.slice(at, start), el('mark', undefined, excerpt.text.slice(start, end)));
+      at = end;
+    }
+    text.append(excerpt.text.slice(at));
+
+    const date = el('time', undefined, doc.date.replaceAll('-', '.')) as HTMLTimeElement;
+    date.dateTime = doc.date;
+    const meta = el('p', 'meta', el('span', undefined, doc.category), date);
+    return el('li', 'entry no-thumb', el('div', 'body', el('h2', undefined, link), text, meta));
+  }
+
+  // Only the latest search may write to the page.
+  let latest = 0;
+  async function show(query: string) {
+    const turn = ++latest;
+    list.replaceChildren();
+    if (!query.trim()) {
+      status.textContent = '검색어를 적으면 글을 찾는다.';
+      return;
+    }
+    status.textContent = '찾는 중이다.';
+    let docs: SearchDoc[];
+    try {
+      docs = await load();
+    } catch {
+      if (turn === latest) status.textContent = '검색 색인을 불러오지 못했다. 잠시 뒤에 다시 찾으면 된다.';
+      return;
+    }
+    if (turn !== latest) return;
+    const results = search(docs, query);
+    status.textContent = results.length
+      ? `'${query.trim()}' 검색 결과 ${results.length}편이다.`
+      : `'${query.trim()}'에 맞는 글이 없다.`;
+    list.replaceChildren(...results.map(row));
+  }
+
+  const queryInAddress = () => new URLSearchParams(location.search).get('q') ?? '';
+
+  function showAddress() {
+    input.value = queryInAddress();
+    show(input.value);
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const query = input.value.trim();
+    if (query !== queryInAddress()) {
+      history.pushState(null, '', query ? `?${new URLSearchParams({ q: query })}` : location.pathname);
+    }
+    show(query);
+  });
+  window.addEventListener('popstate', showAddress);
+  showAddress();
+</script>

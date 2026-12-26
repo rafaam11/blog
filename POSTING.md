@@ -45,7 +45,7 @@ draft: true
 | `seriesOrder` | 아니오 | 시리즈 안의 순서. 1부터 시작한다 |
 | `math` | 아니오 | `true`이면 수식 스타일(KaTeX)을 불러온다. 수식이 있는 글에만 켠다 |
 | `description` | 아니오 | 글 목록, 검색 결과, 공유 미리보기에 쓰는 한두 문장. 없으면 목록에서는 빠지고, 검색과 공유에는 사이트 설명을 쓴다 |
-| `draft` | 아니오 | `true`이면 비공개다. 목록, 시리즈, 태그, RSS, 주소 모두 배포본에서 빠지고 `npm run dev`에서만 보인다. 새 글은 `true`로 시작한다 |
+| `draft` | 아니오 | `true`이면 비공개다. 목록, 시리즈, 태그, RSS, 검색 색인, 주소 모두 배포본에서 빠지고 `npm run dev`에서만 보인다. 새 글은 `true`로 시작한다 |
 
 `type`에 쓸 수 있는 값: `Research Note`, `Paper Review`, `Technical Deep Dive`, `Implementation Note`, `Development Log`, `Research Journey`, `Project Case Study`, `Essay`. 뜻은 `docs/CONTENT-GUIDE.md`에 있다.
 
@@ -164,6 +164,7 @@ npm run dev
 
 ```bash
 npm run check
+npm test
 npm run build
 npm run check:links
 ```

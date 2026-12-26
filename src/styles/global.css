@@ -13,7 +13,7 @@ body {
 
 a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 .skip { position: absolute; left: -999px; top: 0; padding: 8px 14px; background: var(--surface); z-index: 5; }
 .skip:focus { left: 8px; top: 8px; }
 .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 32px; }
@@ -29,6 +29,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .theme-toggle, .menu-toggle, .drawer-close { font: inherit; font-size: 14px; color: var(--ink-2); background: transparent; border: 1px solid var(--line); border-radius: 3px; padding: 2px 10px; cursor: pointer; }
 .theme-toggle:hover, .menu-toggle:hover, .drawer-close:hover { color: var(--ink); border-color: var(--ink-2); }
 .menu-toggle { display: none; }
+/* 머리의 검색: 넓은 화면은 입력 칸, 1060px 이하는 검색 화면으로 가는 링크 */
+.top-search input { width: 11rem; font: inherit; font-size: 14px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 3px; padding: 2px 10px; }
+.top-search input::placeholder { color: var(--ink-2); }
+.top-search-link { display: none; font-size: 15.5px; color: var(--ink-2); text-decoration: none; }
+.top-search-link:hover { color: var(--ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* 제목 단계 */
 h1 { font-size: clamp(1.5rem, 1.25rem + 1vw, 1.9rem); line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
@@ -106,6 +112,16 @@ html:has(.drawer[open]) { overflow: hidden; }
 .pages a { min-width: 2.2em; padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; color: var(--ink-2); text-align: center; text-decoration: none; }
 .pages a:hover { color: var(--ink); border-color: var(--ink-2); }
 .pages a[aria-current="page"] { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+
+/* 검색 화면 */
+.search-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: var(--measure); margin-bottom: 8px; }
+.search-form label { font-weight: 600; margin-right: 4px; }
+.search-form input { flex: 1 1 8rem; min-width: 0; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 4px 10px; }
+.search-form button { font: inherit; color: var(--ink-2); background: transparent; border: 1px solid var(--line); border-radius: 3px; padding: 4px 14px; cursor: pointer; }
+.search-form button:hover { color: var(--ink); border-color: var(--ink-2); }
+.results:empty { display: none; }
+.entry .excerpt { margin: 0 0 6px; font-size: 0.92rem; line-height: 1.6; color: var(--ink-2); }
+.excerpt mark { background: var(--accent-soft); color: var(--ink); }
 
 .about > p { max-width: var(--measure); }
 .about .out { margin-bottom: 0; }
@@ -227,6 +243,8 @@ html:has(.drawer[open]) { overflow: hidden; }
   /* 스크립트가 있으면 사이드바는 서랍 안에서만 보인다. 옮기기 전에 본문 아래에 깜박이지 않게 숨긴다. */
   .js .cols > .side { display: none; }
   .menu-toggle:not([hidden]) { display: inline-block; }
+  .top-search { display: none; }
+  .top-search-link { display: inline; }
 }
 @media (max-width: 700px) {
   .wrap { padding: 0 20px; }
@@ -249,4 +267,4 @@ html:has(.drawer[open]) { overflow: hidden; }
   .fig3d-slider { grid-template-columns: 5.8rem minmax(0, 1fr) 3.6rem; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
-@media print { .fig3d.is-live > p { display: block; } .fig3d-live { display: none; } .top .wrap > nav, .theme-toggle, .menu-toggle, .drawer, .toc, .side, .pager, .pages, .related { display: none !important; } .cols { display: block; } body { background: #fff; } }
+@media print { .fig3d.is-live > p { display: block; } .fig3d-live { display: none; } .top .wrap > nav, .top-search, .top-search-link, .search-form, .theme-toggle, .menu-toggle, .drawer, .toc, .side, .pager, .pages, .related { display: none !important; } .cols { display: block; } body { background: #fff; } }

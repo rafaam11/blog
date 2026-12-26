@@ -23,6 +23,7 @@
 npm install         # 의존성 설치
 npm run dev         # 로컬 미리보기 (http://localhost:4321/blog/)
 npm run check       # 타입과 front matter 검사
+npm test            # 검색 함수 테스트
 npm run build       # dist/에 빌드
 npm run check:links # 빌드 결과의 내부 링크 검사
 ```
