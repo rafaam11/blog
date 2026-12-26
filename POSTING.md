@@ -59,18 +59,39 @@ draft: true
 
 ## 테마 (`category`)
 
-| 한국어 이름 (front matter 값) | 주소 | 큰 분류 |
-|---|---|---|
-| `3D 비전` | `/category/3d-vision/` | 연구 (`/category/research/`) |
-| `로보틱스` | `/category/robotics/` | 연구 |
-| `AI 비서` | `/category/ai-assistant/` | 기록 (`/category/log/`) |
-| `대학원` | `/category/grad-school/` | 기록 |
-| `영어` | `/category/english/` | 기록 |
-| `책` | `/category/books/` | 일상 (`/category/life/`) |
-| `여행` | `/category/travel/` | 일상 |
-| `리뷰` | `/category/reviews/` | 일상 |
+| 한국어 이름 (front matter 값) | 주제별 목록 주소 |
+|---|---|
+| `3D 비전` | `/category/3d-vision/` |
+| `로보틱스` | `/category/robotics/` |
+| `AI 비서` | `/category/ai-assistant/` |
+| `대학원` | `/category/grad-school/` |
+| `영어` | `/category/english/` |
+| `책` | `/category/books/` |
+| `여행` | `/category/travel/` |
+| `리뷰` | `/category/reviews/` |
 
-- 큰 분류는 적지 않는다. 테마를 따라 자동으로 정해진다.
+## 분류
+
+글은 종류 > 테마 두 단계로 나뉜다. 종류는 적지 않는다. `category`가 일상 테마(책, 여행, 리뷰)면 `일상`이고, 아니면 `type`을 따라 정해진다.
+
+| 종류 | 주소 | `type` |
+|---|---|---|
+| 논문 리뷰 | `/category/paper-review/` | `Paper Review` |
+| 개념 정리 | `/category/concepts/` | `Technical Deep Dive` |
+| 연구 노트 | `/category/research-notes/` | `Research Note` |
+| 개발 기록 | `/category/dev-notes/` | `Implementation Note`, `Development Log`, `Project Case Study` |
+| 에세이 | `/category/essays/` | `Essay`, `Research Journey` |
+| 일상 | `/category/life/` | 일상 테마의 모든 글 |
+
+| 목록 | 주소 |
+|---|---|
+| 종류 안의 테마 | `/category/<종류>/<테마>/` (글이 있을 때만 생긴다) |
+| 일상 안의 테마 | `/category/<테마>/` |
+| 종류를 가리지 않는 테마 | `/category/<테마>/` |
+| 2쪽 이후 | `/notes/2/`, `/category/concepts/2/`처럼 목록 주소 뒤에 번호. 한 쪽은 10편이다 |
+
+예전의 `/category/research/`와 `/category/log/`는 `/category/`로 넘긴다.
+
 - 일상 글은 홈과 사이드바의 최근 글, RSS에 나오지 않는다. `/notes/`와 분류 페이지에는 나온다.
 - 한국어 이름이 정본이다. bolt Press가 내보내는 md의 `category`도 이 이름을 쓴다.
 - 띄어쓰기와 대소문자가 달라도(`AI비서`, `3d 비전`), 영어 slug를 적어도(`grad-school`), 한 칸짜리 목록(`[영어]`)이어도 빌드가 한국어 이름으로 바꿔 받는다.

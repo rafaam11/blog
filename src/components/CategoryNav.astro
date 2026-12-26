@@ -1,40 +1,36 @@
 ---
-// Category menu: groups with their themes below, as a vertical list, used in the sidebar. Each link is a
-// static page, so it works without scripts. Groups and themes appear once they have a note, or while their
-// own page is open.
-import { categoriesIn, GROUPS, type CategoryName, type GroupName } from '../data/categories';
-import type { Note } from '../lib/notes';
+// Category menu: kinds with their themes below, as a vertical list, used in the sidebar. Each link is a static
+// page, so it works without scripts. Kinds and themes appear once they have a note, or while their own page is
+// open.
+import { buildKinds, type Note } from '../lib/notes';
 import { url } from '../site';
 
 interface Props {
   notes: Note[];
-  /** Current theme or group, or "all" on the full list. Leave out where no link is the current page. */
-  current?: CategoryName | GroupName | 'all';
+  /** Site-relative address of the current list, e.g. "/category/concepts/3d-vision/" or "/notes/". */
+  current?: string;
 }
 
 const { notes, current } = Astro.props;
-const count = (name: CategoryName) => notes.filter((n) => n.data.category === name).length;
-const rows = GROUPS.map((group) => ({
-  group,
-  themes: categoriesIn(group.name)
-    .map((c) => ({ ...c, count: count(c.name) }))
-    .filter((c) => c.count > 0 || c.name === current),
-})).filter(({ group, themes }) => themes.length > 0 || group.name === current);
+const rows = buildKinds(notes)
+  .map((row) => ({ ...row, themes: row.themes.filter((t) => t.notes.length > 0 || t.path === current) }))
+  .filter((row) => row.themes.length > 0 || row.path === current);
+const mark = (path: string) => (path === current ? 'page' : undefined);
 ---
 
 <nav class="cats" aria-label="분류">
   <ul>
     <li>
-      <a href={url('/notes/')} aria-current={current === 'all' ? 'page' : undefined}>전체 글 <span class="c">({notes.length})</span></a>
+      <a href={url('/notes/')} aria-current={mark('/notes/')}>전체 글 <span class="c">({notes.length})</span></a>
     </li>
-    {rows.map(({ group, themes }) => (
+    {rows.map((row) => (
       <li>
-        <a href={url(`/category/${group.slug}/`)} aria-current={current === group.name ? 'page' : undefined}>{group.name}</a>
-        {themes.length > 0 && (
+        <a href={url(row.path)} aria-current={mark(row.path)}>{row.kind.name} <span class="c">({row.notes.length})</span></a>
+        {row.themes.length > 0 && (
           <ul>
-            {themes.map((c) => (
+            {row.themes.map((t) => (
               <li>
-                <a href={url(`/category/${c.slug}/`)} aria-current={current === c.name ? 'page' : undefined}>{c.name} <span class="c">({c.count})</span></a>
+                <a href={url(t.path)} aria-current={mark(t.path)}>{t.theme.name} <span class="c">({t.notes.length})</span></a>
               </li>
             ))}
           </ul>

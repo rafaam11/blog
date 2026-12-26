@@ -1,0 +1,24 @@
+---
+import { pagePath } from '../lib/paginate';
+import { url } from '../site';
+
+interface Props {
+  /** Site-relative address of the first page, e.g. "/notes/". */
+  base: string;
+  page: number;
+  pages: number;
+}
+
+const { base, page, pages } = Astro.props;
+const numbers = Array.from({ length: pages }, (_, i) => i + 1);
+---
+
+{pages > 1 && (
+  <nav class="pages" aria-label="페이지">
+    {page > 1 && <a href={url(pagePath(base, page - 1))}>이전</a>}
+    {numbers.map((n) => (
+      <a href={url(pagePath(base, n))} aria-current={n === page ? 'page' : undefined}>{n}</a>
+    ))}
+    {page < pages && <a href={url(pagePath(base, page + 1))}>다음</a>}
+  </nav>
+)}

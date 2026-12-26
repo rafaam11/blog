@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { categorySlug } from '../data/categories';
+import { categoryPath, kindOf } from '../data/categories';
 import { coverOf, displayDate, isoDate, seriesPosition, type Note } from '../lib/notes';
 import { url } from '../site';
 
@@ -12,6 +12,7 @@ interface Props {
 const { note, all } = Astro.props;
 const { data } = note;
 const href = url(`/posts/${note.id}/`);
+const kind = kindOf(data);
 const pos = seriesPosition(note, all);
 // The title links to the same page, so the thumbnail link stays out of the tab order and the reading order.
 const cover = await coverOf(note);
@@ -31,7 +32,7 @@ const cover = await coverOf(note);
     <h2><a href={href}>{data.title}</a></h2>
     {data.description && <p class="desc">{data.description}</p>}
     <p class="meta">
-      <a href={url(`/category/${categorySlug(data.category)}/`)}>{data.category}</a>
+      <span><a href={url(categoryPath(kind))}>{kind.name}</a> / <a href={url(categoryPath(kind, data.category))}>{data.category}</a></span>
       <time datetime={isoDate(data.date)}>{displayDate(data.date)}</time>
       {pos && <span>시리즈 {pos.index + 1}/{pos.total}편</span>}
     </p>

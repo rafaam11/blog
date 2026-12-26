@@ -102,6 +102,11 @@ html:has(.drawer[open]) { overflow: hidden; }
 .entry .meta a:hover { text-decoration: underline; }
 .more { margin: 16px 0 0; font-size: 0.92rem; }
 
+.pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 28px; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.pages a { min-width: 2.2em; padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; color: var(--ink-2); text-align: center; text-decoration: none; }
+.pages a:hover { color: var(--ink); border-color: var(--ink-2); }
+.pages a[aria-current="page"] { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+
 .about > p { max-width: var(--measure); }
 .about .out { margin-bottom: 0; }
 .frames { width: 100%; max-width: 34rem; height: auto; display: block; }
@@ -205,6 +210,16 @@ html:has(.drawer[open]) { overflow: hidden; }
 .pager .lab { display: block; font-size: 0.82rem; color: var(--ink-2); }
 .pager .r { text-align: right; }
 
+/* 관련 글 */
+.related { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 0.95rem; }
+.related h2 { font-size: 1rem; margin: 0 0 8px; }
+.related h2 a { color: var(--accent); }
+.related ul { list-style: none; margin: 0; padding: 0; }
+.related li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 4px 0; }
+.related li a { min-width: 0; color: var(--ink); text-decoration: none; }
+.related li a:hover { text-decoration: underline; }
+.related time { flex: none; font-size: 0.84rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
 @media (max-width: 1060px) {
   .cols { grid-template-columns: minmax(0, 1fr); }
   .cols > main, .cols > .side { grid-column: 1; grid-row: auto; }
@@ -234,4 +249,4 @@ html:has(.drawer[open]) { overflow: hidden; }
   .fig3d-slider { grid-template-columns: 5.8rem minmax(0, 1fr) 3.6rem; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
-@media print { .fig3d.is-live > p { display: block; } .fig3d-live { display: none; } .top .wrap > nav, .theme-toggle, .menu-toggle, .drawer, .toc, .side, .pager { display: none !important; } .cols { display: block; } body { background: #fff; } }
+@media print { .fig3d.is-live > p { display: block; } .fig3d-live { display: none; } .top .wrap > nav, .theme-toggle, .menu-toggle, .drawer, .toc, .side, .pager, .pages, .related { display: none !important; } .cols { display: block; } body { background: #fff; } }

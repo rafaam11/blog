@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { groupOf } from '../data/categories';
+import { categoryPath, isLifeTheme, KINDS, kindOf, themesOf } from '../data/categories';
 import { SERIES } from '../data/series';
 import { SITE } from '../site';
 
@@ -17,7 +17,20 @@ export async function getNotes(): Promise<Note[]> {
  * other notes leave them out.
  */
 export function isLife(note: Note): boolean {
-  return groupOf(note.data.category).name === '일상';
+  return isLifeTheme(note.data.category);
+}
+
+/** Every kind with its notes, and the themes under it with theirs. */
+export function buildKinds(notes: Note[]) {
+  return KINDS.map((kind) => {
+    const inKind = notes.filter((n) => kindOf(n.data) === kind);
+    const themes = themesOf(kind).map((theme) => ({
+      theme,
+      path: categoryPath(kind, theme.name),
+      notes: inKind.filter((n) => n.data.category === theme.name),
+    }));
+    return { kind, path: categoryPath(kind), notes: inKind, themes };
+  });
 }
 
 /** Same rule the previous site used for tag URLs: lower case, non-letters to hyphens, Korean kept. */

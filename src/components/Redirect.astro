@@ -1,12 +1,15 @@
 ---
-// Static redirect page for addresses the previous site served. GitHub Pages cannot send HTTP redirects.
+// Static redirect page for addresses that were served before. GitHub Pages cannot send HTTP redirects.
 import { SITE, url } from '../site';
 
 interface Props {
   /** Site-relative target, e.g. "/notes/". */
   to: string;
+  /** What the target is called in the fallback sentence. */
+  label?: string;
 }
 
+const { label = '노트 목록' } = Astro.props;
 const target = url(Astro.props.to);
 const absolute = new URL(target, Astro.site).href;
 ---
@@ -22,6 +25,6 @@ const absolute = new URL(target, Astro.site).href;
     <meta http-equiv="refresh" content={`0; url=${target}`} />
   </head>
   <body>
-    <p>이 페이지는 <a href={target}>노트 목록</a>으로 옮겼다.</p>
+    <p>이 페이지는 <a href={target}>{label}</a>으로 옮겼다.</p>
   </body>
 </html>

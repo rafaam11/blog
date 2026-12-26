@@ -1,19 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { CATEGORY_NAMES, normalizeCategory } from './data/categories';
-
-// Note types follow docs/CONTENT-GUIDE.md ("글 유형").
-export const NOTE_TYPES = [
-  'Research Note',
-  'Paper Review',
-  'Technical Deep Dive',
-  'Implementation Note',
-  'Development Log',
-  'Research Journey',
-  'Project Case Study',
-  'Essay',
-] as const;
+import { CATEGORY_NAMES, NOTE_TYPES, normalizeCategory } from './data/categories';
 
 const notes = defineCollection({
   // One folder per note: src/content/notes/<slug>/index.md. The folder name is the URL slug.

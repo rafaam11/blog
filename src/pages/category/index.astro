@@ -1,31 +1,47 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { categoriesIn, GROUPS } from '../../data/categories';
-import { getNotes } from '../../lib/notes';
+import { CATEGORIES, themePath } from '../../data/categories';
+import { buildKinds, getNotes } from '../../lib/notes';
 import { url } from '../../site';
 
 const notes = await getNotes();
+const kinds = buildKinds(notes);
 const count = (name: string) => notes.filter((n) => n.data.category === name).length;
 ---
 
-<Base title="분류" description="연구, 기록, 일상으로 나눈 글 분류." section="/notes/" sidebar>
+<Base title="분류" description="글의 종류와 주제로 나눈 분류." section="/notes/" sidebar>
   <main id="main" class="page">
     <h1>분류</h1>
-    <p class="intro">글은 모두 아래 테마 가운데 하나에 속한다.</p>
-    {GROUPS.map((g) => (
-      <section aria-labelledby={`g-${g.slug}`}>
-        <h2 id={`g-${g.slug}`}><a href={url(`/category/${g.slug}/`)}>{g.name}</a></h2>
-        <p class="muted">{g.intro}</p>
-        <ul class="rows cat-list">
-          {categoriesIn(g.name).map((c) => (
-            <li>
-              <span class="k"><a href={url(`/category/${c.slug}/`)}>{c.name}</a></span>
-              <span class="v">{c.intro}</span>
-              <span class="n">{count(c.name)}편</span>
-            </li>
-          ))}
-        </ul>
+    <p class="intro">글은 종류로 먼저 나누고, 그 안에서 주제로 나눈다.</p>
+    {kinds.map(({ kind, path, notes: inKind, themes }) => (
+      <section aria-labelledby={`k-${kind.slug}`}>
+        <h2 id={`k-${kind.slug}`}><a href={url(path)}>{kind.name}</a> <span class="count">{inKind.length}</span></h2>
+        <p class="muted">{kind.intro}</p>
+        {inKind.length > 0 && (
+          <ul class="rows cat-list">
+            {themes.filter((t) => t.notes.length > 0).map((t) => (
+              <li>
+                <span class="k"><a href={url(t.path)}>{t.theme.name}</a></span>
+                <span class="v">{t.theme.intro}</span>
+                <span class="n">{t.notes.length}편</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     ))}
+    <section aria-labelledby="themes">
+      <h2 id="themes">주제별로 보기</h2>
+      <p class="muted">종류를 가리지 않고 주제 하나의 글을 모은다.</p>
+      <ul class="rows cat-list">
+        {CATEGORIES.map((c) => (
+          <li>
+            <span class="k"><a href={url(themePath(c.name))}>{c.name}</a></span>
+            <span class="v">{c.intro}</span>
+            <span class="n">{count(c.name)}편</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   </main>
 </Base>

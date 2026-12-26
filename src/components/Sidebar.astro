@@ -1,13 +1,12 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
-import type { CategoryName, GroupName } from '../data/categories';
 import { getNotes, isLife, tagSlug } from '../lib/notes';
 import { SITE, url } from '../site';
 import CategoryNav from './CategoryNav.astro';
 
 interface Props {
-  current?: CategoryName | GroupName | 'all';
+  current?: string;
   /** Off on the home page, whose main column is already the recent notes. */
   showRecent?: boolean;
 }
