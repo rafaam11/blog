@@ -1,0 +1,43 @@
+---
+// Other notes to read after this one: the same kind and theme first, then the rest of the theme. 일상 themes
+// belong only to 일상, so 일상 notes and the rest never mix.
+import { categoryPath, kindOf, themePath } from '../data/categories';
+import { displayDate, isoDate, type Note } from '../lib/notes';
+import { url } from '../site';
+
+interface Props {
+  note: Note;
+  all: Note[];
+  /** Ids already linked right above (previous and next). */
+  exclude: string[];
+}
+
+const { note, all, exclude } = Astro.props;
+const { category } = note.data;
+const kind = kindOf(note.data);
+
+const others = all.filter((n) => n.data.category === category && n.id !== note.id && !exclude.includes(n.id));
+const sameKind = others.filter((n) => kindOf(n.data) === kind);
+const rest = others.filter((n) => kindOf(n.data) !== kind);
+const related = [...sameKind, ...rest].slice(0, 4);
+
+// Once notes of another kind are in the list, the heading names the theme alone.
+const mixed = related.length > sameKind.length;
+const heading = mixed
+  ? { label: category, path: themePath(category) }
+  : { label: `${kind.name} / ${category}`, path: categoryPath(kind, category) };
+---
+
+{related.length > 0 && (
+  <section class="related" aria-labelledby="related">
+    <h2 id="related">'<a href={url(heading.path)}>{heading.label}</a>'의 다른 글</h2>
+    <ul>
+      {related.map((n) => (
+        <li>
+          <a href={url(`/posts/${n.id}/`)}>{n.data.title}</a>
+          <time datetime={isoDate(n.data.date)}>{displayDate(n.data.date)}</time>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

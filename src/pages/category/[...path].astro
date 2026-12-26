@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import NoteRow from '../../components/NoteRow.astro';
+import Pagination from '../../components/Pagination.astro';
+import { CATEGORIES, categoryPath, isLifeTheme, KINDS, themePath } from '../../data/categories';
+import { buildKinds, getNotes, type Note } from '../../lib/notes';
+import { pagePath, pageTitle, paginate, type Page } from '../../lib/paginate';
+import { url } from '../../site';
+
+// Kinds, themes within a kind, and themes across kinds, each split into pages. Every kind and theme gets a page
+// even before its first note, so the addresses stay stable. A kind and theme pair gets one only with notes.
+export async function getStaticPaths() {
+  const all = await getNotes();
+  const life = KINDS.find((k) => k.slug === 'life')!;
+  const lifeCrumb = { name: life.name, path: categoryPath(life) };
+  const kinds = buildKinds(all);
+
+  const lists = [
+    ...kinds.map(({ kind, path, notes }) => ({ path, title: kind.name, heading: kind.name, intro: kind.intro, parent: undefined, notes })),
+    // 일상 themes are left to the theme lists below: the two addresses are the same.
+    ...kinds
+      .filter(({ kind }) => kind.slug !== 'life')
+      .flatMap(({ kind, path: kindPath, themes }) =>
+        themes
+          .filter((t) => t.notes.length > 0)
+          .map(({ theme, path, notes }) => ({
+            path,
+            title: `${kind.name} / ${theme.name}`,
+            heading: theme.name,
+            intro: theme.intro,
+            parent: { name: kind.name, path: kindPath },
+            notes,
+          })),
+      ),
+    ...CATEGORIES.map((theme) => ({
+      path: themePath(theme.name),
+      title: theme.name,
+      heading: theme.name,
+      intro: theme.intro,
+      parent: isLifeTheme(theme.name) ? lifeCrumb : undefined,
+      notes: all.filter((n) => n.data.category === theme.name),
+    })),
+  ];
+
+  return lists.flatMap(({ notes, ...list }) =>
+    paginate(notes).map((page) => ({
+      params: { path: pagePath(list.path, page.page).replace(/^\/category\/|\/$/g, '') },
+      props: { ...list, page, total: notes.length, all },
+    })),
+  );
+}
+
+interface Props {
+  /** Site-relative address of the first page. */
+  path: string;
+  title: string;
+  heading: string;
+  intro: string;
+  parent?: { name: string; path: string };
+  page: Page<Note>;
+  /** Notes in the whole list. */
+  total: number;
+  all: Note[];
+}
+
+const { path, title, heading, intro, parent, page, total, all } = Astro.props;
+---
+
+<Base
+  title={pageTitle(title, page.page)}
+  description={`${title} 글 목록. ${intro}`}
+  section="/notes/"
+  noindex={total === 0}
+  sidebar
+  category={path}
+>
+  <main id="main" class="page">
+    <p class="small muted path">
+      <a href={url('/category/')}>분류</a>{parent && <Fragment> / <a href={url(parent.path)}>{parent.name}</a></Fragment>}
+    </p>
+    <h1>{heading} <span class="count">{total}</span></h1>
+    <p class="intro">{intro}</p>
+    {total > 0 ? (
+      <ul class="entries">
+        {page.items.map((note) => <NoteRow note={note} all={all} />)}
+      </ul>
+    ) : (
+      <p class="muted">아직 발행한 글이 없다.</p>
+    )}
+    <Pagination base={path} page={page.page} pages={page.pages} />
+  </main>
+</Base>

@@ -9,7 +9,6 @@ import '../styles/global.css';
 import SideDrawer from '../components/SideDrawer.astro';
 import Sidebar from '../components/Sidebar.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
-import type { CategoryName, GroupName } from '../data/categories';
 import { MENU, SITE, url } from '../site';
 
 interface Props {
@@ -21,8 +20,8 @@ interface Props {
   noindex?: boolean;
   /** Two columns with the sidebar. On narrow screens the sidebar opens from the "메뉴" button. */
   sidebar?: boolean;
-  /** Category menu entry to mark as current. */
-  category?: CategoryName | GroupName | 'all';
+  /** Site-relative address of the category menu entry to mark as current. */
+  category?: string;
 }
 
 const {

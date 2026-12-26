@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import NoteRow from '../../components/NoteRow.astro';
+import Pagination from '../../components/Pagination.astro';
+import { getNotes, type Note } from '../../lib/notes';
+import { pageTitle, paginate, type Page } from '../../lib/paginate';
+
+export async function getStaticPaths() {
+  const all = await getNotes();
+  return paginate(all).map((list) => ({
+    params: { page: list.page === 1 ? undefined : String(list.page) },
+    props: { list, all },
+  }));
+}
+
+interface Props {
+  list: Page<Note>;
+  all: Note[];
+}
+
+const { list, all } = Astro.props;
+---
+
+<Base title={pageTitle('전체 글', list.page)} description="연구 노트, 논문 리뷰, 구현 기록과 생각을 적은 글의 전체 목록." section="/notes/" sidebar category="/notes/">
+  <main id="main" class="page">
+    <h1>전체 글 <span class="count">{all.length}</span></h1>
+    {all.length > 0 ? (
+      <ul class="entries">
+        {list.items.map((note) => <NoteRow note={note} all={all} />)}
+      </ul>
+    ) : (
+      <p class="muted">아직 발행한 글이 없다.</p>
+    )}
+    <Pagination base="/notes/" page={list.page} pages={list.pages} />
+  </main>
+</Base>
