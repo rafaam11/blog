@@ -30,7 +30,7 @@ interface Props {
 const { name, tagged, all } = Astro.props;
 ---
 
-<Base title={`태그: ${name}`} description={`${name} 태그가 붙은 글 목록.`} section="/notes/" sidebar="list">
+<Base title={`태그: ${name}`} description={`${name} 태그가 붙은 글 목록.`} section="/notes/" sidebar>
   <main id="main" class="page">
     <p class="small muted path"><a href={url('/tags/')}>태그</a></p>
     <h1>{name} <span class="count">{tagged.length}</span></h1>

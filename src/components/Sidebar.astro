@@ -27,7 +27,7 @@ const photo = Object.values(photos)[0]?.default;
 
 <aside class="side" aria-label="블로그 정보">
   <section class="profile">
-    {photo && <Image src={photo} width={192} height={192} alt={`${SITE.profileName} 사진`} />}
+    {photo && <Image src={photo} width={256} height={256} alt={`${SITE.profileName} 사진`} />}
     <p class="who">{SITE.profileName}</p>
     <p class="bio">{SITE.bio}</p>
     <ul class="out">
@@ -35,7 +35,7 @@ const photo = Object.values(photos)[0]?.default;
     </ul>
   </section>
 
-  <section class="side-cats">
+  <section>
     <h2>카테고리</h2>
     <CategoryNav notes={notes} current={current} />
   </section>

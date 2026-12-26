@@ -17,10 +17,11 @@
   --fig-body: #cbbfae;
   --fig-case: #4a5157;
   --fig-light: #e6e3dd;
+  --scrim: rgb(0 0 0 / 0.5);
 
   --measure: 46rem;
-  --wide: 67rem;
-  --side: 15rem;
+  --wide: 72rem;
+  --side: 18rem;
   --font-sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", Consolas, monospace;
 

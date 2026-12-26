@@ -36,7 +36,7 @@ const parent = 'group' in view ? groupOf(view.name) : undefined;
   description={`${view.name} 글 목록. ${view.intro}`}
   section="/notes/"
   noindex={notes.length === 0}
-  sidebar="list"
+  sidebar
   category={view.name}
 >
   <main id="main" class="page">

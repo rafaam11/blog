@@ -6,11 +6,10 @@ import '@fontsource/ibm-plex-sans-kr/700.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
-import CategoryNav from '../components/CategoryNav.astro';
+import SideDrawer from '../components/SideDrawer.astro';
 import Sidebar from '../components/Sidebar.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import type { CategoryName, GroupName } from '../data/categories';
-import { getNotes } from '../lib/notes';
 import { MENU, SITE, url } from '../site';
 
 interface Props {
@@ -20,8 +19,8 @@ interface Props {
   section?: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
-  /** Two columns with the sidebar. "list" also puts the category menu above the content on narrow screens. */
-  sidebar?: 'list' | 'note';
+  /** Two columns with the sidebar. On narrow screens the sidebar opens from the "메뉴" button. */
+  sidebar?: boolean;
   /** Category menu entry to mark as current. */
   category?: CategoryName | GroupName | 'all';
 }
@@ -60,6 +59,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <script is:inline>
       // Apply the stored theme before first paint. Without a stored choice the CSS follows the system setting.
       (function () {
+        // Lets the CSS hide what the script will move (the sidebar on narrow screens) from the first paint.
+        document.documentElement.classList.add('js');
         try {
           var t = localStorage.getItem('theme');
           if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
@@ -88,17 +89,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
             <a href={url(m.path)} aria-current={section === m.path ? 'page' : undefined}>{m.label}</a>
           ))}
         </nav>
+        {sidebar && <SideDrawer />}
         <ThemeToggle />
       </div>
     </header>
     {sidebar ? (
       <div class="wrap cols">
-        {sidebar === 'list' && (
-          <details class="cats-m">
-            <summary>카테고리</summary>
-            <CategoryNav notes={await getNotes()} current={category} />
-          </details>
-        )}
         <slot />
         <Sidebar current={category} showRecent={section !== '/'} />
       </div>
