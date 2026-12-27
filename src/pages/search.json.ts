@@ -12,6 +12,7 @@ export async function GET() {
     date: isoDate(note.data.date),
     tags: note.data.tags,
     description: note.data.description ?? '',
+    tldr: note.data.tldr ?? [],
     body: plainText(note.body ?? ''),
   }));
   return new Response(JSON.stringify(docs), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });

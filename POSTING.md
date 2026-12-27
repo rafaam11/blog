@@ -44,8 +44,26 @@ draft: true
 | `series` | 아니오 | 시리즈 이름. 시리즈에 속한 글에만 적는다 |
 | `seriesOrder` | 아니오 | 시리즈 안의 순서. 1부터 시작한다 |
 | `math` | 아니오 | `true`이면 수식 스타일(KaTeX)을 불러온다. 수식이 있는 글에만 켠다 |
+| `paper` | Paper Review만 예 | 원논문 정보. `title`, `authors`(한 명 이상의 목록), `venue`, `year`(정수), `url`(http 또는 https)을 모두 적는다. Paper Review에 빠뜨리면 비공개 글이어도 빌드가 실패한다. 글 위의 상자에 나온다 |
+| `tldr` | 아니오 | 논문이 말한 핵심을 한 줄씩 적는 목록. 내 해석은 본문에 쓴다. 글 위의 상자에 나오고 검색에 쓴다 |
 | `description` | 아니오 | 글 목록, 검색 결과, 공유 미리보기에 쓰는 한두 문장. 없으면 목록에서는 빠지고, 검색과 공유에는 사이트 설명을 쓴다 |
 | `draft` | 아니오 | `true`이면 비공개다. 목록, 시리즈, 태그, RSS, 검색 색인, 주소 모두 배포본에서 빠지고 `npm run dev`에서만 보인다. 새 글은 `true`로 시작한다 |
+
+논문 리뷰는 여기에 `paper`와 `tldr`을 더한다.
+
+```yaml
+type: Paper Review
+paper:
+  title: 원논문 제목
+  authors: [저자1, 저자2]
+  venue: ICCV
+  year: 2025
+  url: https://doi.org/...
+tldr:
+  - 핵심 한 줄
+```
+
+제목에 `: `가 있으면 따옴표로 감싼다.
 
 `type`에 쓸 수 있는 값: `Research Note`, `Paper Review`, `Technical Deep Dive`, `Implementation Note`, `Development Log`, `Research Journey`, `Project Case Study`, `Essay`. 뜻은 `docs/CONTENT-GUIDE.md`에 있다.
 

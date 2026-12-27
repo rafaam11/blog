@@ -10,6 +10,8 @@ export interface SearchDoc {
   date: string;
   tags: string[];
   description: string;
+  /** Key points of a paper review, empty for other notes. */
+  tldr: string[];
   /** Plain text, see plainText(). */
   body: string;
 }
@@ -149,21 +151,25 @@ export function search(docs: SearchDoc[], query: string): SearchResult[] {
   for (const doc of docs) {
     const body = fold(doc.body);
     const description = fold(doc.description);
+    const tldr = doc.tldr.map(fold);
+    const summaries = [description, ...tldr];
     // Fields are compared one by one, so letters of two fields never join into a match.
     const fields: [number, string[]][] = [
       [8, [fold(doc.title).key]],
       [4, doc.tags.map((tag) => fold(tag).key)],
-      [2, [description.key]],
+      [2, summaries.map((s) => s.key)],
       [1, [body.key]],
     ];
     const weights = terms.map((term) => fields.find(([, keys]) => keys.some((k) => k.includes(term)))?.[0] ?? 0);
     if (weights.includes(0)) continue;
 
-    const inBody = terms.some((term) => body.key.includes(term));
+    const matches = (folded: Folded) => terms.some((term) => folded.key.includes(term));
+    // The body first, then whichever of the description and TL;DR lines matched.
+    const source = matches(body) ? body : (summaries.find(matches) ?? (description.key ? description : body));
     results.push({
       doc,
       score: weights.reduce((sum, w) => sum + w, 0),
-      excerpt: excerptOf(inBody || !description.key ? body : description, terms),
+      excerpt: excerptOf(source, terms),
     });
   }
   return results.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
