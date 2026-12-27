@@ -9,6 +9,7 @@ const doc = (over: Partial<SearchDoc> = {}): SearchDoc => ({
   date: '2026-01-01',
   tags: [],
   description: '',
+  tldr: [],
   body: '',
   ...over,
 });
@@ -103,4 +104,29 @@ test('excerpt: overlapping terms merge into one mark', () => {
 test('excerpt: falls back to the description when the body has no match', () => {
   const [{ excerpt }] = search([doc({ title: '정합', description: '설명 글', body: '본문' })], '정합');
   assert.deepEqual(excerpt, { text: '설명 글', marks: [] });
+});
+
+test('search: TL;DR weighs as much as the description', () => {
+  const docs = [
+    doc({ title: '본문', body: '정합', date: '2026-07-01' }),
+    doc({ title: '요약', tldr: ['카메라', '정합'], date: '2026-05-01' }),
+    doc({ title: '설명', description: '정합', date: '2026-06-01' }),
+    doc({ title: '태그', tags: ['정합'] }),
+  ];
+  assert.deepEqual(titles(docs, '정합'), ['태그', '설명', '요약', '본문']);
+  const [a, b] = search(docs.slice(1, 3), '정합');
+  assert.equal(a.score, b.score);
+});
+
+test('search: no match across TL;DR lines or into other fields', () => {
+  const docs = [doc({ title: '가', tags: ['나'], description: '다', tldr: ['라', '마'], body: '바' })];
+  for (const q of ['라마', '다라', '마바', '나다']) assert.deepEqual(titles(docs, q), []);
+});
+
+test('excerpt: takes the description or the TL;DR line that matched', () => {
+  const base = { description: '설명 글', tldr: ['첫 줄', '정합 요약'], body: '본문' };
+  assert.equal(search([doc(base)], '정합')[0].excerpt.text, '정합 요약');
+  assert.equal(search([doc(base)], '설명')[0].excerpt.text, '설명 글');
+  assert.equal(search([doc({ ...base, description: '' })], '정합')[0].excerpt.text, '정합 요약');
+  assert.equal(search([doc({ ...base, body: '정합 본문' })], '정합')[0].excerpt.text, '정합 본문');
 });

@@ -4,6 +4,7 @@
 import katexCss from 'katex/dist/katex.min.css?url';
 import Base from './Base.astro';
 import Figures3d from '../components/Figures3d.astro';
+import PaperBox from '../components/PaperBox.astro';
 import PrevNext from '../components/PrevNext.astro';
 import RelatedNotes from '../components/RelatedNotes.astro';
 import SeriesBox from '../components/SeriesBox.astro';
@@ -53,6 +54,7 @@ const next = pos ? pos.next : asPart(chain[at - 1]);
             </span>
           )}
         </div>
+        <PaperBox paper={data.paper} tldr={data.tldr} />
         {pos && <SeriesBox view={pos.view} index={pos.index} />}
         <Toc headings={headings} />
       </header>
