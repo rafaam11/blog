@@ -1,13 +1,12 @@
 ---
 title: 내시경 증강현실의 hand-eye 보정
 description: 긴 내시경을 보정할 때 내시경 대신 보정판을 움직이는 이유와 그때 생기는 식, 보정과 정합을 한꺼번에 푸는 방법을 정리한다.
-date: 2026-12-25 09:00:00 +0900
+date: 2027-01-01 13:57:00 +0900
 type: Technical Deep Dive
 category: 3D 비전
 tags: [hand-eye, 내시경, 증강현실, 카메라보정, 수술내비게이션]
 series: 수술 내비게이션을 위한 컴퓨터 비전
 seriesOrder: 11
-draft: true
 math: true
 ---
 

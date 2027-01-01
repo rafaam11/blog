@@ -1,13 +1,12 @@
 ---
 title: 'Hand-eye 보정: AX=XB와 AX=YB'
 description: 자로 잴 수 없는 마커와 카메라 사이의 변환을 움직임으로 구하는 원리, 어떤 움직임이 필요한지, 왜 크게 돌려야 하는지를 정리한다.
-date: 2026-12-24 09:00:00 +0900
+date: 2027-01-01 13:56:00 +0900
 type: Technical Deep Dive
 category: 3D 비전
 tags: [hand-eye, AX=XB, 카메라보정, 좌표변환, 수술내비게이션]
 series: 수술 내비게이션을 위한 컴퓨터 비전
 seriesOrder: 10
-draft: true
 math: true
 ---
 

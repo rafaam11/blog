@@ -1,13 +1,12 @@
 ---
 title: CT의 점을 화면에 올리기
 description: 정합, 추적, hand-eye, 카메라 보정을 모두 곱해 CT의 점 하나를 내시경 화면에 올린다. 고리마다 조금씩 틀렸을 때 화면에서 얼마나 어긋나는지, 무엇부터 줄여야 하는지 정리한다.
-date: 2026-12-26 09:00:00 +0900
+date: 2027-01-01 13:58:00 +0900
 type: Technical Deep Dive
 category: 3D 비전
 tags: [증강현실, 좌표변환, 정합오차, 내시경, 수술내비게이션]
 series: 수술 내비게이션을 위한 컴퓨터 비전
 seriesOrder: 12
-draft: true
 math: true
 ---
 
