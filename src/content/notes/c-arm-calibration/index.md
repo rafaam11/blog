@@ -1,13 +1,12 @@
 ---
 title: C-arm 보정
 description: 렌즈가 없는 X선 장치를 카메라로 볼 수 있는 이유, 구슬 팬텀을 두 층으로 만드는 까닭, 찍을 때마다 다시 보정해야 하는 이유를 정리한다.
-date: 2026-12-23 09:00:00 +0900
+date: 2027-01-01 13:50:00 +0900
 type: Technical Deep Dive
 category: 3D 비전
 tags: [C-arm, 카메라보정, DLT, X선, 수술내비게이션]
 series: 수술 내비게이션을 위한 컴퓨터 비전
 seriesOrder: 9
-draft: true
 math: true
 ---
 
