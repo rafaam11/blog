@@ -1,14 +1,13 @@
 ---
 title: '카메라 보정: Zhang 방법과 DLT'
 description: 사진만 찍어서 카메라의 초점거리와 주점을 알아내는 원리, 평면판을 여러 각도로 찍어야 하는 이유, 재투영 오차가 작아도 틀릴 수 있는 이유를 정리한다.
-date: 2026-12-28 09:00:00 +0900
+date: 2027-01-01 09:42:00 +0900
 type: Technical Deep Dive
 category: 3D 비전
 tags: [카메라보정, Zhang, DLT, 호모그래피, 재투영오차]
 series: 수술 내비게이션을 위한 컴퓨터 비전
 seriesOrder: 7
 math: true
-draft: true
 ---
 
 [앞 글](/blog/posts/camera-model-and-distortion/)에서 카메라 한 대는 숫자 몇 개로 적을 수 있다고 했다. 초점거리 $f_x, f_y$, 주점 $c_x, c_y$, 왜곡 계수다. 이 숫자를 모르면 CT의 종양을 내시경 화면의 어디에 그려야 할지 계산할 수 없다.

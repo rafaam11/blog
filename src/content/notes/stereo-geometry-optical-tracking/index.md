@@ -1,13 +1,12 @@
 ---
 title: 스테레오 기하와 광학 추적
 description: 카메라 두 대로 깊이를 재는 원리, 짝이 되는 점이 왜 선 위에만 있는지, 수술용 추적기가 왜 깊이 방향으로 더 부정확한지를 정리한다.
-date: 2026-12-22 09:00:00 +0900
+date: 2027-01-01 09:43:00 +0900
 type: Technical Deep Dive
 category: 3D 비전
 tags: [스테레오비전, 삼각측량, 에피폴라기하, 광학추적기, 수술내비게이션]
 series: 수술 내비게이션을 위한 컴퓨터 비전
 seriesOrder: 8
-draft: true
 math: true
 ---
 
